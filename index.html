@@ -782,6 +782,7 @@ const el = id => document.getElementById(id), tank = el("tank"), room = el("room
 // The first cell is a random part of the body: from the nose to halfway the tail, in cells from the middle.
 // Near the top or bottom of the screen only parts are chosen with which the whole gecko fits, if there are any.
 const NOSE = -76, TIP = 75, PARTS = [[-66, "head"], [-52, "shoulders"], [-34, "back"], [-8, "hips"], [9, "tail"], [48]];
+const ROOM = 34;  // a gecko is 30 cells wide; with their middles closer than this, two of them garble each other
 let W, H, cell, org, gpu, canvas = el("c"), living = 0, steps = 0, figures = [];
 
 // On the processor, for phones whose graphics chip cannot do it.
@@ -854,7 +855,11 @@ function anyAlive(x, y, rx, ry) {
 function plant(x, y) {
   x = Math.min(W - 1, Math.max(0, Math.floor(x))); y = Math.min(H - 1, Math.max(0, Math.floor(y)));
   if (gpu) org.living();
-  figures = figures.filter(f => anyAlive(f[0], f[1], 18, 78));  // forget geckos that were rubbed out
+  if (steps > 2) figures = figures.filter(f => anyAlive(f[0], f[1], 18, 78));  // forget geckos that were rubbed out
+  if (figures.some(f => Math.abs(f[0] - x) < ROOM)) {
+    news = "Too close: a gecko needs room to grow"; newsAt = performance.now();
+    return false;
+  }
   let lo = Math.max(PARTS[0][0], y - (H - 1 - TIP)), hi = Math.min(48, y + NOSE);
   if (lo > hi) lo = hi = Math.max(PARTS[0][0], Math.min(48, y < H / 2 ? lo : hi));
   const dy = Math.round(lo + Math.random() * (hi - lo));
@@ -863,6 +868,7 @@ function plant(x, y) {
   news = `This one starts from its ${PARTS.filter(p => p[1] && p[0] <= dy).pop()[1]}`; newsAt = performance.now();
   living = Math.max(1, living); steps = 0;
   hint();
+  return true;
 }
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -930,7 +936,7 @@ addEventListener("pointerup", e => {
   const f = fingers.get(e.pointerId);
   fingers.delete(e.pointerId);
   if (!f?.empty) return;
-  plant(...f.from);
+  if (!plant(...f.from)) return;
   const ring = document.createElement("div");
   ring.className = "ring";
   ring.style.left = f.from[0] * cell + "px"; ring.style.top = f.from[1] * cell + "px";
