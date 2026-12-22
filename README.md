@@ -1,9 +1,15 @@
 # Touch gecko
 
-A gecko made of living cells, to play with on a phone: https://ubrowz.github.io/touch-gecko/
+Geckos made of living cells, to play with on a phone: https://ubrowz.github.io/touch-gecko/
 
-Rub parts of it away and the remaining cells grow them back. Every cell follows the same small trained rule
-(a neural cellular automaton) and only sees its neighbours and its own position. The method comes from
+Tap an empty spot and a gecko grows there from a single cell, which can be any part of its body. Rub parts of it
+away and the remaining cells grow them back.
+
+How that works, without technical words, in an animation of 100 seconds: https://ubrowz.github.io/touch-gecko/how/
+
+Every cell follows the same small trained rule (a neural cellular automaton). It only sees its neighbours, and it
+learns its own place in the body from them, by counting on from the first cell. The counting is written by hand; the
+growing, colouring and healing are learned. The animation replays recordings of the same rule. The method comes from
 [Growing Neural Cellular Automata](https://distill.pub/2020/growing-ca/) (Mordvintsev et al., 2020).
 
-Everything is in `index.html`; it runs in the browser, with no server.
+`index.html` and `how/index.html` are complete pages; they run in the browser, with no server.
