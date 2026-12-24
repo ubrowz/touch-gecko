@@ -133,7 +133,7 @@ class Organism {
   }
 
   step(fire = 0.5) {
-    const { w, h, ch, hidden, skins, inputs, w1, b1, w2, s, next, genome, place, where, p, before, after } = this;
+    const { w, h, ch, hidden, skins, inputs, w1, b1, w2, s, next, genome, place, where, turn, p, before, after } = this;
     this.alive(s, before);
     next.set(s);
     for (let y = 0; y < h; y++) {
@@ -145,14 +145,15 @@ class Organism {
         const l = (x + w - 1) % w, r = (x + 1) % w;
         const nw = (up + l) * ch, n = (up + x) * ch, ne = (up + r) * ch;
         const ww = (mid + l) * ch, c = (mid + x) * ch, e = (mid + r) * ch;
+        const way = turn ? turn[mid + x] : 1; // -1: a cell of a figure that lies upside down (whisper.js)
         const sw = (down + l) * ch, so = (down + x) * ch, se = (down + r) * ch;
         for (let i = 0; i < ch; i++) {
           const a = s[nw + i], b = s[n + i], d = s[ne + i], f = s[ww + i], g = s[c + i];
           const j = s[e + i], k = s[sw + i], m = s[so + i], o = s[se + i];
           const q = i * 4; // order as in the grouped convolution: identity, sobel x, sobel y, laplacian
           p[q] = g;
-          p[q + 1] = (d - a + 2 * (j - f) + o - k) / 8;
-          p[q + 2] = (k - a + 2 * (m - b) + o - d) / 8;
+          p[q + 1] = way * (d - a + 2 * (j - f) + o - k) / 8;
+          p[q + 2] = way * (k - a + 2 * (m - b) + o - d) / 8;
           p[q + 3] = (a + d + k + o + 2 * (b + f + j + m) - 12 * g) / 8;
         }
         for (let i = 0; i < place; i++) p[ch * 4 + skins + i] = where[(mid + x) * place + i];
@@ -217,27 +218,31 @@ if (typeof module !== "undefined") module.exports = { Organism, Flow, Sway };
 // Cells that find out their own place (on the CPU; gpu.js does the same with whisper = true). A seed says
 // which spot of the body it is (the middle, unless told otherwise); every other cell takes its place from a living neighbour, counting one further. Cells that die forget
 // it. The trained rule is the same as ever: only the source of its sense of position differs.
+// The seed also says which way up it lies (turn: 1 head up, -1 head down), and every cell passes that on too. A
+// head-down cell counts and feels its neighbours the other way round, so to the rule nothing has changed.
 class WhisperOrganism extends (typeof module !== "undefined" ? require("./sim.js").Organism : Organism) {
   constructor(weights, shape, w, h) {
     super(weights, shape, w, h);
     this.known = new Uint8Array(w * h);
+    this.turn = new Int8Array(w * h).fill(1);
     this.genome.fill(1);
   }
   clear() { super.clear(); this.known.fill(0); }
-  seed(x, y, dx = 0, dy = 0) {  // dx, dy: the seed's own spot, in cells from the middle of the body
+  seed(x, y, dx = 0, dy = 0, turn = 1) {  // dx, dy: the seed's own spot, in cells from the middle of the body
     super.seed(x, y);
     const i = y * this.w + x;
-    this.known[i] = 1; this.where[i * 2] = dx / 32; this.where[i * 2 + 1] = dy / 32;
+    this.known[i] = 1; this.turn[i] = turn; this.where[i * 2] = dx / 32; this.where[i * 2 + 1] = dy / 32;
   }
   step() {
-    const { w, h, known, where } = this, now = known.slice();
+    const { w, h, known, where, turn } = this, now = known.slice();
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const i = y * w + x;
       if (known[i]) continue;
       for (const [a, b] of WhisperOrganism.AROUND) {
         const u = x + a, v = y + b, j = v * w + u;
         if (u < 0 || v < 0 || u >= w || v >= h || !known[j]) continue;
-        where[i * 2] = where[j * 2] - a / 32; where[i * 2 + 1] = where[j * 2 + 1] - b / 32;
+        where[i * 2] = where[j * 2] - turn[j] * a / 32; where[i * 2 + 1] = where[j * 2 + 1] - turn[j] * b / 32;
+        turn[i] = turn[j];
         now[i] = 1;
         break;
       }
@@ -301,7 +306,7 @@ class GpuOrganism {
     this.shown = this.makeTarget(1);
     this.genomeTex = this.makeTexture(this.extra, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, null);
     this.vao = gl.createVertexArray();
-    if (whisper) this.places = [0, 1].map(() => this.makeTarget(1, true));  // x, y, known
+    if (whisper) this.places = [0, 1].map(() => this.makeTarget(1, true));  // x, y, known, turn (1 head up, -1 head down)
     this.clear();
   }
 
@@ -490,16 +495,17 @@ class GpuOrganism {
         o0 = enc(old[0]); o1 = enc(old[1]); o2 = enc(old[2]); o3 = enc(old[3]);
         if (!alive(p) || random(uvec2(p)) >= fire) return;  // dead cells stay dead; others skip at random
         ${this.whisper ? "vec4 here = texelFetch(places, p, 0); if (here.z < 0.5) return;" : ""}
+        float way = ${this.whisper ? "here.w" : "1.0"};  // a head-down cell feels its neighbours the other way round
         vec4 in_[${groups}];
         vec4 c, sx, sy, lap;
         perceive(s0, p, c, sx, sy, lap);
-        for (int k = 0; k < 4; k++) in_[k] = vec4(c[k], sx[k], sy[k], lap[k]);
+        for (int k = 0; k < 4; k++) in_[k] = vec4(c[k], way * sx[k], way * sy[k], lap[k]);
         perceive(s1, p, c, sx, sy, lap);
-        for (int k = 0; k < 4; k++) in_[4 + k] = vec4(c[k], sx[k], sy[k], lap[k]);
+        for (int k = 0; k < 4; k++) in_[4 + k] = vec4(c[k], way * sx[k], way * sy[k], lap[k]);
         perceive(s2, p, c, sx, sy, lap);
-        for (int k = 0; k < 4; k++) in_[8 + k] = vec4(c[k], sx[k], sy[k], lap[k]);
+        for (int k = 0; k < 4; k++) in_[8 + k] = vec4(c[k], way * sx[k], way * sy[k], lap[k]);
         perceive(s3, p, c, sx, sy, lap);
-        for (int k = 0; k < 4; k++) in_[12 + k] = vec4(c[k], sx[k], sy[k], lap[k]);
+        for (int k = 0; k < 4; k++) in_[12 + k] = vec4(c[k], way * sx[k], way * sy[k], lap[k]);
         for (int e = 0; e < ${extra}; e++) in_[16 + e] = texelFetch(genome, ivec2(e, p.y), 0);
         ${this.placeCode()}
         vec4 d0 = vec4(0), d1 = vec4(0), d2 = vec4(0), d3 = vec4(0);
@@ -541,11 +547,12 @@ class GpuOrganism {
       uniform sampler2D places;
       uniform ivec2 seedAt;
       uniform vec2 seedPlace;
+      uniform float seedTurn;
       out vec4 o;
       void main() {
         ivec2 p = cell();
         o = vec4(0);
-        if (p == seedAt) { o = vec4(seedPlace, 1, 0); return; }
+        if (p == seedAt) { o = vec4(seedPlace, 1, seedTurn); return; }
         if (!alive(p)) return;
         o = texelFetch(places, p, 0);
         if (o.z > 0.5) return;
@@ -554,7 +561,7 @@ class GpuOrganism {
           ivec2 q = p + around[i];
           if (q.x < 0 || q.y < 0 || q.x >= W || q.y >= H) continue;
           vec4 n = texelFetch(places, q, 0);
-          if (n.z > 0.5) { o = vec4(n.xy - vec2(around[i]) / 32.0, 1, 0); return; }
+          if (n.z > 0.5) { o = vec4(n.xy - n.w * vec2(around[i]) / 32.0, 1, n.w); return; }
         }
       }`);
 
@@ -608,22 +615,22 @@ class GpuOrganism {
       uniform sampler2D shown;
       uniform mat3 colour;
       uniform vec4 sway;  // amplitude in cells, phase, first and last row of the bend${this.whisper ? `
-      uniform vec3 figures[16];  // whispering: middle x, y and phase of each figure; sway.zw then count from the middle
+      uniform vec4 figures[16];  // whispering: middle x, y, phase and turn of each figure; sway.zw then count from the middle
       uniform int figureCount;` : ""}
       out vec4 o;
       vec3 at(int x, int y) { return x < 0 || x >= W ? vec3(0) : texelFetch(shown, ivec2(x, y), 0).rgb; }
       void main() {
         ivec2 p = cell();
         int y = H - 1 - p.y;
-        float row = float(y), phase = sway.y;
+        float row = float(y), phase = sway.y, side = 1.0;
         ${this.whisper ? `float best = 1e9; row = -1e9;  // the figure whose tail may be here: the nearest sideways
         for (int i = 0; i < 16; i++) {
           if (i >= figureCount) break;
-          float d = abs(float(p.x) - figures[i].x), r = float(y) - figures[i].y;
-          if (r > -80.0 && r < 80.0 && d < best) { best = d; row = r; phase = sway.y + figures[i].z; }
+          float d = abs(float(p.x) - figures[i].x), r = (float(y) - figures[i].y) * figures[i].w;
+          if (r > -80.0 && r < 80.0 && d < best) { best = d; row = r; phase = sway.y + figures[i].z; side = figures[i].w; }
         }` : ""}
         float u = clamp((row - sway.z) / (sway.w - sway.z), 0.0, 1.0);
-        float x = float(p.x) - sway.x * pow(u, 1.5) * sin(phase - 5.0 * u), x0 = floor(x);
+        float x = float(p.x) - side * sway.x * pow(u, 1.5) * sin(phase - 5.0 * u), x0 = floor(x);
         vec3 c = mix(at(int(x0), y), at(int(x0) + 1, y), x - x0);
         o = vec4(clamp(colour * c, 0.0, 1.0), 1);
       }`);
@@ -651,9 +658,10 @@ class GpuOrganism {
   next() { return [0, 1, 2].filter(i => i !== this.cur); }
 
   clear() { this.pending = "clear"; this.step(0); }
-  seed(x, y, dx = 0, dy = 0) {  // dx, dy (whispering only): which spot of the body the seed is, from its middle
+  seed(x, y, dx = 0, dy = 0, turn = 1) {  // whispering only: dx, dy: which spot of the body the seed is, from its middle; turn: 1 head up, -1 head down
     this.pending = [Math.floor(x), Math.floor(y)];
     this.seedPlace = [dx / 32, dy / 32];
+    this.seedTurn = turn;
     this.step(0);
   }
   wound(x, y, r) { if (this.wounds.length < 32) this.wounds.push([x, y, r]); }
@@ -668,6 +676,7 @@ class GpuOrganism {
       this.pass(this.tell, this.places[1], S[this.cur], (bind, u) => {
         bind("places", this.places[0].tex[0]);
         gl.uniform2f(u.seedPlace, ...(this.seedPlace || [0, 0]));
+        gl.uniform1f(u.seedTurn, this.seedTurn || 1);
         gl.uniform2i(u.seedAt, ...(Array.isArray(this.pending) ? this.pending : [-1, -1]));
       });
       this.places.reverse();
@@ -763,9 +772,9 @@ class GpuOrganism {
       gl.uniformMatrix3fv(u.colour, true, colour); // given row by row
       gl.uniform4f(u.sway, sway.amp, sway.phase, sway.from, sway.to);
       if (this.whisper) {
-        const list = new Float32Array(48), figures = (sway.figures || []).slice(-16);
-        figures.forEach((f, i) => list.set(f, i * 3));
-        gl.uniform3fv(u.figures, list);
+        const list = new Float32Array(64), figures = (sway.figures || []).slice(-16);
+        figures.forEach((f, i) => list.set([f[0], f[1], f[2], f[3] ?? 1], i * 4));
+        gl.uniform4fv(u.figures, list);
         gl.uniform1i(u.figureCount, figures.length);
       }
     });
@@ -813,7 +822,7 @@ class OnProcessor extends WhisperOrganism {
 function bend(sway, x, y) {
   let best = 1e9, of = null;
   for (const f of sway.figures) if (Math.abs(y - f[1]) < 80 && Math.abs(x - f[0]) < best) { best = Math.abs(x - f[0]); of = f; }
-  return of ? Sway.shift({ ...sway, phase: sway.phase + of[2] }, y - of[1]) : 0;
+  return of ? of[3] * Sway.shift({ ...sway, phase: sway.phase + of[2] }, (y - of[1]) * of[3]) : 0;
 }
 
 function start() {
@@ -860,12 +869,14 @@ function plant(x, y) {
     news = "Too close: a gecko needs room to grow"; newsAt = performance.now();
     return false;
   }
-  let lo = Math.max(PARTS[0][0], y - (H - 1 - TIP)), hi = Math.min(48, y + NOSE);
-  if (lo > hi) lo = hi = Math.max(PARTS[0][0], Math.min(48, y < H / 2 ? lo : hi));
+  const turn = Math.random() < 0.5 ? 1 : -1;  // head up or head down
+  const row = turn > 0 ? y : H - 1 - y;       // the same spot, seen with the head up
+  let lo = Math.max(PARTS[0][0], row - (H - 1 - TIP)), hi = Math.min(48, row + NOSE);
+  if (lo > hi) lo = hi = Math.max(PARTS[0][0], Math.min(48, row < H / 2 ? lo : hi));
   const dy = Math.round(lo + Math.random() * (hi - lo));
-  org.seed(x, y, 0, dy);
-  figures.push([x, y - dy, Math.random() * 6]);
-  news = `This one starts from its ${PARTS.filter(p => p[1] && p[0] <= dy).pop()[1]}`; newsAt = performance.now();
+  org.seed(x, y, 0, dy, turn);
+  figures.push([x, y - turn * dy, Math.random() * 6, turn]);
+  news = `${turn > 0 ? "Head up" : "Head down"}, starting from its ${PARTS.filter(p => p[1] && p[0] <= dy).pop()[1]}`; newsAt = performance.now();
   living = Math.max(1, living); steps = 0;
   hint();
   return true;
