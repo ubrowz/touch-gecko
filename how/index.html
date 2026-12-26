@@ -17,9 +17,10 @@
   #say { margin: 0 auto; max-width: 860px; min-height: 3.9em; font-size: clamp(20px, 3vw, 30px); line-height: 1.3; font-weight: 600;
          text-align: center; text-wrap: balance; display: grid; place-content: center; }
   #bar { display: flex; align-items: center; gap: 14px; max-width: 860px; margin: 6px auto 0; }
-  button, #try { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 14px; font: inherit; font-weight: 700; cursor: pointer; }
+  button, #try a { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 14px; font: inherit; font-weight: 700; cursor: pointer; }
   button { background: #46301f; color: var(--ink); min-width: 92px; }
-  #try { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--sand); color: #21130a;
+  #try { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  #try a { background: var(--sand); color: #21130a;
          text-decoration: none; white-space: nowrap; padding: 12px 26px; font-size: 19px; }
   [hidden] { display: none !important; }
   input { flex: 1; height: 44px; margin: 0; accent-color: var(--sand); }
@@ -29,7 +30,7 @@
 </head>
 <body>
 <div id="view"><canvas id="c" role="img" aria-label="A crowd seen from above, holding up coloured cards that together form a gecko"></canvas>
-  <a id="try" href="https://ubrowz.github.io/touch-gecko/" hidden>Plant one yourself</a></div>
+  <div id="try" hidden><a href="https://ubrowz.github.io/touch-gecko/">Plant one yourself</a><a href="https://ubrowz.github.io/touch-gecko/discover/">More to discover</a></div></div>
 <footer>
   <div id="say" aria-live="polite"></div>
   <div id="bar"><button id="play">Pause</button><input id="time" type="range" min="0" max="101" step="0.05" value="0" aria-label="Position in the animation"></div>

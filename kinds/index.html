@@ -49,7 +49,7 @@
   <p id="hint" aria-live="polite"></p>
   <div class="row"><button id="tail">Take the tail</button><button id="birth">Start again</button></div>
   <div class="row"><label for="speed">Speed<input id="speed" type="range" min="4" max="60" value="20"></label><p id="count"><span id="n">0</span> living cells</p></div>
-  <nav><a href="https://ubrowz.github.io/touch-gecko/how/">How does this work?</a><a href="https://ubrowz.github.io/touch-gecko/">Main page</a></nav>
+  <nav><a href="https://ubrowz.github.io/touch-gecko/discover/">How does this work?</a><a href="https://ubrowz.github.io/touch-gecko/">Main page</a></nav>
 </footer>
 <script>
 // The organism itself: runs the trained rule on the CPU. Used by the page and by test_sim.mjs.
@@ -60,10 +60,7 @@ class Organism {
     this.place = shape.place || 0;
     const { ch, hidden, skins } = this;
     this.inputs = ch * 4 + skins + this.place;
-    const n1 = hidden * this.inputs;
-    this.w1 = weights.subarray(0, n1);
-    this.b1 = weights.subarray(n1, n1 + hidden);
-    this.w2 = weights.subarray(n1 + hidden, n1 + hidden + ch * hidden); // stored [hidden][ch]
+    this.setWeights(weights);
     this.s = new Float32Array(w * h * ch);
     this.next = new Float32Array(w * h * ch);
     this.genome = new Float32Array(h * skins); // one mix of skins per row
@@ -72,6 +69,13 @@ class Organism {
     this.p = new Float32Array(this.inputs);
     this.before = new Uint8Array(w * h);
     this.after = new Uint8Array(w * h);
+  }
+
+  setWeights(weights) {
+    const { ch, hidden } = this, n1 = hidden * this.inputs;
+    this.w1 = weights.subarray(0, n1);
+    this.b1 = weights.subarray(n1, n1 + hidden);
+    this.w2 = weights.subarray(n1 + hidden, n1 + hidden + ch * hidden); // stored [hidden][ch]
   }
 
   // Tell every cell how far it is from the centre, shifted by dx, dy (may be fractions).
@@ -391,12 +395,26 @@ class GpuOrganism {
 
   bindBuffers() {
     const gl = this.gl, p = this.rule.p;
+    this.buffers = [];
     [...this.blocks.map(b => b.data), this.lastBlock].forEach((data, i) => {
-      const buf = gl.createBuffer();
+      const buf = this.buffers[i] = gl.createBuffer();
       gl.bindBuffer(gl.UNIFORM_BUFFER, buf);
       gl.bufferData(gl.UNIFORM_BUFFER, data, gl.STATIC_DRAW);
       gl.uniformBlockBinding(p, gl.getUniformBlockIndex(p, "B" + i), i);
       gl.bindBufferBase(gl.UNIFORM_BUFFER, i, buf);
+    });
+  }
+
+  // Another rule of the same shape, while the cells live on (page_play.html).
+  setWeights(weights) {
+    const gl = this.gl;
+    gl.deleteTexture(this.weightTex);
+    this.buildWeights(weights);
+    if (this.mode !== "buffer") return;
+    this.planBuffers();
+    [...this.blocks.map(b => b.data), this.lastBlock].forEach((data, i) => {
+      gl.bindBuffer(gl.UNIFORM_BUFFER, this.buffers[i]);
+      gl.bufferSubData(gl.UNIFORM_BUFFER, 0, data);
     });
   }
 
