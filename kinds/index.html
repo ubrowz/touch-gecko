@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>No two geckos</title>
-<meta name="claude:search" content="An interactive field of living cells for a phone. Tap an empty spot and a gecko grows there from one cell, every time a different one: its build, tail, colours and the pose of its legs follow from eleven random numbers. Rub parts away and they heal; a lost leg grows back in a new pose. Or take the tails. Glowing dots on black. A neural cellular automaton (NCA) in which cells learn their place from their neighbours.">
+<meta name="claude:search" content="An interactive field of living cells for a phone. Tap an empty spot and a gecko grows there from one cell, every time a different one: its build, tail, colours and the pose of its legs follow from eleven random numbers. Rub parts away and they heal; a lost leg grows back in a new pose. Now and then they move a leg. Or take the tails. Glowing dots on black. A neural cellular automaton (NCA) in which cells learn their place from their neighbours.">
 <!-- On the home screen of an iPhone: its own icon, and the whole screen. -->
 <link rel="apple-touch-icon" href="../icon.png">
 <link rel="icon" href="../icon.png">
@@ -831,6 +831,29 @@ function legAt(f, i) {  // where the middle and the foot of leg i of this gecko 
   return points.map(([x, y]) => [f[0] + f[3] * ((jx + Math.cos(a) * x - Math.sin(a) * y - 24) * slim),
                                  f[1] + f[3] * (jy + Math.sin(a) * x + Math.cos(a) * y - 96.5)]);
 }
+function otherPose(old) {  // clearly another one
+  let pose;
+  do pose = Math.random() * 2 - 1; while (Math.abs(pose - old) < 0.7);
+  return pose;
+}
+// Now and then a grown gecko moves a leg: its number in the genome glides to another one, and the cells follow. Slowly,
+// because the leg does not really turn: it dies off on one side and grows on the other. Everything in growth steps.
+const GROWN = 350, GLIDE = 120, REST = [100, 400];
+function moveLegs() {
+  for (const f of figures) {
+    f.next ??= ticks + GROWN + Math.random() * REST[1];
+    if (!f.move) {
+      if (ticks < f.next || still.matches) continue;
+      const leg = Math.floor(Math.random() * 4), at = f[4] * RULE.shape.skins + 7 + leg;
+      f.move = { leg, at, from: org.genome[at], to: otherPose(org.genome[at]), since: ticks };
+    }
+    const m = f.move, u = Math.min(1, (ticks - m.since) / GLIDE);
+    org.genome[m.at] = m.from + (m.to - m.from) * u * u * (3 - 2 * u);
+    if (u < 1) continue;
+    f.move = null;
+    f.next = ticks + REST[0] + Math.random() * (REST[1] - REST[0]);
+  }
+}
 function rubbed(x, y) {
   for (const f of figures) for (let i = 0; i < 4; i++) {
     const hit = f.hit ??= LEGS.map(() => [-1e9, -1e9]);
@@ -838,9 +861,8 @@ function rubbed(x, y) {
     if (Math.min(...hit[i]) < ticks - 60) continue;  // both within 60 steps: before the first has grown back; touching only the foot is not enough
     hit[i].fill(-1e9);
     const at = f[4] * RULE.shape.skins + 7 + i, old = org.genome[at];
-    let pose;
-    do pose = Math.random() * 2 - 1; while (Math.abs(pose - old) < 0.7);  // clearly another one
-    org.genome[at] = pose;
+    org.genome[at] = otherPose(old);
+    if (f.move?.leg === i) f.move = null;
     news = `Its ${LEGS[i][0]} leg grows back in a new pose`; newsAt = performance.now();
   }
 }
@@ -965,6 +987,7 @@ function frame(now) {
     const n = org.step();
     if (!gpu) living = n;
     ticks++;
+    moveLegs();
     if (++steps % 8 === 0) count();
   }
   sway.phase = (sway.phase + dt * 2 * Math.PI / 6) % (2 * Math.PI);

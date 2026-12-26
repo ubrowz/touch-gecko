@@ -7,7 +7,8 @@ away and the remaining cells grow them back.
 
 No two alike: https://ubrowz.github.io/touch-gecko/kinds/ grows a different gecko with every tap. One trained rule grows
 them all; eleven random numbers per gecko set its build, tail, colours, bands and the pose of its legs. Rub a whole leg off
-and it grows back in a new pose: the page then draws a new number for that leg. This rule was trained on computer-made variations.
+and it grows back in a new pose: the page then draws a new number for that leg. Now and then a gecko
+moves a leg: the page slowly changes that number, and the cells follow. This rule was trained on computer-made variations.
 
 How that works, without technical words, in an animation of 100 seconds: https://ubrowz.github.io/touch-gecko/how/
 
