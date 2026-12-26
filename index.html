@@ -36,10 +36,11 @@
   :focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
   label { flex: 1; display: flex; align-items: center; gap: 10px; color: var(--dim); }
   input { flex: 1; height: 44px; margin: 0; accent-color: var(--sand); }
-  #how { justify-self: center; padding: 9px 16px; color: var(--sand); text-underline-offset: 3px; touch-action: manipulation; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; }
+  nav a { padding: 9px 16px; color: var(--sand); text-underline-offset: 3px; touch-action: manipulation; }
   #count { margin: 0; color: var(--dim); white-space: nowrap; }
   #n { color: var(--sand); font-weight: 700; font-variant-numeric: tabular-nums; display: inline-block; min-width: 3.2em; text-align: right; }
-  @media (max-height: 480px) { footer { max-width: 900px; grid-template-columns: 1fr 1fr; } #hint, #how { grid-column: 1 / -1; } #how { padding-block: 2px; } }
+  @media (max-height: 480px) { footer { max-width: 900px; grid-template-columns: 1fr 1fr; } #hint, nav { grid-column: 1 / -1; } nav a { padding-block: 2px; } }
 </style>
 </head>
 <body>
@@ -48,7 +49,7 @@
   <p id="hint" aria-live="polite"></p>
   <div class="row"><button id="tail">Take the tail</button><button id="birth">Grow from one cell</button></div>
   <div class="row"><label for="speed">Speed<input id="speed" type="range" min="4" max="60" value="20"></label><p id="count"><span id="n">0</span> living cells</p></div>
-  <a id="how" href="https://ubrowz.github.io/touch-gecko/how/">How does this work?</a>
+  <nav><a href="https://ubrowz.github.io/touch-gecko/how/">How does this work?</a><a href="https://ubrowz.github.io/touch-gecko/kinds/">No two alike</a></nav>
 </footer>
 <script>
 // The organism itself: runs the trained rule on the CPU. Used by the page and by test_sim.mjs.
