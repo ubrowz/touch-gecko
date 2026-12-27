@@ -19,7 +19,7 @@
   .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 0; }
   .modes button { min-height: 44px; font-size: 16px; } .modes button[aria-pressed=true] { background: #5a3d2a; box-shadow: inset 0 0 0 2px var(--sand); }
   #say { margin: 6px 0 10px; min-height: 50px; }
-  canvas { display: block; margin: 0 auto; border-radius: 12px; touch-action: none; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  canvas { display: block; margin: 0 auto; border-radius: 12px; touch-action: pan-y; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   .row { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin: 12px 0; }
   button { min-height: 48px; padding: 6px 8px; border: 0; border-radius: 14px; background: var(--bark); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; }
   #help { background: var(--sand); color: #21130a; }
@@ -40,7 +40,7 @@
 <div class="row"><button id="help">Ask the floor</button><button id="other">New maze</button></div>
 <div class="score"><b id="total"></b><div><div id="found"></div><div class="small" id="list"></div></div><button id="reset">Reset</button></div>
 <p class="small"><b>Your score:</b> a computer explorer without hints also searches each maze, 40 times. It sees as far as you do, but never forgets. As good as the explorer is 100 points; half its steps is 200. A hint adds a quarter of the explorer's steps to yours; switching on the light adds a tenth. Each game has its own score; the large number is for all its mazes together. If you leave a maze early, its steps still count.</p>
-<p class="small">Hold your finger where the gecko should go, or use the arrow keys. In <b>Light and memory</b> the gecko stands still while the light is on. In <b>Ask the floor</b> the hints come from the floor itself: no tile has the map, each one only listens to its neighbours. The treasure says 0, and every tile says one more than its lowest neighbour.</p>
+<p class="small">Hold your finger where the gecko should go, or use the arrow keys. A quick swipe up or down scrolls the page. In <b>Light and memory</b> the gecko stands still while the light is on. In <b>Ask the floor</b> the hints come from the floor itself: no tile has the map, each one only listens to its neighbours. The treasure says 0, and every tile says one more than its lowest neighbour.</p>
 <p><a href="https://ubrowz.github.io/touch-gecko/">To the living geckos</a></p>
 <script id="sim">
 const FLOOR = 0, WALL = 1, TREASURE = 2, LIAR = 3, LIMIT = 900, CALM = 12;
@@ -217,7 +217,7 @@ function move(dt) {
   if (won) return;
   if (part < 1) { part = Math.min(1, part + dt * SPEED); if (part >= 1) { from = at; arrive(); } }
   if (part >= 1 && !won && !(mode === "light" && hint > 0)) {  // the gecko stands still while the light is on
-    const d = wish();
+    const d = wish(); if (tap) { tap = false; finger = null; }
     if (d >= 0) { face = d; from = at; at = maze.near[at][d]; if (rule.thin) at = maze.near[at][d]; part = 0; walked++; }
   }
 }
@@ -281,10 +281,36 @@ el("down").onclick = () => { leave(); level = Math.min(level, LEVELS[mode].lengt
 el("up").onclick = () => { leave(); level++; begin(); };
 for (const m of ["floor", "light"]) el(m).onclick = () => { if (m === mode) return; leave(); mode = m; level = levels[m]; begin(); };
 el("reset").onclick = () => { sessions[mode] = FRESH(); store("labyrinth2", JSON.stringify(sessions)); score(); };
-const point = e => { const b = canvas.getBoundingClientRect(); finger = [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height]; };
-canvas.addEventListener("pointerdown", e => { if (won) return; canvas.setPointerCapture(e.pointerId); point(e); });
-canvas.addEventListener("pointermove", e => { if (finger) point(e); });
-for (const t of ["pointerup", "pointercancel"]) canvas.addEventListener(t, () => { finger = null; });
+// Steering or scrolling? A touch near the gecko steers at once. Elsewhere, holding the finger still for a moment or
+// moving it sideways steers, and a quick swipe up or down scrolls the page. After the treasure everything scrolls.
+let touch = null, tap = false;
+const steer = () => { if (touch && !won) { touch.steers = true; finger = touch.at; } };
+const spot = e => { const b = canvas.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height]; };
+function nearGecko(p) {
+  const [x, y] = middle(at), scale = canvas.getBoundingClientRect().width / canvas.width;
+  return Math.hypot(p[0] * canvas.width - x, p[1] * canvas.height - y) * scale < Math.max(50, 1.5 * (R + B) / 2 * scale);
+}
+const release = () => { if (touch) clearTimeout(touch.wait); touch = finger = null; };
+canvas.addEventListener("touchstart", e => {
+  release(); if (won || e.touches.length > 1) return;
+  const f = e.touches[0]; touch = { at: spot(f), x: f.clientX, y: f.clientY, steers: false };
+  if (nearGecko(touch.at)) { e.preventDefault(); steer(); } else touch.wait = setTimeout(steer, 130);
+}, { passive: false });
+canvas.addEventListener("touchmove", e => {
+  if (!touch) return;
+  const f = e.touches[0], dx = Math.abs(f.clientX - touch.x), dy = Math.abs(f.clientY - touch.y); touch.at = spot(f);
+  if (!touch.steers && dx + dy > 3) { if (dx > dy) steer(); else { release(); return; } }
+  if (touch.steers) { if (e.cancelable) e.preventDefault(); finger = won ? null : touch.at; }
+}, { passive: false });
+canvas.addEventListener("touchend", e => {
+  const short = touch && !touch.steers && !won, place = touch && touch.at; release();
+  if (e.cancelable && !won) e.preventDefault();
+  if (short && !(mode === "light" && hint > 0)) { finger = place; tap = true; }  // a short tap: one step in that direction
+}, { passive: false });
+canvas.addEventListener("touchcancel", release);
+canvas.addEventListener("pointerdown", e => { if (won || e.pointerType === "touch") return; canvas.setPointerCapture(e.pointerId); finger = spot(e); });
+canvas.addEventListener("pointermove", e => { if (finger && e.pointerType !== "touch") finger = spot(e); });
+for (const t of ["pointerup", "pointercancel"]) canvas.addEventListener(t, e => { if (e.pointerType !== "touch") finger = null; });
 const KEYS = { ArrowUp: 0, ArrowRight: 1, ArrowDown: 2, ArrowLeft: 3 };
 addEventListener("keydown", e => { if (e.key in KEYS) { e.preventDefault(); keys = [KEYS[e.key], ...keys.filter(k => k !== KEYS[e.key])]; } });
 addEventListener("keyup", e => { keys = keys.filter(k => k !== KEYS[e.key]); });
