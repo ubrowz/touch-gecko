@@ -17,6 +17,8 @@ How it works, from easy to deep: https://ubrowz.github.io/touch-gecko/discover/
    repair it again, and look at the sixteen numbers inside each cell.
 3. [Watching it learn](https://ubrowz.github.io/touch-gecko/learn/): grow the gecko with the rule as it was after 0, 10, 100 or 4,000 lessons.
 4. [The maths of a gecko](https://ubrowz.github.io/touch-gecko/maths/): the whole rule in six steps, with the numbers of a real cell.
+5. [What is it good for?](https://ubrowz.github.io/touch-gecko/uses/): applications of neural cellular automata, with sources and how far
+   each one is, and a living piece of skin to touch.
 
 Every cell follows the same small trained rule (a neural cellular automaton). It only sees its neighbours, and it
 learns its own place in the body from them, by counting on from the first cell. The counting is written by hand; the

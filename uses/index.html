@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is it good for?</title>
+<meta name="claude:search" content="Applications of neural cellular automata (NCA) in plain words, with a live piece of growing skin to touch: textures for games, small programs for medical images, bricks that know their own shape, machines that heal, models of living things, and puzzles. With sources, and an honest label of how far each one is.">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<style>
+  :root { color-scheme: dark; --sand: #e2b48a; --ink: #f4e9dd; --dim: #b3a496; --bark: #2b1c13; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0 auto; max-width: 700px; padding: 24px 16px 40px; background: #000; color: var(--ink); font: 17px/1.55 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+  h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.15; }
+  h2 { margin: 0 0 6px; font-size: 22px; line-height: 1.25; }
+  p { margin: 0 0 12px; }
+  section { border-top: 1px solid var(--bark); padding: 24px 0 12px; }
+  section:first-of-type { margin-top: 20px; }
+  a { color: var(--sand); text-underline-offset: 3px; }
+  .far { display: inline-block; margin: 0 0 10px; padding: 3px 12px; border-radius: 12px; background: var(--bark); color: var(--sand); font-size: 14px; font-weight: 600; }
+  .why { padding-left: 14px; border-left: 3px solid var(--sand); }
+  .src { font-size: 14px; line-height: 1.45; color: var(--dim); }
+  h3 { margin: 18px 0 6px; font-size: 18px; line-height: 1.3; }
+  figure { margin: 0 0 14px; } figure svg { width: 100%; display: block; }
+  figcaption { margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--dim); }
+  #skin { width: 100%; aspect-ratio: 20 / 9; display: block; border-radius: 14px; image-rendering: pixelated; background: #14100d; touch-action: pan-y; cursor: crosshair; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; }
+  button { min-height: 44px; padding: 5px 8px; border: 0; border-radius: 14px; background: var(--bark); color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+  button[aria-pressed=true] { background: var(--sand); color: #21130a; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 28px; } nav a { padding: 8px 0; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<h1>What is it good for?</h1>
+<p>The gecko is there to play with. But the idea behind it is useful too: many small cells, one short rule, and nobody in charge. The scientific name is <b>neural cellular automaton</b>, or NCA.</p>
+<p>Researchers are trying it out in very different fields. Most of it is still research: when we searched in December 2026, we found no product or hospital that uses it yet. The label with each example says how far it is.</p>
+
+<section>
+  <h2>Patterns that never end</h2>
+  <span class="far">It works, and you can try it here</span>
+  <canvas id="skin" role="img" aria-label="A living piece of skin. Rub it, and it heals."></canvas>
+  <div class="row" id="skins"></div>
+  <p>This skin is alive as well. One rule makes all six patterns. Rub it, and the pattern closes again.</p>
+  <p>Games and films need such patterns for skin, stone, grass or cloth. An NCA can grow them over a surface of any size, without a seam. Researchers have also let them grow over 3D objects, fast enough to watch it live, even on a phone.</p>
+  <p class="why"><b>Why this suits it:</b> as with the gecko, each cell only looks at its neighbours. So it does not matter how large the surface is.</p>
+  <p class="src">Sources: <a href="https://distill.pub/selforg/2021/textures">Self-Organising Textures</a> (2021), <a href="https://arxiv.org/abs/2311.02820">Mesh Neural Cellular Automata</a> (2023)</p>
+</section>
+
+<section>
+  <h2>Reading medical images</h2>
+  <span class="far">Tested on real images, not in use in hospitals as far as we know</span>
+  <p>On a scan, a doctor may want to know exactly where an organ begins and ends. Here every dot of the image is a cell. The cells consult their neighbours until they agree: this belongs to the organ, this does not.</p>
+  <p>The special thing is the size. One such program was 500 times smaller than a well-known program for this task, and did slightly better in the researchers' test on two organs. It ran on a Raspberry Pi, a computer that fits in your hand. For X-rays of lungs, the training was even done on ordinary phones.</p>
+  <p class="why"><b>Why this suits it:</b> the rule is short. That could help in places without large computers, such as small clinics far from a city.</p>
+  <h3>An example: finding polyps</h3>
+  <p>A polyp is a small growth on the wall of the bowel. Some can turn into cancer, so doctors look for them with a camera. An NCA can colour in the polyp on such an image. That coloured shape is called a <b>mask</b>.</p>
+  <figure><svg viewBox="0 0 376 134" role="img" aria-label="Three drawings: a bump in the bowel wall, the mask over it, and the mask after a disturbance, with a different shape."><defs><clipPath id="round"><rect width="120" height="110" rx="10"/></clipPath></defs><g font-size="13" text-anchor="middle" fill="#f4e9dd"><g transform="translate(0 0)"><g clip-path="url(#round)"><rect width="120" height="110" fill="#8f4536"/><path d="M-5 22 Q40 2 125 20 M-5 96 Q50 112 125 88 M-5 60 Q14 52 22 34" fill="none" stroke="#6f3027" stroke-width="7"/><path d="M62 34 C78 30 92 42 90 58 C88 74 72 82 57 77 C42 72 36 60 41 48 C45 39 52 36 62 34Z" fill="#b8644f"/><ellipse cx="58" cy="48" rx="9" ry="5" fill="#d59a86"/></g><text x="60" y="128">The image</text></g><g transform="translate(128 0)"><g clip-path="url(#round)"><rect width="120" height="110" fill="#14100d"/><path d="M62 34 C78 30 92 42 90 58 C88 74 72 82 57 77 C42 72 36 60 41 48 C45 39 52 36 62 34Z" fill="#e2b48a"/></g><text x="60" y="128">The mask</text></g><g transform="translate(256 0)"><g clip-path="url(#round)"><rect width="120" height="110" fill="#14100d"/><path d="M60 40 C70 36 80 46 77 55 C75 66 104 70 100 84 C94 98 66 92 54 80 C44 72 42 60 46 50 C49 44 53 42 60 40Z" fill="#e2b48a"/><path d="M62 34 C78 30 92 42 90 58 C88 74 72 82 57 77 C42 72 36 60 41 48 C45 39 52 36 62 34Z" fill="none" stroke="#f4e9dd" stroke-width="1.5" stroke-dasharray="4 3"/></g><text x="60" y="128">After a push</text></g></g></svg><figcaption>A drawing, not a real medical image. Here the mask changes after the push (dashed: the shape before), so the NCA is in doubt.</figcaption></figure>
+  <p>An NCA can also show when it is in doubt. Rub the gecko, and it grows back into the same gecko. Researchers do something like that here: they disturb the cells a little and let them go on. If the same mask comes back, the NCA is sure. If another mask appears, a doctor should look.</p>
+  <p>We tried this ourselves, in a small test with public images. We trained three NCAs on images from hospitals in Norway, and let them pass only the masks they were sure about. On new images from Norway, 7 to 9 out of 100 of those masks were still wrong. On images from a hospital in Barcelona, it was 16 to 26 out of 100.</p>
+  <p class="why"><b>But be careful:</b> what works in one hospital may work less well in the next, and an NCA can be sure and still be wrong. This is not only a problem of NCAs: a much larger program of the usual kind also did worse in Barcelona.</p>
+  <p class="src">Sources: <a href="https://arxiv.org/abs/2605.26726">Measuring Prediction Uncertainty in NCAs</a> (2026), also tested on polyps; images in our test: <a href="https://datasets.simula.no/kvasir-seg">Kvasir-SEG</a> (<a href="https://arxiv.org/abs/1911.07069">Jha et al.</a>) and CVC-ClinicDB. Our own test has not been published or checked by others. A mask counted as wrong when its overlap with the expert's mask (the Dice score) was below 0.5.</p>
+  <p class="src">Sources on size and phones: <a href="https://arxiv.org/abs/2302.03473">Med-NCA</a> (2023), <a href="https://arxiv.org/abs/2407.18114">training on phones</a> (2024), <a href="https://arxiv.org/abs/2609.24595">an overview of applications</a> (2026)</p>
+</section>
+
+<section>
+  <h2>Bricks that know what they are</h2>
+  <span class="far">Built and tested in the laboratory</span>
+  <p>Imagine toy bricks with a tiny computer in each one. You put them together, and the bricks find out by themselves what they have become. No brick sees the whole, and none knows its place. They only talk to the bricks they touch.</p>
+  <p>Researchers have really built these. The bricks can also notice that one of them is missing or broken, and point out where.</p>
+  <p class="why"><b>Why this suits it:</b> there is no boss that can fail. If some bricks break down, the others carry on.</p>
+  <p class="src">Sources: <a href="https://arxiv.org/abs/2203.07548">flat tiles</a> (2022), <a href="https://arxiv.org/abs/2509.18659">Smart Cellular Bricks</a> (2025)</p>
+</section>
+
+<section>
+  <h2>Machines that heal</h2>
+  <span class="far">Only in the computer so far</span>
+  <p>The gecko grows a new tail. Could a robot do that? In a simulation, soft robots that had lost a part grew some of it back, and could partly move again. In the game Minecraft, an NCA grew castles and trees, and repaired simple machines.</p>
+  <p class="why"><b>Why this suits it:</b> healing is not an extra. The same rule that builds the body also repairs it.</p>
+  <p class="src">Sources: <a href="https://arxiv.org/abs/2102.02579">Regenerating Soft Robots</a> (2021), <a href="https://arxiv.org/abs/2103.08737">Growing 3D Artefacts and Functional Machines</a> (2021)</p>
+</section>
+
+<section>
+  <h2>Understanding living things</h2>
+  <span class="far">A thinking tool for biologists</span>
+  <p>How do the cells of an embryo build a body, although none of them has the plan? Why can a salamander grow a new leg, and we cannot? With an NCA, biologists can try out ideas about growing, healing and ageing.</p>
+  <p class="why"><b>But be careful:</b> that it works in the computer does not prove that real cells do it in the same way.</p>
+  <p class="src">Source: <a href="https://arxiv.org/abs/2509.11131">applications to biology</a>, an overview (2025)</p>
+</section>
+
+<section>
+  <h2>Solving puzzles</h2>
+  <span class="far">Early research</span>
+  <p>There is a well-known set of puzzles for computers, ARC: you see a few examples of coloured squares, and have to find the rule yourself. Researchers let an NCA learn from those few examples. It can solve some of the puzzles, by changing the squares step by step.</p>
+  <p class="src">Source: <a href="https://arxiv.org/abs/2506.15746">Neural Cellular Automata for ARC-AGI</a> (2025)</p>
+</section>
+
+<section>
+  <h2>What is difficult</h2>
+  <p><b>News travels slowly.</b> A cell only hears from its neighbours. Something at the other end takes many steps to arrive.</p>
+  <p><b>Training needs a lot of memory.</b> The computer has to remember every step of the growth, to be able to work backwards. That is why large, sharp pictures are hard.</p>
+  <p class="src">Source: <a href="https://arxiv.org/abs/2506.22899">From Cells to Pixels</a> (2025), which also shows a way around it</p>
+</section>
+<nav><a href="https://ubrowz.github.io/touch-gecko/discover/">More to discover</a><a href="https://ubrowz.github.io/touch-gecko/">Main page</a></nav>
+<script>
+// The organism itself: runs the trained rule on the CPU. Used by the page and by test_sim.mjs.
+class Organism {
+  // weights: Float32Array holding fc1.weight, fc1.bias, fc2.weight in the order build.py writes them
+  constructor(weights, shape, w, h) {
+    Object.assign(this, shape, { w, h }); // shape: { ch, hidden, skins, place }
+    this.place = shape.place || 0;
+    const { ch, hidden, skins } = this;
+    this.inputs = ch * 4 + skins + this.place;
+    this.setWeights(weights);
+    this.s = new Float32Array(w * h * ch);
+    this.next = new Float32Array(w * h * ch);
+    this.genome = new Float32Array(h * skins); // one mix of skins per row
+    this.where = new Float32Array(w * h * this.place); // sense of position, if the rule has one
+    this.settle(0, 0);
+    this.p = new Float32Array(this.inputs);
+    this.before = new Uint8Array(w * h);
+    this.after = new Uint8Array(w * h);
+  }
+
+  setWeights(weights) {
+    const { ch, hidden } = this, n1 = hidden * this.inputs;
+    this.w1 = weights.subarray(0, n1);
+    this.b1 = weights.subarray(n1, n1 + hidden);
+    this.w2 = weights.subarray(n1 + hidden, n1 + hidden + ch * hidden); // stored [hidden][ch]
+  }
+
+  // Tell every cell how far it is from the centre, shifted by dx, dy (may be fractions).
+  settle(dx, dy) {
+    if (!this.place) return;
+    for (let y = 0; y < this.h; y++) for (let x = 0; x < this.w; x++) {
+      const i = (y * this.w + x) * 2;
+      this.where[i] = (x - (this.w >> 1) - dx) / 32;
+      this.where[i + 1] = (y - (this.h >> 1) - dy) / 32;
+    }
+  }
+
+  clear() { this.s.fill(0); }
+
+  seed(x, y) {
+    const i = (y * this.w + x) * this.ch;
+    this.s.fill(1, i + 3, i + this.ch);
+  }
+
+  wound(cx, cy, r) {
+    for (let y = 0; y < this.h; y++) for (let x = 0; x < this.w; x++) {
+      if ((x - cx) ** 2 + (y - cy) ** 2 <= r * r) {
+        const i = (y * this.w + x) * this.ch;
+        this.s.fill(0, i, i + this.ch);
+      }
+    }
+  }
+
+  // Carry the tissue along: u and v hold, per cell, how far it moves in this step (in cells).
+  // The rule then repairs whatever the stretching and squeezing disturbed.
+  carry(u, v) {
+    const { w, h, ch, s, next } = this;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const c = y * w + x, fx = x - u[c], fy = y - v[c];
+      const x0 = Math.floor(fx), y0 = Math.floor(fy), a = fx - x0, b = fy - y0;
+      const xl = ((x0 % w) + w) % w, xr = (xl + 1) % w;
+      const yt = (((y0 % h) + h) % h) * w, yb = ((((y0 + 1) % h) + h) % h) * w;
+      const p = (yt + xl) * ch, q = (yt + xr) * ch, r = (yb + xl) * ch, t = (yb + xr) * ch;
+      const wp = (1 - a) * (1 - b), wq = a * (1 - b), wr = (1 - a) * b, wt = a * b;
+      for (let i = 0; i < ch; i++) next[c * ch + i] = wp * s[p + i] + wq * s[q + i] + wr * s[r + i] + wt * s[t + i];
+    }
+    this.s = next;
+    this.next = s;
+  }
+
+  // A cell lives if it or one of its eight neighbours has an "alive" value above 0.1.
+  // Returns the number of living cells.
+  alive(s, out) {
+    const { w, h, ch } = this;
+    out.fill(0);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (s[(y * w + x) * ch + 3] <= 0.1) continue;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        out[((y + dy + h) % h) * w + (x + dx + w) % w] = 1;
+      }
+    }
+    let n = 0;
+    for (let i = 0; i < out.length; i++) n += out[i];
+    return n;
+  }
+
+  step(fire = 0.5) {
+    const { w, h, ch, hidden, skins, inputs, w1, b1, w2, s, next, genome, place, where, turn, p, before, after } = this;
+    this.alive(s, before);
+    next.set(s);
+    for (let y = 0; y < h; y++) {
+      const up = ((y + h - 1) % h) * w, mid = y * w, down = ((y + 1) % h) * w;
+      for (let k = 0; k < skins; k++) p[ch * 4 + k] = genome[y * skins + k];
+      for (let x = 0; x < w; x++) {
+        // Dead cells stay dead, and each living cell skips a step at random.
+        if (!before[mid + x] || Math.random() >= fire) continue;
+        const l = (x + w - 1) % w, r = (x + 1) % w;
+        const nw = (up + l) * ch, n = (up + x) * ch, ne = (up + r) * ch;
+        const ww = (mid + l) * ch, c = (mid + x) * ch, e = (mid + r) * ch;
+        const way = turn ? Math.sign(turn[mid + x]) : 1; // -1: a cell of a figure that lies upside down (whisper.js)
+        if (turn) for (let k = 0, row = (Math.abs(turn[mid + x]) - 1) * skins; k < skins; k++) p[ch * 4 + k] = genome[row + k];
+        const sw = (down + l) * ch, so = (down + x) * ch, se = (down + r) * ch;
+        for (let i = 0; i < ch; i++) {
+          const a = s[nw + i], b = s[n + i], d = s[ne + i], f = s[ww + i], g = s[c + i];
+          const j = s[e + i], k = s[sw + i], m = s[so + i], o = s[se + i];
+          const q = i * 4; // order as in the grouped convolution: identity, sobel x, sobel y, laplacian
+          p[q] = g;
+          p[q + 1] = way * (d - a + 2 * (j - f) + o - k) / 8;
+          p[q + 2] = way * (k - a + 2 * (m - b) + o - d) / 8;
+          p[q + 3] = (a + d + k + o + 2 * (b + f + j + m) - 12 * g) / 8;
+        }
+        for (let i = 0; i < Math.min(place, 2); i++) p[ch * 4 + skins + i] = where[(mid + x) * 2 + i];
+        if (place === 5) {  // geckos of all kinds (variations.py): how far along its own body, and the band clock
+          const g = ch * 4, row = where[(mid + x) * 2 + 1] * 32 + 96;
+          const own = row > 104 ? 104 + (row - 104) / (0.75 + 0.25 * p[g + 1]) : row;
+          const clock = 2 * Math.PI * (8.5 + 3.5 * p[g + 6]) * (own - 40) / 150;
+          p[g + skins + 2] = (own - 96) / 32; p[g + skins + 3] = Math.sin(clock); p[g + skins + 4] = Math.cos(clock);
+        }
+        for (let q = 0, t = 0; q < hidden; q++, t += inputs) {
+          let v = b1[q];
+          for (let i = 0; i < inputs; i++) v += w1[t + i] * p[i];
+          if (v <= 0) continue;
+          const u = q * ch;
+          for (let i = 0; i < ch; i++) next[c + i] += v * w2[u + i];
+        }
+      }
+    }
+    const living = this.alive(next, after);
+    for (let i = 0; i < w * h; i++) {
+      if (!(before[i] && after[i])) next.fill(0, i * ch, i * ch + ch);
+    }
+    this.s = next;
+    this.next = s;
+    return living;
+  }
+}
+
+// The slow currents in the tissue. Speeds are in cells per second.
+class Flow {
+  constructor(w, h) {
+    Object.assign(this, { w, h, u: new Float32Array(w * h), v: new Float32Array(w * h) });
+  }
+
+  // Three movements together: a stream upwards, slowly wandering whirls, and breathing
+  // (zones that swell while others shrink). seconds: the time; dt: length of one step.
+  // zones: extra swelling around given rows, [[row, strength], ...], for the sound.
+  set(seconds, dt, { stream = 0.5, whirl = 0.8, breath = 0.5, zones = [] } = {}) {
+    const { w, h, u, v } = this, X = 2 * Math.PI / w, Y = 2 * Math.PI / h;
+    for (let y = 0; y < h; y++) {
+      const a = 3 * Y * y + seconds / 23, b = 5 * Y * y - seconds / 31, c = 2 * Y * y + seconds / 17;
+      let swell = breath * Math.sin(c) * Math.sin(seconds / 5);
+      for (const [row, amount] of zones) { // pushes the tissue away from the row: it swells there
+        const d = (((y - row) % h) + 1.5 * h) % h - h / 2, z = d / 14;
+        swell += amount * 4 * z * Math.exp(-z * z);
+      }
+      for (let x = 0; x < w; x++) {
+        const i = y * w + x, p = X * x + seconds / 41, q = X * x - seconds / 37;
+        // Whirls come from a stream function, so by themselves they neither stretch nor squeeze.
+        u[i] = dt * whirl * (Math.cos(a) * Math.sin(p) * 3 * Y / X + Math.cos(b) * Math.sin(q) * 5 * Y / X);
+        v[i] = dt * (-stream + swell - whirl * (Math.sin(a) * Math.cos(p) + Math.sin(b) * Math.cos(q)));
+      }
+    }
+  }
+}
+// A sideways bend of the figure on the screen only (the tail sways): row y is shifted by shift(y) cells.
+// A wave runs from row from to row to, growing towards the end; amp in cells, phase in radians.
+const Sway = {
+  none: { amp: 0, phase: 0, from: 0, to: 1 },
+  shift({ amp, phase, from, to }, y) {
+    const u = Math.min(1, Math.max(0, (y - from) / (to - from)));
+    return amp * Math.pow(u, 1.5) * Math.sin(phase - 5 * u);
+  },
+};
+
+if (typeof module !== "undefined") module.exports = { Organism, Flow, Sway };
+
+// The organism on the graphics chip (WebGL2): every cell is a pixel, every step a few drawing passes.
+// Same rule and same behaviour as Organism and Flow in sim.js, which stay as the fallback.
+// The 16 numbers of a cell live in four RGBA images: 16-bit floats where the chip can draw into them (as
+// exact as the rule needs), otherwise 8 bits (byte b means (b - 127) / 63.5, so -2..2 with 0 exactly at 127):
+// enough for the textures, but a figure such as the gecko loses its fine markings. Rows run downwards as in sim.js; the screen is drawn upright.
+class GpuOrganism {
+  // mode "buffer": the weights in uniform buffers (the default); "texture": in a float image (the fallback).
+  // bits: 16 (when the chip can) or 8.
+  // whisper: cells get their place from their neighbours, counted from the seed (see whisper.js), not from the panel.
+  constructor(canvas, weights, shape, w, h, mode = "buffer", bits = 16, whisper = false) {
+    const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: false });
+    if (!gl) throw new Error("no WebGL2");
+    Object.assign(this, shape, { gl, w, h });
+    this.float = bits === 16 && !!(gl.getExtension("EXT_color_buffer_float") ||
+      gl.getExtension("EXT_color_buffer_half_float"));  // some phones have only the second
+    if (this.float) {  // can it really draw into one?
+      try { this.makeTarget(1, true); } catch (e) { this.float = false; }
+    }
+    this.bits = this.float ? 16 : 8;
+    this.place = shape.place || 0;
+    this.whisper = whisper;
+    if (whisper && !this.float) throw new Error("whispering needs 16 bits");
+    const { ch, hidden, skins } = this;
+    if (ch !== 16 || hidden % 4) throw new Error("unexpected rule shape");
+    this.extra = Math.ceil((skins + this.place) / 4);  // vec4 groups for the genome and position inputs
+    this.groups = 16 + this.extra;                     // input vec4 groups
+    this.genome = new Float32Array(h * skins);
+    this.genomePix = new Float32Array(h * this.extra * 4);
+    this.wounds = [];
+    this.pending = null; // "clear" or [x, y] for a seed
+    this.cutRow = -1;    // remove everything from this row down at the next step (a lost tail); -1: nothing
+    this.frame = 0;
+    this.alpha = new Uint8Array(w * h * 4);
+    this.mode = mode;
+    this.buildWeights(weights);
+    if (mode === "buffer") this.planBuffers();
+    this.buildPrograms();
+    if (mode === "buffer") this.bindBuffers();
+    this.states = [0, 1, 2].map(() => this.makeState());
+    this.cur = 0;
+    this.shown = this.makeTarget(1);
+    this.genomeTex = this.makeTexture(this.extra, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, null);
+    this.vao = gl.createVertexArray();
+    if (whisper) this.places = [0, 1].map(() => this.makeTarget(1, true));  // x, y, known, turn (1 head up, -1 head down) * (number of the figure's genome + 1)
+    this.clear();
+  }
+
+  makeTexture(w, h, internal, format, type, data) {
+    const gl = this.gl, t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, internal, w, h, 0, format, type, data);
+    for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, p, gl.NEAREST);
+    for (const p of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE);
+    return t;
+  }
+
+  makeTarget(n, float = false) {
+    const gl = this.gl, tex = [], fb = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+    for (let i = 0; i < n; i++) {
+      tex.push(float ? this.makeTexture(this.w, this.h, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, null)
+                     : this.makeTexture(this.w, this.h, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, null));
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, tex[i], 0);
+    }
+    gl.drawBuffers(tex.map((_, i) => gl.COLOR_ATTACHMENT0 + i));
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error("framebuffer incomplete");
+    return { fb, tex };
+  }
+
+  makeState() { return this.makeTarget(4, this.float); }
+
+  // Weights as RGBA32F texels. fc1: row g (4 hidden units), texels 4i..4i+3 = the 4 units' weights for
+  // input group i. Bias: row G1. fc2: rows G1+1..G1+4 (4 channels each), texels 4g.. = for hidden group g.
+  buildWeights(weights) {
+    const { hidden, skins, place, groups, ch } = this, inputs = ch * 4 + skins + place;
+    const n1 = hidden * inputs, G1 = hidden / 4;
+    const W = Math.max(groups, G1) * 4, H = G1 + 5, t = new Float32Array(W * H * 4);
+    const at = (x, y) => (y * W + x) * 4;
+    for (let g = 0; g < G1; g++) for (let i = 0; i < groups; i++) for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+      const unit = g * 4 + r, input = i * 4 + c;
+      if (input < inputs) t[at(i * 4 + r, g) + c] = weights[unit * inputs + input];
+    }
+    for (let q = 0; q < hidden; q++) t[at(q >> 2, G1) + (q & 3)] = weights[n1 + q];
+    const w2 = n1 + hidden; // stored [hidden][ch]
+    for (let o = 0; o < 4; o++) for (let g = 0; g < G1; g++) for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+      t[at(g * 4 + r, G1 + 1 + o) + c] = weights[w2 + (g * 4 + c) * ch + o * 4 + r];
+    }
+    this.weightTex = this.makeTexture(W, H, this.gl.RGBA32F, this.gl.RGBA, this.gl.FLOAT, t);
+    this.G1 = G1;
+    this.texels = { t, W };
+  }
+
+  // Uniform buffers hold at most MAX_UNIFORM_BLOCK_SIZE bytes (16 KB guaranteed), so the weights are
+  // spread over several: the first ones hold the first layer, a few hidden groups each; the last one
+  // holds the biases and the second layer.
+  planBuffers() {
+    const gl = this.gl, { groups, G1 } = this, { t, W } = this.texels;
+    const bytes = Math.min(gl.getParameter(gl.MAX_UNIFORM_BLOCK_SIZE), GpuOrganism.maxBlockBytes || Infinity); // a limit for tests
+    const room = Math.floor(bytes / 16);  // vec4s per buffer
+    const per = Math.floor(room / (groups * 4));                                // hidden groups per buffer
+    const texel = (x, y) => t.subarray((y * W + x) * 4, (y * W + x) * 4 + 4);
+    const blocks = [];
+    for (let g0 = 0; g0 < G1; g0 += per) {
+      const g1 = Math.min(G1, g0 + per), data = new Float32Array((g1 - g0) * groups * 4 * 4);
+      for (let g = g0; g < g1; g++) for (let x = 0; x < groups * 4; x++) data.set(texel(x, g), ((g - g0) * groups * 4 + x) * 4);
+      blocks.push({ g0, g1, data });
+    }
+    const last = new Float32Array((G1 + 16 * G1) * 4);  // G1 biases, then 4 rows of 4 * G1 texels
+    for (let g = 0; g < G1; g++) last.set(texel(g, G1), g * 4);
+    for (let o = 0; o < 4; o++) for (let x = 0; x < G1 * 4; x++) last.set(texel(x, G1 + 1 + o), (G1 + o * G1 * 4 + x) * 4);
+    if (per < 1 || last.length / 4 > room || blocks.length + 1 > gl.getParameter(gl.MAX_FRAGMENT_UNIFORM_BLOCKS)) {
+      throw new Error("uniform buffers too small");
+    }
+    this.blocks = blocks;
+    this.lastBlock = last;
+  }
+
+  bindBuffers() {
+    const gl = this.gl, p = this.rule.p;
+    this.buffers = [];
+    [...this.blocks.map(b => b.data), this.lastBlock].forEach((data, i) => {
+      const buf = this.buffers[i] = gl.createBuffer();
+      gl.bindBuffer(gl.UNIFORM_BUFFER, buf);
+      gl.bufferData(gl.UNIFORM_BUFFER, data, gl.STATIC_DRAW);
+      gl.uniformBlockBinding(p, gl.getUniformBlockIndex(p, "B" + i), i);
+      gl.bindBufferBase(gl.UNIFORM_BUFFER, i, buf);
+    });
+  }
+
+  // Another rule of the same shape, while the cells live on (page_play.html).
+  setWeights(weights) {
+    const gl = this.gl;
+    gl.deleteTexture(this.weightTex);
+    this.buildWeights(weights);
+    if (this.mode !== "buffer") return;
+    this.planBuffers();
+    [...this.blocks.map(b => b.data), this.lastBlock].forEach((data, i) => {
+      gl.bindBuffer(gl.UNIFORM_BUFFER, this.buffers[i]);
+      gl.bufferSubData(gl.UNIFORM_BUFFER, 0, data);
+    });
+  }
+
+  // A rule with a sense of position gets, after the genome, the cell's distance to the middle of the panel
+  // in units of 32 cells: x, then y (as Organism.settle in sim.js).
+  placeCode() {
+    const where = this.whisper ? ["here.x", "here.y"] : ["(float(p.x) - float(W / 2)) / 32.0", "(float(p.y) - float(H / 2)) / 32.0"];
+    let first = "";
+    if (this.place === 5) {  // geckos of all kinds: how far along its own body, and the band clock (as in sim.js)
+      first = `float row = ${where[1]} * 32.0 + 96.0;
+        float own = row > 104.0 ? 104.0 + (row - 104.0) / (0.75 + 0.25 * in_[16][1]) : row;
+        float clock = 6.283185307 * (8.5 + 3.5 * in_[17][2]) * (own - 40.0) / 150.0;
+        `;
+      where.push("(own - 96.0) / 32.0", "sin(clock)", "cos(clock)");
+    }
+    return first + where.slice(0, this.place).map((v, i) => {
+      const j = this.skins + i;
+      return `in_[${16 + (j >> 2)}][${j & 3}] = ${v};`;
+    }).join(" ");
+  }
+
+  // The network in GLSL, reading the weights from the image or from the uniform buffers.
+  networkCode() {
+    const { groups, G1 } = this;
+    const hidden = (read, bias) => `
+            vec4 v = ${bias};
+            for (int i = 0; i < ${groups}; i++) {
+              v += vec4(dot(${read("i * 4")}, in_[i]), dot(${read("i * 4 + 1")}, in_[i]),
+                        dot(${read("i * 4 + 2")}, in_[i]), dot(${read("i * 4 + 3")}, in_[i]));
+            }
+            v = max(v, 0.0);`;
+    const out = (read) => [0, 1, 2, 3].map(o => `
+            d${o} += v * mat4(${[0, 1, 2, 3].map(r => read(o, r)).join(", ")});`).join("");
+    if (this.mode !== "buffer") {
+      return `
+          for (int g = 0; g < ${G1}; g++) {${hidden(x => `texelFetch(weights, ivec2(${x}, g), 0)`, `texelFetch(weights, ivec2(g, ${G1}), 0)`)}
+            int x = g * 4;  // texel x + r holds output channel r's weights for the four hidden units: v * M${out((o, r) => `texelFetch(weights, ivec2(x + ${r}, ${G1 + 1 + o}), 0)`)}
+          }`;
+    }
+    const n = this.blocks.length;
+    return this.blocks.map((b, j) => `
+          for (int g = ${b.g0}; g < ${b.g1}; g++) {
+            int base = (g - ${b.g0}) * ${groups * 4};${hidden(x => `w${j}[base + ${x}]`, `w${n}[g]`)}${out((o, r) => `w${n}[${G1} + ${o * G1 * 4} + g * 4 + ${r}]`)}
+          }`).join("");
+  }
+
+  program(fragment) {
+    const gl = this.gl, vs = `#version 300 es
+      void main() { vec2 p = vec2(float((gl_VertexID & 1) * 4 - 1), float((gl_VertexID & 2) * 2 - 1)); gl_Position = vec4(p, 0, 1); }`;
+    const p = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fragment]]) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      gl.attachShader(p, s);
+    }
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {};
+    for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) {
+      const name = gl.getActiveUniform(p, i).name.replace(/\[0\]$/, "");
+      u[name] = gl.getUniformLocation(p, name);
+    }
+    return { p, u };
+  }
+
+  buildPrograms() {
+    const { w, h, groups, G1, extra } = this;
+    const head = `#version 300 es
+      precision highp float; precision highp int; precision highp sampler2D;
+      const int W = ${w}, H = ${h};
+      uniform sampler2D s0, s1, s2, s3;
+      ${this.float ? `vec4 dec(vec4 t) { return t; }
+      vec4 enc(vec4 v) { return clamp(v, -8.0, 8.0); }` : `vec4 dec(vec4 t) { return (t * 255.0 - 127.0) / 63.5; }
+      vec4 enc(vec4 v) { return clamp((v * 63.5 + 127.0) / 255.0, 0.0, 1.0); }`}
+      ivec2 wrap(ivec2 p) { return ivec2((p.x + W) % W, (p.y + H) % H); }
+      vec4 get(sampler2D s, ivec2 p) { return dec(texelFetch(s, wrap(p), 0)); }
+      float alpha(ivec2 p) { return get(s0, p).a; }
+      bool alive(ivec2 p) {  // it or one of its eight neighbours has an alive value above 0.1
+        for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) if (alpha(p + ivec2(dx, dy)) > 0.1) return true;
+        return false;
+      }
+      ivec2 cell() { return ivec2(int(gl_FragCoord.x), int(gl_FragCoord.y)); }
+    `;
+    const outs = `layout(location = 0) out vec4 o0; layout(location = 1) out vec4 o1;
+      layout(location = 2) out vec4 o2; layout(location = 3) out vec4 o3;`;
+
+    // 1. The rule: perception of the 3x3 neighbourhood, then the small network.
+    this.rule = this.program(head + outs + `
+      uniform sampler2D weights, genome;${this.whisper ? "\n      uniform sampler2D places;" : ""}
+      ${this.mode === "buffer" ? [...this.blocks.map(b => b.data.length / 4), this.lastBlock.length / 4]
+          .map((size, i) => `layout(std140) uniform B${i} { vec4 w${i}[${size}]; };`).join("\n      ") : ""}
+      uniform float fire;
+      uniform uint seed;
+      float random(uvec2 p) {
+        uint v = p.x * 1973u + p.y * 9277u + seed * 26699u;
+        v = (v ^ (v >> 16)) * 0x45d9f3bu; v = (v ^ (v >> 16)) * 0x45d9f3bu; v ^= v >> 16;
+        return float(v & 0xffffffu) / 16777216.0;
+      }
+      void perceive(sampler2D s, ivec2 p, out vec4 c, out vec4 sx, out vec4 sy, out vec4 lap) {
+        vec4 a = get(s, p + ivec2(-1, -1)), b = get(s, p + ivec2(0, -1)), d = get(s, p + ivec2(1, -1));
+        vec4 f = get(s, p + ivec2(-1, 0)); c = get(s, p); vec4 j = get(s, p + ivec2(1, 0));
+        vec4 k = get(s, p + ivec2(-1, 1)), m = get(s, p + ivec2(0, 1)), o = get(s, p + ivec2(1, 1));
+        sx = (d - a + 2.0 * (j - f) + o - k) / 8.0;
+        sy = (k - a + 2.0 * (m - b) + o - d) / 8.0;
+        lap = (a + d + k + o + 2.0 * (b + f + j + m) - 12.0 * c) / 8.0;
+      }
+      void main() {
+        ivec2 p = cell();
+        vec4 old[4];
+        old[0] = get(s0, p); old[1] = get(s1, p); old[2] = get(s2, p); old[3] = get(s3, p);
+        o0 = enc(old[0]); o1 = enc(old[1]); o2 = enc(old[2]); o3 = enc(old[3]);
+        if (!alive(p) || random(uvec2(p)) >= fire) return;  // dead cells stay dead; others skip at random
+        ${this.whisper ? "vec4 here = texelFetch(places, p, 0); if (here.z < 0.5) return;" : ""}
+        float way = ${this.whisper ? "sign(here.w)" : "1.0"};  // a head-down cell feels its neighbours the other way round
+        vec4 in_[${groups}];
+        vec4 c, sx, sy, lap;
+        perceive(s0, p, c, sx, sy, lap);
+        for (int k = 0; k < 4; k++) in_[k] = vec4(c[k], way * sx[k], way * sy[k], lap[k]);
+        perceive(s1, p, c, sx, sy, lap);
+        for (int k = 0; k < 4; k++) in_[4 + k] = vec4(c[k], way * sx[k], way * sy[k], lap[k]);
+        perceive(s2, p, c, sx, sy, lap);
+        for (int k = 0; k < 4; k++) in_[8 + k] = vec4(c[k], way * sx[k], way * sy[k], lap[k]);
+        perceive(s3, p, c, sx, sy, lap);
+        for (int k = 0; k < 4; k++) in_[12 + k] = vec4(c[k], way * sx[k], way * sy[k], lap[k]);
+        for (int e = 0; e < ${extra}; e++) in_[16 + e] = texelFetch(genome, ivec2(e, ${this.whisper ? "int(abs(here.w)) - 1" : "p.y"}), 0);
+        ${this.placeCode()}
+        vec4 d0 = vec4(0), d1 = vec4(0), d2 = vec4(0), d3 = vec4(0);
+        ${this.networkCode()}
+        o0 = enc(old[0] + d0); o1 = enc(old[1] + d1); o2 = enc(old[2] + d2); o3 = enc(old[3] + d3);
+      }`);
+
+    // 2. Keep only cells that were alive before and after; apply wounds, seeds and clearing.
+    this.keep = this.program(head + outs + `
+      uniform sampler2D n0, n1, n2, n3;   // the state after the rule (s0..s3: before)
+      uniform vec3 wounds[32];
+      uniform int woundCount, action;     // action: 0 nothing, 1 clear all, 2 seed at seedAt
+      uniform ivec2 seedAt;
+      uniform int cutRow;${this.whisper ? "\n      uniform sampler2D places;" : ""}
+      bool aliveAfter(ivec2 p) {
+        for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) if (dec(texelFetch(n0, wrap(p + ivec2(dx, dy)), 0)).a > 0.1) return true;
+        return false;
+      }
+      void main() {
+        ivec2 p = cell();
+        bool keep = alive(p) && aliveAfter(p);
+        vec2 q = vec2(p);
+        for (int i = 0; i < 32; i++) {
+          if (i >= woundCount) break;
+          vec2 d = q - wounds[i].xy;
+          if (dot(d, d) <= wounds[i].z * wounds[i].z) keep = false;
+        }
+        ${this.whisper ? `vec4 here = texelFetch(places, p, 0);  // the cut counts from each figure's own middle
+        if (action == 1 || here.z < 0.5 || (cutRow >= 0 && here.y * 32.0 >= float(cutRow))) keep = false;`
+        : "if (action == 1 || (cutRow >= 0 && p.y >= cutRow)) keep = false;"}
+        vec4 z = enc(vec4(0));
+        o0 = keep ? texelFetch(n0, p, 0) : z; o1 = keep ? texelFetch(n1, p, 0) : z;
+        o2 = keep ? texelFetch(n2, p, 0) : z; o3 = keep ? texelFetch(n3, p, 0) : z;
+        if (action == 2 && p == seedAt) { o0 = enc(vec4(0, 0, 0, 1)); o1 = enc(vec4(1)); o2 = enc(vec4(1)); o3 = enc(vec4(1)); }
+      }`);
+
+    // 2b. Whispering: a living cell without a place takes it from a neighbour that has one.
+    if (this.whisper) this.tell = this.program(head + `
+      uniform sampler2D places;
+      uniform ivec2 seedAt;
+      uniform vec2 seedPlace;
+      uniform float seedTurn;
+      out vec4 o;
+      void main() {
+        ivec2 p = cell();
+        o = vec4(0);
+        if (p == seedAt) { o = vec4(seedPlace, 1, seedTurn); return; }
+        if (!alive(p)) return;
+        o = texelFetch(places, p, 0);
+        if (o.z > 0.5) return;
+        ivec2 around[8] = ivec2[8](ivec2(0, -1), ivec2(-1, 0), ivec2(1, 0), ivec2(0, 1), ivec2(-1, -1), ivec2(1, -1), ivec2(-1, 1), ivec2(1, 1));
+        for (int i = 0; i < 8; i++) {
+          ivec2 q = p + around[i];
+          if (q.x < 0 || q.y < 0 || q.x >= W || q.y >= H) continue;
+          vec4 n = texelFetch(places, q, 0);
+          if (n.z > 0.5) { o = vec4(n.xy - sign(n.w) * vec2(around[i]) / 32.0, 1, n.w); return; }
+        }
+      }`);
+
+    // 3. The flow: carry the tissue along the currents (the same formula as Flow in sim.js).
+    const currents = `
+      uniform float dt, stream, whirl, breath;
+      uniform vec4 phase;     // seconds/23, /31, /17, /5, each taken modulo 2 pi on the CPU
+      uniform vec2 phase2;    // seconds/41, /37
+      uniform vec2 zones[3];  // row, strength
+      const float PI2 = 6.283185307;
+      vec2 source(ivec2 p) {  // where the tissue now at p comes from
+        float x = float(p.x), y = float(p.y), X = PI2 / float(W), Y = PI2 / float(H);
+        float a = 3.0 * Y * y + phase.x, b = 5.0 * Y * y - phase.y, c = 2.0 * Y * y + phase.z;
+        float swell = breath * sin(c) * sin(phase.w);
+        for (int i = 0; i < 3; i++) {
+          float d = mod(y - zones[i].x + 1.5 * float(H), float(H)) - float(H) / 2.0, z = d / 14.0;
+          swell += zones[i].y * 4.0 * z * exp(-z * z);
+        }
+        float P = X * x + phase2.x, Q = X * x - phase2.y;
+        float u = dt * whirl * (cos(a) * sin(P) * 3.0 * Y / X + cos(b) * sin(Q) * 5.0 * Y / X);
+        float v = dt * (-stream + swell - whirl * (sin(a) * cos(P) + sin(b) * cos(Q)));
+        return vec2(x - u, y - v);
+      }`;
+    this.carry = this.program(head + outs + currents + `
+      vec4 lerp4(sampler2D s, ivec2 a, ivec2 b, ivec2 c, ivec2 d, vec4 wt) {
+        return wt.x * get(s, a) + wt.y * get(s, b) + wt.z * get(s, c) + wt.w * get(s, d);
+      }
+      void main() {
+        ivec2 p = cell();
+        vec2 f = source(p), f0 = floor(f), t = f - f0;
+        ivec2 i0 = ivec2(f0);
+        ivec2 A = i0, B = i0 + ivec2(1, 0), C = i0 + ivec2(0, 1), D = i0 + ivec2(1, 1);
+        vec4 wt = vec4((1.0 - t.x) * (1.0 - t.y), t.x * (1.0 - t.y), (1.0 - t.x) * t.y, t.x * t.y);
+        o0 = enc(lerp4(s0, A, B, C, D, wt)); o1 = enc(lerp4(s1, A, B, C, D, wt));
+        o2 = enc(lerp4(s2, A, B, C, D, wt)); o3 = enc(lerp4(s3, A, B, C, D, wt));
+      }`);
+
+    // 4. What is shown: eased towards the colours, turned and dimmed by a colour matrix.
+    this.ease = this.program(head + `
+      uniform sampler2D before;
+      uniform float amount;
+      out vec4 o;
+      void main() { ivec2 p = cell(); o = mix(texelFetch(before, p, 0), clamp(get(s0, p), 0.0, 1.0), amount); }`);
+    // 5. Which cells live (alive value above 0.1), as bytes to read back.
+    this.count = this.program(head + `
+      out vec4 o;
+      void main() { o = vec4(alpha(cell()) > 0.1 ? 1.0 : 0.0); }`);
+    // 6. On the screen, upright. Optionally bent: each row shifted sideways by sway (see Sway in sim.js),
+    // between two cells blended, so the bend moves smoothly; the rule itself never sees it.
+    this.show = this.program(head + `
+      uniform sampler2D shown;
+      uniform mat3 colour;
+      uniform vec4 sway;  // amplitude in cells, phase, first and last row of the bend${this.whisper ? `
+      uniform vec4 figures[16];  // whispering: middle x, y, phase and turn of each figure; sway.zw then count from the middle
+      uniform int figureCount;` : ""}
+      out vec4 o;
+      vec3 at(int x, int y) { return x < 0 || x >= W ? vec3(0) : texelFetch(shown, ivec2(x, y), 0).rgb; }
+      void main() {
+        ivec2 p = cell();
+        int y = H - 1 - p.y;
+        float row = float(y), phase = sway.y, side = 1.0;
+        ${this.whisper ? `float best = 1e9; row = -1e9;  // the figure whose tail may be here: the nearest sideways
+        for (int i = 0; i < 16; i++) {
+          if (i >= figureCount) break;
+          float d = abs(float(p.x) - figures[i].x), r = (float(y) - figures[i].y) * figures[i].w;
+          if (r > -80.0 && r < 80.0 && d < best) { best = d; row = r; phase = sway.y + figures[i].z; side = figures[i].w; }
+        }` : ""}
+        float u = clamp((row - sway.z) / (sway.w - sway.z), 0.0, 1.0);
+        float x = float(p.x) - side * sway.x * pow(u, 1.5) * sin(phase - 5.0 * u), x0 = floor(x);
+        vec3 c = mix(at(int(x0), y), at(int(x0) + 1, y), x - x0);
+        o = vec4(clamp(colour * c, 0.0, 1.0), 1);
+      }`);
+  }
+
+  // Run a program into target, with the textures of the current state as s0..s3.
+  pass(prog, target, from, extra = () => {}) {
+    const gl = this.gl;
+    gl.useProgram(prog.p);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, target ? target.fb : null);
+    gl.viewport(0, 0, this.w, this.h);
+    let unit = 0;
+    const bind = (name, tex) => {
+      if (prog.u[name] == null) return;
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.uniform1i(prog.u[name], unit++);
+    };
+    from.tex.forEach((t, i) => bind("s" + i, t));
+    extra(bind, prog.u);
+    gl.bindVertexArray(this.vao);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  next() { return [0, 1, 2].filter(i => i !== this.cur); }
+
+  clear() { this.pending = "clear"; this.step(0); }
+  seed(x, y, dx = 0, dy = 0, turn = 1, slot = 0) {  // whispering only: dx, dy: which spot of the body the seed is, from its middle; turn: 1 head up, -1 head down; slot: which row of genome is its own
+    this.pending = [Math.floor(x), Math.floor(y)];
+    this.seedPlace = [dx / 32, dy / 32];
+    this.seedTurn = turn * (slot + 1);
+    this.step(0);
+  }
+  wound(x, y, r) { if (this.wounds.length < 32) this.wounds.push([x, y, r]); }
+  cut(row) { this.cutRow = Math.max(0, Math.floor(row)); }
+
+  step(fire = 0.5) {
+    const gl = this.gl, [a, b] = this.next(), S = this.states;
+    for (let y = 0; y < this.h; y++) for (let k = 0; k < this.skins; k++) this.genomePix[y * this.extra * 4 + k] = this.genome[y * this.skins + k];
+    gl.bindTexture(gl.TEXTURE_2D, this.genomeTex);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, this.extra, this.h, gl.RGBA, gl.FLOAT, this.genomePix);
+    if (this.whisper) {
+      this.pass(this.tell, this.places[1], S[this.cur], (bind, u) => {
+        bind("places", this.places[0].tex[0]);
+        gl.uniform2f(u.seedPlace, ...(this.seedPlace || [0, 0]));
+        gl.uniform1f(u.seedTurn, this.seedTurn || 1);
+        gl.uniform2i(u.seedAt, ...(Array.isArray(this.pending) ? this.pending : [-1, -1]));
+      });
+      this.places.reverse();
+    }
+    this.pass(this.rule, S[a], S[this.cur], (bind, u) => {
+      if (this.whisper) bind("places", this.places[0].tex[0]);
+      bind("weights", this.weightTex);
+      bind("genome", this.genomeTex);
+      gl.uniform1f(u.fire, fire);
+      gl.uniform1ui(u.seed, ++this.frame);
+    });
+    this.pass(this.keep, S[b], S[this.cur], (bind, u) => {
+      S[a].tex.forEach((t, i) => bind("n" + i, t));
+      if (this.whisper) bind("places", this.places[0].tex[0]);
+      const list = new Float32Array(96);
+      this.wounds.forEach((v, i) => list.set(v, i * 3));
+      gl.uniform3fv(u.wounds, list);
+      gl.uniform1i(u.woundCount, this.wounds.length);
+      gl.uniform1i(u.action, this.pending === "clear" ? 1 : this.pending ? 2 : 0);
+      gl.uniform2i(u.seedAt, ...(Array.isArray(this.pending) ? this.pending : [-1, -1]));
+      gl.uniform1i(u.cutRow, this.cutRow);
+    });
+    this.wounds = [];
+    this.cutRow = -1;
+    this.pending = null;
+    this.cur = b;
+  }
+
+  // The same currents as Flow.set; dt is the length of one step in seconds.
+  flow(seconds, dt, { stream = 0.5, whirl = 0.8, breath = 0.5, zones = [] } = {}) {
+    const gl = this.gl, [a] = this.next(), m = v => v % (2 * Math.PI);
+    const currents = u => {
+      gl.uniform1f(u.dt, dt);
+      gl.uniform1f(u.stream, stream);
+      gl.uniform1f(u.whirl, whirl);
+      gl.uniform1f(u.breath, breath);
+      gl.uniform4f(u.phase, m(seconds / 23), m(seconds / 31), m(seconds / 17), m(seconds / 5));
+      gl.uniform2f(u.phase2, m(seconds / 41), m(seconds / 37));
+      const z = new Float32Array(6);
+      zones.slice(0, 3).forEach(([row, amount], i) => z.set([row, amount], i * 2));
+      gl.uniform2fv(u.zones, z);
+    };
+    this.pass(this.carry, this.states[a], this.states[this.cur], (bind, u) => currents(u));
+    this.cur = a;
+  }
+
+  // Number of living cells (reads the image back, so only now and then).
+  living() {
+    const gl = this.gl, target = this.countTarget || (this.countTarget = this.makeTarget(1));
+    this.pass(this.count, target, this.states[this.cur]);
+    gl.readBuffer(gl.COLOR_ATTACHMENT0);
+    gl.readPixels(0, 0, this.w, this.h, gl.RGBA, gl.UNSIGNED_BYTE, this.alpha);
+    let n = 0;
+    for (let i = 3; i < this.alpha.length; i += 4) n += this.alpha[i] > 127;
+    return n;
+  }
+
+  // Replace the full state (16 numbers per cell, rows downwards), for tests.
+  load(state) {
+    const gl = this.gl, px = this.float ? new Float32Array(this.w * this.h * 4) : new Uint8Array(this.w * this.h * 4);
+    for (let t = 0; t < 4; t++) {
+      for (let i = 0; i < this.w * this.h; i++) for (let c = 0; c < 4; c++) {
+        const v = state[i * 16 + t * 4 + c];
+        px[i * 4 + c] = this.float ? v : Math.max(0, Math.min(255, Math.round(v * 63.5 + 127)));
+      }
+      gl.bindTexture(gl.TEXTURE_2D, this.states[this.cur].tex[t]);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, this.w, this.h, gl.RGBA, this.float ? gl.FLOAT : gl.UNSIGNED_BYTE, px);
+    }
+  }
+
+  // The full state as numbers, rows downwards, for tests.
+  read() {
+    const gl = this.gl, out = new Float32Array(this.w * this.h * 16);
+    const px = this.float ? new Float32Array(this.w * this.h * 4) : new Uint8Array(this.w * this.h * 4);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.states[this.cur].fb);
+    for (let t = 0; t < 4; t++) {
+      gl.readBuffer(gl.COLOR_ATTACHMENT0 + t);
+      gl.readPixels(0, 0, this.w, this.h, gl.RGBA, this.float ? gl.FLOAT : gl.UNSIGNED_BYTE, px);
+      for (let i = 0; i < this.w * this.h; i++) for (let c = 0; c < 4; c++) {
+        out[i * 16 + t * 4 + c] = this.float ? px[i * 4 + c] : (px[i * 4 + c] - 127) / 63.5;
+      }
+    }
+    return out;
+  }
+
+  // Draw on the canvas. amount: how far the shown colours move towards the real ones; colour: 3x3 matrix.
+  draw(amount, colour, sway = Sway.none) {
+    const gl = this.gl, tmp = this.shownTmp || (this.shownTmp = this.makeTarget(1));
+    this.pass(this.ease, tmp, this.states[this.cur], (bind, u) => { bind("before", this.shown.tex[0]); gl.uniform1f(u.amount, amount); });
+    [this.shown, this.shownTmp] = [tmp, this.shown];
+    this.pass(this.show, null, this.states[this.cur], (bind, u) => {
+      bind("shown", this.shown.tex[0]);
+      gl.uniformMatrix3fv(u.colour, true, colour); // given row by row
+      gl.uniform4f(u.sway, sway.amp, sway.phase, sway.from, sway.to);
+      if (this.whisper) {
+        const list = new Float32Array(64), figures = (sway.figures || []).slice(-16);
+        figures.forEach((f, i) => list.set([f[0], f[1], f[2], f[3] ?? 1], i * 4));
+        gl.uniform4fv(u.figures, list);
+        gl.uniform1i(u.figureCount, figures.length);
+      }
+    });
+  }
+}
+if (typeof module !== "undefined") module.exports = { GpuOrganism };
+
+const RULE = {"names": ["veins", "cells", "eyes", "labyrinth", "leopard", "crocodile"], "pad": 0, "shape": {"ch": 16, "hidden": 128, "skins": 6, "place": 0}, "weights": "HLNyPpQaY714cse8ZVC0vUZNj753KhM+Q+chPlACNj7xwPw9U+BXPWTNpLtnrxK+w2BzvYg8OD4A9gw+XLV3PcjoDj4iAF08lmNQvhqeNL6JYZ69qbeivS4LHj6cfkc+xUqzPUbpCT4SDZq92vMAvjNtG753GaY92wKmvPfD1D0ffUW+bxs9vqAu3T3lzI4+WxAOPqoBtT3Y7lw+OcZ1vj5jXLwP2xQ+6STrvXeIIr6yxna9jhvYPW8UFT5Ohs67iZ6kPSlS/zxyyDq+SpL2vaO5hjw2cbI9AAzgvJYYEr2dcK491DDiPY8HBz73DBM8kYr2PPVjLTxnSJ49NBVmPe7Drr2jr0g+ge5hvBMgL75wdh0+H2fmPVt1s7xoGPg8qW7Pu8Y0Gj7Mnkk+daOEPs2E6rxhehG+xpwUPQs6LD5n2mq9fPSlPRNEQTsJFBU+fBd6PYTboT5AWxE+pudFPrWYpz2sA+I9Mtz4vQCtWL3QeYo+iNtpPUZO7z1KJ1o+nvogviEdl70H4zC+sWQuPnPpqD1Sc0++BYrzvfKRVL7SftQ9iIUVPu2Hd7sbw58+JSTBPiqRZz7Gea29cidvPtPpk70ejGe+cFY1vWW69D7P+hc+ijXovRJ8Bz6xsIg+TIgMPp3fgzyO+mU+7eUGPsTEeD6ZY3i9Pb5HviSJbD73IDk9v3n1vLfMXz0PCN29uX+4Psv7I71tHRs+UP1nvgupxj39LwA9NiUxPgTcw7x8xQm/U2OcPs0zCr6P2kA+4MI5v6wTQ73vZ3m+W9uEPdH06b3vHwC+ha4JPnkGtjxh0Jy9j7RcPB1gTj57IoQ9S83zPKeKkL2IGMg8/+OVPVVlX7yd8ZU+ewPSvoQZET6B9Dq+9CfIve0aLz42WPm8a/YRPmxLiL6buxS+fP7ePZsrID65MUk+607bvXycB72JKDc+rZOcvvwdjb4YkQA+yS2rvSckIz5LnOQ9I2eDPZoajr0xB3m+iwANvm+pCz1dZIS9bsflvnj1Hz0tDa29coQyvtICBb7q/EG+fBUzvo56tjy9Mm2+/cLJu3hIxD3iyrS7W6W+vP5v677UTfO8Yl+VPY+O6zxa5yy+Ic/kPQCmhzzxIdk8P1zbva3HQb76/TW+4tOXvBhZCr7z/uM8iB8NvQsyJL5eQe293U1QPmcAhr0Aztq9uMyJvl/jkr4gVxo+K7iAPZ/2w72ck0q+s5cDPrYZVb5p0zU8xAk/PW83tz0d2iG9fd7MPCYwr71Zimq+KihDPciWmj0bOSM9/+lWvejPNr1vQBY+mPLaPF2iP70osyI7JRInvq09jr7QMzk+zBI4vrevxj1UiCe+QR0wPkwjKr54Hgq9lq+vPG1wDT1KaVa+/y7UvTFJK773ys293qVmu5xklr1g4Yi9LTQ1Psa9a70eTD+++lqOvdz4mjk1AbW8bdHjPLahZ72Dn0g97V2LvaR0Pj3f0829o+rvPDn6kb1uqvI8u3sTvci+3L1KFcu9n+05voXnT74EhCQ9ChAgPk1e4L0pN4K9ZShPPq7Zjj4vTi0+X+LbvUXC3r3iE6S+pVarPVrEP75T/MI8RoZGviB/FT1hPCQ8XoydPVuEaTygW+69hPXnvdCpwT31Zok9jiOdvu9var4b5MC9gfSCPuotYryTrlc+fW1HPUlznL5/qM299RYPvpgT37w0/Q2+GYvJvbCypL3WLIu9MLOIPrNktT7tf9I7hIKVu86wJj6u8Km77eIdPbndzb20MEi+ZnZWviUYGD4kyGq91ZFNPr6CkL6TwGE8d3/4PSPQUz2gb9A8gt+svYiMkL1yZgu+riykPbTiiTx8acq9vW3ovTbwED78DNu937MQPJ/Olz2t4T2+9T/lPQq0sjsnZ3s9mbv+vHCocj440qW9ux4VPgQ/uryqyV8+Ne+bvdxgpT0gYJ+9DIGBPsyuDD411Qo+DNgQPqglcj6yHb44NCJyvdPRzby3Rqw97ayOvj065b1TEck8Bmy1PSpZUT5XfQE+2rMAvsCbnD2eTTw+2kwmvfvW2j3MqxW++sBkvX9l/b25Sd+9ubaavWFwPL4nmli+KWZMve/W+j7S7uk9h5gSPUVodb4a4JU+nQZQvVbaYz0d3Be9i3RQPv+R8L0DTeg9Ky74PXRxqj6Z2Yu9TO0EPpi6tb499to8nh1NPvAWAr6tiz4+5w5AvDD6jr6i7gM+MkcTPR3rJj6+gZO8ogkbvlNmTT0EzuQ8T4nEvcX8Mz4UQPW9mocFPsx1Rj75JRQ8BrhNvgTEP73gCgC8gpEMPiS+0b1KWdG7OLRUPdkjzDwilEq+xb8DvrKZprzzqYm8jI/cvPMeHz6DvxU9NiYQPk2tKD0oc4Q9KVdWPc0ed72CUkI9CfTku+4yHz4LNSw9tDkgPfWAFL6F6JC9K6h/PcZi5D0KJuY9cHbbO24mCrw9Xb+9mE2ivSizl7xL5Jc+C665vqsF7D1NIKI8T4JkPgMWLb7tPsg9EAh/vWco7jxyYGK+3ahbPSrbmT0odZI6PsHxvXx45T26onW8x2xlPr96sL1xTMS9H5oMvqmdu742YPc9x8FgPuz+kLvFNfg8iADbPSYvoT1kkyC+51esvl6OzD0BU5y9XpWLu4nsCr59r5C+Dj6kvAZemz0RUDE9RC4MvQjSRL0tNQi+Xaw2vho1PL5yezO+gmgBPodKvLyxmae9E1fjPSJgZDyGZzy8Aa2LveeTY75X7cw9nZQvPYMOfr74k0A+uy/pvMM0QD4jvYs9qfdUPnqumTsXVC8+PU7svJZ9hr0XCdU9wckbPlOHl71QizW+QtOxPS8j0z173Se+B6uXvWNJFL0WkZ098fkivpDZhDz3Yyo+BXwpvSYloL1ZTKO9DNqePR2r6r3tKNq8q3p9vmnl5b37x549AUsnvHaMl73sHmI9tU+OvUF1ij2Dbkk8iUOCPRF1VD3AR+I7loaFu8Y4sDzPyBY+9OxaPVrbsLxy++885s7LvUvzTT4q1dw96HyxvstACTw0YYE9UlKMPosddD2Cf9u8nhMEvmYzkj66IEc8eQ4rPjN7Mz3My9A8RhKtPesLeD03axq9d8QavZqUiD3PwCe+JXD7PaEO0zwr9zC9kKMLPd03VT1NBSU+ta0qOxWtDb585Tw82lQUvff/VLqW76S98VBhvPo2EjxXPpg9Z9G5PUr6az4+u12+wz7vOoC0dTxdb/E7CJ6uvZMUTT32+aM8YwtJPrXtdj3zB909GskiPdTlhjzOYi29oA1WPe0fy73EHvo9wZHePddNx71lSuI9RkgRPl8xLj4Bwn49wUwQvqASgz3yXvM7k7QBvgDU8rsT6H++OkvyPUwwyL0amyk+vfs3vmmWXj3ryQO9Lq9gvkDBa7qAZFe92QVdPQGEtjuhCJM9w2nvvMhhLT4m9g+9I+hBvnwkv74maWw95eElvrHkJb4HDSS+8rlJvrjs/rtRatc8WOEtPPsXp76+LO+9TTy5veouIL7IR5U9LQArvh+8wD3OIKs9aedAPZQHdjqjQJa8MH+vPTqmCz1ooza9smYwvSEtjj0s46c97smSPSu4Gz1Sssk9f4+bPt2Fqz0UlQy86I9SvdNjLz7hNRe9uoVRvk9DB75CMTi9lMGXPdWUur10fhs+pHMsvXp+9j1ONKA8WTu1vOYbgD69XiE+aZgvvnllID5Cjxu+Th+EvUQC6brreqS+swQNPtb5Vr21aYO9qv/nvYZzOb+QA0U+9NTnvVWwTL3O2wa/yVpvPUf+3T3FerE9H+PTPexzKr74PRY+ONgTPa3sY706b689zHb6u1oqKz3AX0i9NwOzvf/BXb2s0CW9udovviTc8T2739W+L9smvVHM9r1UpQO+xqVAPQotBb5JIRG9y67WvZHIHjzoEeE8pLYOva2+mjw63FA9pgfnPaUgWL3UgUO+M72fvpAgFT4mERo9IKkyPvZlL74qYgQ91ZnsPVQyg7526AG+nYWVvbcMp7uc72G+cOWVvlF58L0ORb49CeeWvEgQWb7BeKC8ANAjvPOp/b21l4K+z/qFPtt9oT1+cQS+d8fZvid0oL2gOCm7c9bjPW0dpb0WTe88U+5cu4TbGz64/M+9EXRPPp4/wD5Mu829M6ItvC+IbT5KGJ0+hmMIPEkoTL2K06c+4KsWPjv/FL71TZO83Du9vaDDtT6XTWk90eeWveHm070e6Qy+hEq8vCbiCD1BfjY+yBQ9PjlLQ76VYga7jMZuPZpKj70ZyLE815tevZiBPb4gCKw82DVPPekqNLspehU8YA0tPr6Fy7yluUC+m3uevDXnKD79zR+9blqZOji5xrzlfmU+yRh1PShOEb5lUDe+ZA5qPq/oNL0mPCi9AWzQvRjGFbzL1eS9y7lCvW7str01A54+YxqGvl4UzL1VrpS+F9LqvQWPRT6yY6G9HZONvpJUor5ZUZm9Xy5RPQoaj74SiSi+wfh5voeBiT1TeZe+wR1LvSkuYT6YLkk+EBqJvTkUHb06iqc++6N2PisxfT0pYV6+qNGCPgufgT4nBDo+GHOpvQpRm77pBNe9CeDHPXBdEr48Xww8PdYGPpBNdz0RbVy9zPrkPMXXiT7FO1C9ZfuOuxUFJT7Tj8+6+hPdPc2ogD3gOmy+PJuLvtQ26j22B/49klvmvtRTO7q8kCk8VnsEvmfNfz10T4I9ZQACPSqCgjxKrOe9yZquPdRxTL3bmsw8LGAdPpybHj6YZPQ6ixH3vSYx+jzo+5E9CeKkO9rnUb4yxI68jK2bPrRDcb198zA9BZv/vXzkO76y4Rk9I6ixvZYgYD560YI+2qMfvm+xT76oWYO+TYJMvrXKr7xBS4q+74oTPtwaDj51Ahi+YzycPe1xgj24qY8+YOH4vd+mtz3bDZw9hbRqPk17HD2JoiU+Lgb6Pf/CmT1jnAk+CWxpvUXUqr1c/Tg+F+MmPWNNwryy5l6+ttuGPHDKTr4ang69y7qvvbQKWr7P+/A8VG7ivZSOKT5/j528ZxmpOhVMtb3NG6w9xuaiuyA2fztF8ki+DAUSPULxjb3gwse9ynAGvoAdjLy0M7I9WcuYvX8sQz5902Y9XXaNPbXzcL5wbBE+akb+vO21ATz40Pi95KmZPFfazb2g/wK+zYa0vDeM4r1IJgU7zAhCPufsQD1LLLa9H5QzPnJPvD3nMoA9WCi5PcikE77GUdM8R0YrvlR7wLsys8i96zMzvdEsFz2dKAm+LL5FPg7wwj24xpA+YPp9vkW0lz2QnV0+rAYqPoHWer4FFws+2w01vr6o9TwbuKq9Vn+cvWrJv75rTGs9xfmDvWb7IL3/t6a9L0QCPpUlszwOa1O+Km05vi8RXD5vqbC987tLPbOlOz764jo+UlqHvSj2TL4wZkw+CWlwPu8vGT6l9iC9DqVdvjp+0j3OadU822iwvaNk9DwI6FU+b32IPQ5Bvj1wq8i9PfGBPWrMxjwCTUK+8ADTPYsqjb3Wev67Or6dvVLEB73yUMW9/e04vudtVr0EKRe+hfE/vTxawLw8QGy9elOfPfwKsT6ge629ho38vRrEzr3IYSG9h0UgPbN0orzAIG+9HHm/PZM6Wr7rQY49yVKJPb7yO754/Rs+oIj4vUR8kbogWpG9xzMSPTfnQb4Mwwg+tr0nPh3WvjwQ30W+tj5ivmnpnr7XHR8+fgKKPaliO76TbQu97XiVvXezqbybiIg+t5sqvbPCtr2OBbK97dS0vdLmtb0/muY98TMMPvXv37y7hEA+jI0CPhubkDzVfes9B2QNvtAXCr49Og099GsyPQmTEr7Wqr89fqbEPEfsxruUT3S9xS43OgfBZ71/+BC+k3VGvdUQfL0Ovh++CZfdvZa9gb4LyHG+0Ll7PYFqNj4ic1e+kEWePTw9OL42BwS9ffxfvLjRHT4w6iO9rmQBPkuI+b2tix29ZkMnvSWXpT1SvQU8dOyVvTx3Br7qhr89uXA9PaBUsDwEpse9Y3e8PLXkojwLvlG8gbd8PY6kRb2zHc08ZY6HvSU4oT0SqiS+3KLvPAtbb721a3i9MeE/vCq967yBPrS9zsvNvYUdqD2IU6M9vOSOvJguVz2hRHS9kH72PP3ajjvHiQK+Vd8UPWlsDb3kCom9ak72PJdQPT03qA09Pt+aPMY21j1bBSq8xJqNvXTHOL42Y4Y5Bz3LPWAR7LyqCHQ88kfiPOjnpz2oVNg8p/DgvVoXr7wEIsk9c+Sivcx5Gr4KtoC+5bBavYZPiL0vWJk9bHcqvo7hYD33FRM9HRS5vb6xLL3FLnQ+IoWYvcqE6j0p+Za9aSQKPmgOqzz/LA496JyOva2a+bkNcGa9fwvtvVNSLztz4Yy9iXavvWQvdD6PNym9GVuHPbc2Kr6c48U93JgpvlVetz3PS7m9UTcePa+LA7y85zq+H+zFPsOroD3O8bg9tNC3vfqcGD6fsLm9iJS3vauOxb2m4Qe+dbaZvqC2cb3Njim9Wu6MPhAZVD6Zzja9R+KNPn0kET4ngZ+9y1QKu4FE+TwSSxk+YZ0bvhJdUT4hxVI8GKZfPu01eT6uEee8o8QavdZGdr5kFnG+Elz2OcQ4r70Oie49bE8KOxDDGj67BOq9wRlbPWO4iT3tD8q9DFLvvYEBvL3VlEu+NOQgvlMKQj1Mka89TONdPC4Pcz3bIwo+q3RlPoRryr1jhqS6QjEOPg9e1b2sVwu+faE+vevjlb0oQEy+ab8SPoXrRj5mIgq+Kn5ou86+JT8NIPc9SqxQPjoPwLx40gQ+Sx62u28YKT2FsoM9WCfVvcsJBD09H3M8BxKWPTqdbb19Bi6+qRWKvOKksz3YaEy9d3BMPqDsBL6e5PU8AliDPXCq1b0O8k0++oR6Pk/b4j3MboK+35JzPQNBuDxz27E9yEOnPsotxL22xAu9nl6evA/bG75vB5G+8AZUvfv+0r2BJM08A8QpPXxOnT7tJCS85vmLvvsMjL34eQc+2fX7PRODJb5WjVO856rwPNJngTyMJSm+56BXvgtPkj18ePe8sNI4vvVw27z0zqM8+j9XPQto/bxLe5++f9qSvov1qj0Vb/e63tM1PHo1AD2F7Iq909GWPR8Wpj2WVvy9qmWTvESj4L1Za7Q8e+hmO1qTbT3ECYi967XTvo9tJ707ZsE8sOXMO8JfUj1AatI9d8oDvvvUB736QFk7W9ZUPYRMa72HFRy+mRW3PfLGXb736Qs+WvRFvdfZKr4LhAU9FriqPAoTqL1V+WI9lOwUPhzY7r3E+SI98OoWPnVZ9r3Rrh8+qsPHPfAXCT146JW8veCCPnfek700ajY+cEfYPVs24z2akKg8Bl8MPlf45j09TQ4+mBnrvf5tg70UlDE+pc4tPhxdQ74cZpO+4aqNO0c5KD4Wgko94B6IPU+92z36VIU8klcxPU0tCT4rSQC8kdecu2gNWj1omcS9NEECvQHXqT1wDJE9wD6sPHF5lr1pAAq+7kTRO56n0j2EMiE9cXTVvfLTJ77Jdf+8bo75POY9Eb5euve9BNSnPK0bij1tEM+7F/cgvbp2Oj4lz2u+scciO3U9Ej09R+u8s/pZvqpLvjwblQK+fIzPu7kOBr5/1349qIZKvqu8Sj0GZf69UpzOPDj2vD1wjiW+P0WPvfMQIz4/lai9IHgpvH/Izrx5+RW+DqpIvuaiFz67B9e9H3pGvRyApjvcnQk88PWgvSwM/zyqHBI+1zp7PVIrNb7cFoW9L+YIvrKv9zwR5xq+Yb+2ves6cb5vpwU+uzaivXnmSb3egZA9YG9XvuV3/L1kFs49olg/OynzFL4d5DK9UjWLvhI/Eb2Xb0u+UBqCPQPgfzxYC+q9zKuDPDizQbwITYY90SmFvl+ZDT7kvFE+ugwGvcIIwL1ZyO29wJwNPjivUz4PTh4+MRUMvhXhor4gbBg+5Rd2vQ8GM772Lge+1OWrPURJqDxJC2U+SipgvfoOGT2tFvK9JPCjvHOVCLwDALq+WrK/vYhwPz4eolw85kjCPN9N+L2pZhS9+RZuPsaaWz6f9SE+sxA/PZwrSL6cN3o+zKecvc0gCT0H57e+JP+/vvcs7jzwPA89Mov5vUMqzrtZIIC9dHmYvJJIEL5mY7K+jzx0vsPHdzxVfY48uGAYvbDMdr6YTMu9PTxTvlUQbryRjA6+m1eNPRmPNb7ICBm817xhPWWqpT22ga27Gj+NvZlFHzzu6n6+X0mUPZafnL6UKNu99r0QPhi8MDzqk5E+suZ9PC4pxr2nxx2+ZFcyvigjfb2Dli++HzOfPBkdVb3CiBQ+ZFOyPFhAeT1en7E9nou3vZhuAT118je+XJSyPRcaKL4eyCc+/aLDvU5p1r3dgd0917uuPEGlSD3WB+O8flf+PNsii71pOUW8ZkkkPjXxkT5BvoK8LVY4PfDXsL2L6NQ8ft2dPokIrb3PMem8w3MlPMvLBbz6xoe86wBbvfa/PD1IYRs+i2wjvToET70xU6s9lcjqPQJBGz0L0J89lWnxPBCmH71kzv69lcg0PQybKD6G2XQ+OYZfvTx3bb4xmNg8YDAwPjBDnD3nSju+a0AzPYqrNz3q/IY9miINPt9Vdj06jKw9jR+evbqjhT7mmHW9q+JFPjXaPz5zfKe7auKKvvcQkb3dgqG9DTdPvCd+hr0imK28mCo4PtEfMD5VSis9W4GtvWmGwj0HzY69jyQbPT64Sj6hFum9MuhJPhcWFT1n+RQ+Es2ePJpw4r2HREk9WXI0PdUqfj4esWK+rmOFPCbD4zzCrAy+68ycvbArB75jhES9oJRQPhWsKrtZ/aq8bVkWPt/kLzo8vxq+pVgUvsNhAD3sOJU+TNwJvXEKOz79h9K9j+gYPE+kjb0whkw+8mhlPXJAjj3GmLc9RtNfvqrB57vKUr0+wWAgvUOdED3wQk08nV6MvSLSpj6XeKc8HxPhvvovdb4XfGW9KNkuPtEpuL0KINO9ddIaPouPjLyg+kU9UB41PYXUpD1vlMq9R7CHPYV2aD0Qifu8VQNivmpqlj1L8og6tLHUPQkYyr3CQRI+HJ+5vZGZIj3Ngza+ZK9dPEIc2T1IUfE9qbjROrzsET6VDwA9GBKbPUN0Ub5zOcG9eqm8PuKM5L3zvxW+RdFwvnFnNz55Hje+sau9veWiATzCVls8eG/avTNqRz62N689ZC60PF8J4zsxZW6+6a8tvaZtqz3NfpM8cnkevsXDEz0RKp88Ku4KvjAXXr5rHhS8j+aJPtGz4z1L06q+Yb7PPZhbvD2u6x2+EKw5va5cTT3WoyG991KYPZnZYT6nbRE+Ld1tPJ0KOb2yAKo9eA9wveGDVb38dbE9CO2aPW1GVL2UYVS9WzmMviGnfL0k2L295keyPWerQr6t5IC9DZ0TPWt8z73SFx+9BzjavYa+3r1DW/k9tZWgviL1Ob35d0W9Yk8aPv3ssr4Ye/O9BBMSvTDXH74jAfK9E+nHPOP8xDuhzgw+kjWUvPOwFj7omsE9J1hdPkX5dz7QdN88rBY0vd+M7D0n330+bRuQPmOrubwHDYs+2eByvnpqJz4nq+282ow3vWEoOb7264S7FqNFvZFELT7BEzW+ra7+vQZgE71h5kC9FZfdvu6vyj35PVg9ZAGpvek5rb5Rw1i9DRhivvgHtDziEDE7/rymPdLfOj3R5V08igSDPdENmb1WZSu9WjQvPou8eTphrbo95+WVvRRudr1SQ188UlRIvkb6LT0iQaE+EH87vr1woL2i+I29GWZnPhe8Q75yv4W9TRg1PifDBD78Lbq9KoA3PtIeGj7/lOU9QKG6PV+QQz6cj5U9Vt2KPd9I2j0GUTa+eOb6PbyTtD1BOIE81po0vPJxdr7RPWs+Zr+OvInIZb0ik1O9PUSsvecWhr6giy29hhm0PdQDOT6AsPi9mY3JPZwbHL4sHwq9+3mBvDB/KL6Q4O09uurFvZKbGr5Razc+HwOQOxFIRz2qDZY9o5bFvUZ/+L3E6vs9yq6cvOAR0b0dj6i9V7kGOzm4170U4NM9x5nxPbVfSb7JGS0++mrVvdKxcr398oi+ktUyvo4FlD2gNL09hhmTvVOZH757SOq9I0spPP+AoDyjMGG+/6i+PIDHr7tv0j8+nQ8iu9fuTL6Npgs9YDzhPbOVaL7l7zE+uEidvQXW6j3QCiS+BN6JO8jflD0ojqA+64QFPR7fLb09XQ+9QFrVvUqQgz0G+2I+24k+vIL+LT7uOXE9lcQxO7knD72Qt9Q8pmNNPeEIxLxRogi+kzGJPeEh5TyuGEU+nRERvhu+Gz7XfmM+Vwy9PWUAxb0/dI87Luy/vgIXvTy8+Xw9ghnOPReY3j3HoHq9Sw3NvZ8qPT7Lr4W+KlBvvpH2mrxoNu08mNgqvrzFuD0RbMC7pmswPSZ5Oz7H2zq+UkMyPSeKub5nd6Y+OaCXPgYVeT2fRoG+T08LPgKW0z0cEmE82PJcvnoMlT65vEg+9P4SPnGfl701WFo91tgqPmEOyb0J/Ka8whCZvk7Duz1LfhK+9BB2POC8H71TGBk+gCpuPgO2xz26weg9Uig7Pff/Ez1g/VK8O742vYDsFT4Ih4u8mF4TPj5dtD3Y2GY9VwFcPkgZlr2DPOE8w12zvdUzkj0cRos9eyuNPA/S+jxTV1q98MI0Piv+z7tOzga+VlsRvkg8S75QMaE9/z3fvJQyWr1pjhC9+sFtPMf+S74+SOi8uUYAvqADur1uvmU9UpMxPSsvnz3ERxw9NV77PTDykr3VjPa993wIPj4pIL3qYTm+Z6ebuatt2D0hrTW8HZ8svji5Cr4U3hq9VB3wPbCvkr13XUM9yMIFvdnEIT2LMmq7coaqvDCc3Txef5k9aSBCPVhUQL0SPJe8KhkLvvuOWr0ee+Y9ucJfvt/5LT1evL69KjkXvEuHgj0zfHs9ABUlvj4/hT1/yj++u8PWPWFQQz7axYK6YvopvncTCr2uCn09mltUPqam571/D0M98EvrPCljBT7Z0DK+p/gFvb38zj2KQVM8QF+MPU6FkD1n79C9P2vZPd5ljTwFaKY93+acvS9uWD3zpY++FIy6PBEYBztwhtC9PpwSvjCVib0ohZW8qT/APQ8j/b34Q/q8t9tQPCd2hj1oW8y90SGJvA+pHL4GO7A9TVscvp54U77HXgU9mH8aPuVo0jxIMfk9ACRbPd/Bhr4ft8A9G9rPvL1V0LyBrfc8SW8BPFA0Mz5Mo9U9soeMPBYItb1Enmu+g09ou+Cl4j0sxiq+4Z1Cvszu7L51LP28tDaYvsbBpb4YWye+GKj4vUF9JL6mUYy+oNwHvRkuAL7x46g93E0XPnRjwr0WZwa+aJSsvAeEPj0Gm8E91mABvkiEXz22vzo+Gk6wPv/JQr1DAzO+qOfCvj6Jir3GyDk+WEkGvoZPFT4Kh6s8nuA4u9BggD1qh4I3j5TPPiJgRj6OdUs90FXrPYUierwGww89lMVZvvOA8DwiunY+lCSlvM31S73Zbx0+ysPyPMdDzj1+Wgg+FifWPQL0Rz7xHc494hAHPU63kb3inS2+jv7hO6Vf2r3WYQC+lRsaPMn2Zb7+pR++U1zYPCfDfj3jyzO8UR0CvZX+qbwKw4I9BJbCu8nydTyAaYe9sJwmPKYlljwJSUs92jHyvVBo170F2yA9kN1WvTRRYL2f/MQ8k4GjPdrBo7yiP6M9lopmPebEF73hZws+kooXvaLcuzwr+Mc9rrd3PfocwL3F0BO9P94gPu4NKD7g9y49Ap7Bu9MuPLyAjVy9XDqXu/k/Q77RMRy+ztwJvjMIlzxAat291UrGPGr6gDwZZ2Y9nMTTvSriJD2nHAQ+DrsIPjY+jz3ZQQG9ZVHevc3KpDxiFDe+SLoDvso5kj04WRM+Fln/vTr4mD37ais+hXGAvcukS75GXWm97oEJPsyQtryGjEA8n5gHvnr93T1P8DW8SZTHPJzXir2XZRK+Gpn8veizgD24oJs+uIIBv0iI1r1krV896lCpPqDbiT4S9p49uWZ2vfSCbj1a07+7AJ9uPnrs0LyEk7q9vVf0Pdx3Oz14JGi+fGVjvvTQ5z32cy++/ktzPCGOqr0emvY9waoPPtjg971aXXS9MSpGvQDwRjuWRXy9kK5JPUPBGT3XuJM9WcNPPY9aDz7ux829zbJsvd3+Kb7RHXA9tzOYvWbCLD5F7Jo97Yg8POV0Ab0CLJa8TT/ZPcMXZr3x0I49jhsKPiRA7DsLTny93X3/vXBVTr4r2GG+FqTFvR74Hj4ibRs+M86+PQH7Ob7SPqQ9Xq9wvkGJir7nNKm+pNgZvQrckT0hbRO+2gDgPYgLnr2S/OI9aEywvYImpTxLeg09v37rvUx3HD2fJEE9nhf4O6VdF71cBrq9oVPnO9CS7r0Udfq9rjY6vtL/kD7jTXi9+S9/vccIML1bwus9GuXtvdb0Qby58zI9VqGVvCC0mD7XsWQ9hyyCPaag3T2rqvi949/8PS0izT39liE+JXyvPjF5vj3MFZk82oFgPex3kD2ynxE9wL4Dvm3baj6/Vtq8X+LhvArSe7wCX289P+xlPfPA6D1ezq+86wYrPtlcJTu0M269Y6tIvmYoiDwISCm+EmDDPawvEb56Xzc7pgqdveduuDsPdA++uVtcPKJZjj6I5gY9g8VEvX2Izrxfp38+djvUvMC5/rtcCKi9ll6FPYqCDT2299G7QJyWPWT+db6lS789TBRSPtNIU70EYL49YBNSvrWhCT6n4c69dN9Pvu6yPr58lhA8CCtcPVDyw70a8n6+ttvavUzlbL2oBxo8YgWSPMr9cr5ytYE9J62mPWkY/L0Tijc9BFQpPW8PQD6yp1q9NjCYvVOjlD0Nuyg+fW0rvdbyI72i5po9X5RTPcDHer4xJp0+OtOSPUXFmb3q314+v3M0PhhEJj4b1hC+21X7vSs9ZD6ZeFc9+fESPOwhd76Q3ds9HLTnPDqCr71T7Yw8xuWCPBNMfby4xKc9SviivuAcCz6Abhg+hbvvOzruRD3037E+M+OsveEFZzsjDVW7rNQ4PugY0T1UVFq9dPQLPdyXJr5WbR6+TT6DvYJ7AT6S69K9AUUqvnHlPb6aI3g98oGlPoTNuL1rQpG90GmKvgRxEL+dYUu+CZLuPGdZMbyVpMo9y3d+vv7uob25m009iD8CvQnCUb5V9ww9JRjsOziagz0nP249qtneviM3Kz2A7589pggzviabnT6sCiO+rTrTPKriJDwzydc9bPYVvEQgIz7oqII9b/WQvoyyhr3wllM9Mg7pvXr9Ib743WU9cvXmPX33tD3gXZo9pVtMPi7NrT0+3SW+fPDZPOyDY757PQe+RIvHO29YuT0hSpk+Wi1rPNnCQzxkoCK+od0lPVo/o73rjRa+ezlPPUZrQz5eB629M7UzPhmWI74q0JI9QVnqPWFG6zwEFp49gS3fvd2QxT3pcQY9+fRzvion4j2dILe+nlVPvlaZrr1hVvu9Z9elvY53mL3jU+I9rUYavjvZ3r3zgPi9QBsGPeq+kL6tJZu+X6YwPXNcBD7nKYq9zntJOxax2r2U1RC+J17UPiDGDr+URzq9rZy7vUR4Ir5MjCE+jHZEvhfsDL2gzI++x6c7Ptau8z16SpA7ScALPtDJer44AOE9tUO5vTSIS771lF++dOpCPit7RT6qEy4+JDG0vESNVD4qbua868ySvkTxK77Mj78860qHvRQjoL6WcGG+leNgvfNAU7z4Epo9Lqpjvn8g7byn/YS8tS2LvrCTUb6li5Q+RRGHPaNFyr30cYy+UsaRPVExgr04JWw9dxjqvYC5qDwziEw9ftbrPBa7kbwpFYE+cqL5PQE5wDwTJ3k9M9sMvMp10z6aUMc7k3kFvnvVqj2OqYE+iEj1Pb7BU75gbbi+XNNMvRx1N76AJK2+R0JHvlhEOL44oBw8rsPPPH2hET4fOIG8AvPwvStz7L1lCy++M/mxvkmZJ77TKCG8UWj/vIgzMz44SXs+s+CDuw9+Y74XhTq+9Ev2PRiMe73DozI+6ZYBvqARuT31RZQ9d1cfvaCepj7AJlk+IHABurHrjD6WSaI9T/ezO2Mgpr5/HRu95V+OvWMoJr6tvqG9YEErPsiFfb2bFQe8Z7v7PbaEUD5lZzi9MNKWvJ/Ecb2gwhs9nGB+vtPaBb5VAy69xHAkvsptib10cpo+a6WYvo2/Cb4/tYI8DCEpPlPUGb5JDgM+zDlBvbqgSD0DFqc8SPgDPikRmj2Xog29leMMvd9o972KCj6+KaO4PfqSaL0bTaC9bwgaPVuwxL35+d29gDwtvrNnBD5HEm8+TJA2PQjwGT5Fx0C9OL2Fvpx2UT21Uky+A9bqvVXLM77qOQE+SR8Fvdi23TuvQp4+8KW9vKxANj0Uqia+1yRuvfDckL0voDi+kdcAvGidaj6zUiS8QuIcPm1+jj3D1AM+261svpjZhr0/lMe7pm4vvZHtbr5Dd909MqhDPb6ERjyiNbS93C2MvRu4Fr6a/IQ+qF+FvUpj8L1GCoY9bkkXPlz5kr4Zl7w9TvFEPelt+D3qlpW9cj/ZPHl8SD0iwIa8id4SvokgY74eR1g+2XiNvJ+eXj7sZ0K8dZfwvSquAb654mm+aG1RPfF8pj1uL5e8IYqjvaUsJT4lIdg9b3y9PWK/hDwIjAQ+NcCGvbw91D3ju8y9sck0vsSqgz4d2by9TkTcvXDjiz4qGWa+GQZ7PpJvlL0CCzY+APOhvSfEBD7Dw5I6T3ANvqf1rj4Oq/s9oUaLPSfVOz5F8i8+4PTyvC7Dx7y1PIa+1bUWvpOxZ74GuZq9ZtU5Pvv3dL2jaaS8GC+cPMGZNj4ZDAS9frU2PmtHZLySKOM8sRM5PkZipDqCbRY+89skPkT0aj6XR8G+wgIQPd/i0D0hqy0+g8Q3PWu+TD2RmmU99aYKPihjwj1a/CU9DlIlve/j87x4m0a+m84YvaFGTb71Zco9wxSLvP30eL1j8rC9R9TovK+DWr0/m3+9qnETvdOmDj3z7gO+EniWPjIMKr1RGJA9kS8aPu75oT7SIw2+byl6PbBuh76bZm6+mRY6Pchw9bwaMdS9JHSDvk4iZr5Hdy8+5LYrPTUDS74FbyC+qerOvH02oD19UZ0+amEMPmFgAL7TtHA+kfjgvShxxj0arTK+tbAku+J6M74nXYU9C7uDPc/aGLw070y+siJlvZz4h7yt7Ya969UPPcgdHL5Llti9FzedPRJDLL48NPC8hA+IvHDrf777iq++G3vEvQUoGDwWszS+pO4bvrVnhT1cqjG+QSd0PVQY3zvqt4W+ddsavm2xBr6kV/o9EWgbvpKODT4PmAE+kjCevWIHR73Wviy+yhS6PaYm5rx6Eli9K/d8vrAH3T0jfhe+01FtvQGXhr7JzlM9R4QdPpcMSzxocxu+u1KYvK86nb0GZMS8h60CPoWKAr4pvPc93I1/vUcfEr77zcQ93ibDvILinj0Yv867ddZjvvU+uDxTSI293XwBPu6CD75s6JI9ug8DPqmoa73okyI+lzmBPSksgb40dX6+1QUbvZB8i72LYXw+GOstvtYPnL1ePcY7GVAFPVIEZb5v4Uk+p7WBPl+x4Lz6liK+FO2xvehET77JsEG+eKSBvl1Vxb0p1ca83EasvYOZqbtPX+y976AXviafAb0tCyI9ZO+gPCnSkr0Lf048F40uPtvEPr6mpUq8cYd9Pe/NcT5WkPK9OOmAvZQW/ztfDhC+eDuMvTmhs71v48q8jpz2vUQZAD6WGIs92D0zPhoKwb1MFrY9WKMbPbld9z3bkQE+QyGNvdv3fj5Bf4A+VSBvPqGKQD3092A9Lku5Pc6GQ75gdwQ9WDc8PT2GOT36wCy+1j0+vvta+D2AkNg8Tw2KvS1XVT2TV4I+NigEveDpNTxGvre9LbASvndYw70WJxU92H5CPj8ToT6OFHK+8gGRPTupAj4iWgE+vPQzPrXiQj0MiLi9QyWkPgykWLwxKo29bx96PsjpGD4U1m29SKZkvATXjrvxM4Y+GyXpPeQXob55dxW+DvegvTjnPz1h/di9y7IOvvpjVT6/RCI9mpbPPU/ctr2YhYA+7qouvfOaaj1dsmi+Iu78vQMQRD32g2A9B7xivYX2nr0At5A9mUVQPT7Enj0gcwO+4RAbPhHe3j3CT4O9CB5xPN8rmr41x5k+XIIOPl1DBj7ekFU+Zdr0vFR4Yr71jVG9tWmbPk2CL76QJQ4+M9cZPm7Up70bPKU9TgALvnQ9Eb3GTpg7OmADPnQi1L0GXIK9FJo8veKGZD3X/Ay+Vss1vUhhkD7wb5o8VUpRvUL22jygob89BFINPUUe5707Tii7ZjCHPtwe6z0wQCk+Mp3+OUMGTz6Pzoo88V70vHqbVj3PAa09gzDYPoYFFz6xPB6+14CDvVrq973mBzU9ECskvZNkIL0Uur2+FLEHu/8dy7zGSp69sdh8vgfERjxB9xq+njEpvZRT3r3PnfW9D9cQvnpbQTwSTXa7cwy8vdfpcT55Rqi8Zk3vPCRRKb2iEwK+AnOwPWwQKD0uaB2+4DFMvaGWJr6YTdC91BAuvlw+hL1brNA99yraPHrYbzwC7p48htgkvRkiLz7EhzY9NKaYPaXh3L0IjES92k1OvnCIeL3BLg8+XYa6vOR1/L2X4bu8CLfGPXY/3b2dvpS+1g9evIPHvD0BoAC+cRW+vjpVIr3eqIC8Pjyyuxa7RL1jpPE8jXZEPR8tBj2to6q8Yc3bPbg/8j2U2ly+a8pjvEVBmD05PIu9f4UavarJ070PdiM9Jmz0vMQhrj14/5e+YEqHPHuPBzwcc4e8c7OJPJTwqr1k2jK9bTTpvZLq87ulyFA8F/6lvQNMmr5m5EQ+2+UfPB6lWr2SvAK9qhwLPdFMBj5UpQs9Cy6uvV/Y+z1sQRO+8swbPSrdRT5tkzi+O6gePqudgT4lGva9qCCqPjZ2Ir6vm7U9GNpbvUXmgjyEG7i9/ikzPhR1NL1hm3q9/KMGPvCmBT15zeI9fv4aPjzkkr3Wg02+C43RvvHY9j238kW+zzycuQRkHL4XOvo88qK3PceFWL30LgA8O71tPsFVbz0RaV++D6b4veIrFT50UYe+h0nHPcl0+73Pwaa9E+L1vc9zxTyvdvk9S3ITPu4a3LxoCEi9s1CjPVo0kbxLXjE9qSTAvEUn571Udrm90ImYvW6lxT3nQ/E8Iq/mvCIgezzlnPS9kjCrPWfJID5TJPe9TYuXPUMpVTwiIkm9LcQcPjLbJzzAquC9W+M2PUupCT6zcM69VwfOPZucpb2D56y8ifKlvWsiSb2vzoU9AdDVvQsAprt/EUa9unWvvSKGVz0hHRW71arRPXzgAr5iF3U8xwfgPWY1673+68O917BevXGrdb2Ji869R5qjPRCwBb7EDUQ9Cr05vICgDb2XlOG8BCQSO7Tbrr2wuQ4+NUc8PT/cjjtScYU9GhntPF67pz21eEy9XmFKvUTi8b0PtQG90HZLveDRzD1lEtq9F6SzPQ7Wjj0Osai9mu74vYzuBD5nFT6+9fvBOzPCgb36j6y99jU2vqWagbxv3YC+PPIJvsBAKr53HKS8NdaSvjHFvz1jqjU9kTWPvjfoRL74Wfm9kNviPfMwlb7lNik9jYgHPaHCDD7/Leq9HOWlO+pXKz6uqpg+2JGSvoyuaz1UFQC+j5khvlLwsr1bNE2+2v1IPv5sijzB6D++ATtdPmSNVz71OuQ9ahWOvv08xT1098a8xNzqvX+tZL62gOQ9QyOTu/B2x72cnS6996f0usmdCr4Hf8y+cqzsvXtJ4jq6Tza+ytHKvj0yarw0VNi9eJH6vV61MD4ZnqG6DxsIPqu5TL2nxxy+OQolPamvnr0oE5O9YZ8vPQdb+b1162+82f6DvmuHBj6oEqI7uayEvmj0/b3jCly+UDRQvvkOib42DY29BzT7vfgFEL5TYmS9/+kYPYFYDT2oswq+Cc+EPB/p8rwkMNK9uNZxvoQVz77BlHQ+74lfuzXxBjzDbge++j0rPnwP7L2WmEg9chtivv/tpD3rkvS9C1XaPZAG8D1pl149AHYQPlJbQD2X2Yg+5OARvdJDpzwUfqw9ojZEvqe2Bj2GsCW9XW2+vR5Flr2p9FU+2LlyvokN4L297bS+BE3VvNzU8r3+YZC9N8E7PWc1Vz1SlVy+xe6mvVsjgb5SxBI+OUQIvQoSmj1Fx5u+ZpOwPeQ3Dr7a+z++ns1JvBdBHT6MC1u+YjK9PasHpL4wh549846TvIw0jT2cBSi9a1WUvNOYTj3SO0w90qq+vBqTAb63owO+I/0tvVaVlr1KqYm+0a8FvuyHFT1CddK9MsBdvlDDhb3oFGQ92Ts5vQBOSL2kPsC+/g1WvZzMib0q2FK++VsivvMl7z0qIxs+ppTivNi6X74qni8+tlrpvbIx6r3F5bg934sLvU9hJD55Vw8+Yy5xPT/wPz5N/1Y9xw3DvTLOAz4bUD+9cbpuO06KLTzw8FU+xteWvd7PFb1UKtg8blyfvswTnj1C0NQ9cOr6u3ZX1rx7kVA9aT/6vWafST1Re8W9I4qOPTNlkT2Z2bm9zltFvs22Ej6cpC2+sPUzvJx/I75dHQs+L8kaPu1lczxhOte8v3xCPiql9D3SPbQ9MAXSPe0dYT7BDhw93lEAPEG15rxy74S+NjjVPdU4nj2ynqM9hjWdPj39Pz4fUSu99ZkEvlWGor7aZP89hEAyvrX2yD1wYRo+xZOVPXGaij0Dj5q9Op4iPu+czj1FKU69zK7qvZWPxL20Wu49GTnsPHtBGT4tJLo779IaPra7/bsMBoO+M3lFvdwLOD7UZBg9oYwrvdaQHr5TWQW+0ZsqPhtQOz6GPu49u/ZGvbrKsj1azMi+v/G/u8VgBz5ph1w+Q58tPpJpubxgzxm8jjuXuzQDM74rzIg9SfvqPffsD70DZQi+5TKFPUCPFD4z5NG9wPNovgPHiz3DxGe9tMiBvRGZjj2sdgs8QV07vQx+Hb7Fvy69XS6JvUjVLbyRZt28xPF7PXaoVT0741g9sXDYvSEegT0JL7+955n8uykxhb3/dh+7vDBjPV0DQr0ac4y9bX/OPEbM4r32Ev29cMEfvngakD7Qj8O+RWECvmnlUb6OspY+koW9vjx1p72z0zA9ypw2vXu/UT4+wX8+bJFVPlLCS73W+1W+0+NVPQrSXL0z9rw8j4YBPmvyOr1XvEM7GCkKPX8l4D1MNb28p1tyvjmTwz7/cB6+V0FOPZjplT3mr6a9T7poPV5s9D3hTBC++VBwPUb+s73Csy8+ZzYVvtkaRj4h1p2+liEFOkTfEL5oUic8Y5dhvgUW2j1N87q+qAX4PbEOAz4Pn5m9bu4MvOKA6T0d7FA+IdimPY7IS7lQ/6W860DCvRFSmjzjtNs8maU8Pf/Inz54U7w7Wlz5vX3cjbxywtC9u2PSveEAnr3JSW8+M9f6PYrK6T3f23g9bVEtPWZpsT2sv4O9LxiMvlDnjL7XvDm9TdiXvc3fPrzTpO89exF0vUDBCb44t789mnrAPLzkT7xvFI+9rb+9vGpftD2PW+i9hwm+vVWUO70eVt87ePErPuszzD3WmBg+1ctxvtHP5TujmQK+zdQkvmVjGz2m36S9g7GCvKuHmD34/jk9wnsZvWeSBL39lky+YsTvO2I/372g8Za+DkeYvNhG2bwFcA09MvNAvi2mxr2lRJY85J8iPCz9hb3yjxs+8TSoPNppAzvfZgI+eHq/vYqiY70v2Vo8RnT/Oi2JHb13gVO+paSWvey+B75rQtS9tMGDPSWNAT0lOyi+LGNHPSzzCj5bPfs9QR05vtQ6sj1b8pe8AJbkPT+cRD7ZmZI9AfzOvTThQb5yM16+Gg27PfJXk73mzLM99QpUvH5gtj1g4HK9iAhOvsNHKb5I/w8+F/BovqIt0zy0bEC+HLgCvp4YUL4yi5w9/gL6vA6XlLxHAhi+Vms9vnqQDz0J94M9J0c1vrL0tL5Qp5a+SfqAu1LyMz5EsQc/LXYrPtoRZ70K7r+96NrJvbEGjr2gl3E8Cjj+vZBizzyndB2+OTomPlR9gj6+U748D0WhvqlkjzxDTU++0hkfvuN8jD7Gkb67aUnwPW/Unb5dIRW9cr0vPqMwMzziljk9imLKPCK4PT06cz2+qP9TPsQnqL3U2NI9txk3PeGVvT2eVUO+ZaBpPalMxjzc9eY70GJDvgfbvjyskD691Qu3Pc7w67zwseA9imyWvWkNOL2eVBC80MXLPd4FBT22zes7w6+WvR6Xqz2LHCA9UYgPPmu1vL3w9Ri+Jd2pPa+BNb6oKkg+gJQZvhvBUb1Dvl6+UvSYvg8IpT72LGI9L729vVVhPT6liiK+EZzHPScuHD4lUXm+7oOpvp3gB75ZEIa9lcuCPj39cL4rEGg+l07TPcUc8j3K1L+8h23gPNv/i70PUFa+e+XYPbO1Qj5iknq9aXgtPvqPu77s2dQ8AQADvqeuuj0ite098JK2PKoai75moS8+LsYovsrOZr4KNAC+CNMRPoVVI76c0Ug9LJPnPMSG/zu3m4U9gQeMPDPY+7zR4YC+W5BEvhZiiz31Wum8M1YQvd+vQ76vN3Q8DWMRvgRkyj4OHZe9gpQWPqyh/TzvaCM9w7K1PUEywbyTf1890qKfvSWKODyJYJM+bFoGPpV9Q74FySI9eVZWPi2B1L2u/9w9t2IFvTEIoD2P0r+8ErGePRfN0zvdFvC8R5yUvpDzMT5BymM+uV1RPlLxvT2wy4O+l3SPPf61MT0TABq+GpSFvTarTjzH3P89PcwzPmA0+bs09YI7g4xpPiOuBD6JL1S8oiX8OcPYO74k/ba+9tovPrdbtb1JhOa+GrkaPYX7FjyY0wI9lxXqPXy0Bb1hRru92l1cvMK8/j0wHKE+nlTqPbWT7r0pgyG+ddpKvlvyxTy50Lw8GOf0PSsgzb4ksn48v+DyPUOF1j3Bu9C7vEMGPUN/yr1QWsQ9y+2XvLSXlT1fiLE9xjrKvVGdRbzfDhY9pOW+vZMQ772TnOS9oPnlPWXou7uhjDS+n+nPugt2wDwFYzK9lywYvnvDJ71VScI8T5EWPJsT8T17ScY8MAFFvVNTBb2DSA29IC8nvqPr5Txsjoi9C1+MPC2RDzsgAIq9tfZBvRyvib0cIXE8GJVfvZcmRb6Hyya+EKxDPZqUOT1YPao9kiXZO8tLdbz9d1E9GWNHPW8I772yAoO+kkKSvTELjT0Y3m49wKxWvosgqT0V4za+I1mgPTfyKT5AJuY9yghIPW/Hdz4yJnk94++tPiUUyT2VbrI67lmBvXYKBj50Woa+/emhvOw2mr1ABIG8pQUavfGfhD6bJoM88LoTPr899r0Lox08mdc5vUkZVT4VpZi4br1pPUN4m7wMEpw+d2sAPh6bSD1QO9K9B9AYPttW5j1uoje9OCHVvS1ugr4LrkG9BRrBvEBZob3odKA9ACGZu54zrr2OEo+90CTsvSSw4r0lEU8+53cPvmzcUTwwjjA9mrxKPe6ve74sIEe96qxjvURDhD0YzCe+v93BPn8dcj7lwqa9OPlKvrI+rz2sOBi9idSHPtPKmT0O7qG9zzGuu8tpb75bq4q+WdBTvlK9Zj2UBNY9+fbqPZqQ8z23/Z49Q3gmvkjtD73h5Iy9hS+RvT0lAb1+2Iq+kZ0Yva/5Rb5Lqr29OgOZvenWBz5ZLn09o/k3PQ3BPr1jcji+rAGTPaCGFL7mDxw9A8SrvRR7gT7lgrw94RAqPk6vQb3G+pG+4Yi1vi+5t72wsK09+yoTvkDVtb25dDu+Nf9lvNbXxDxxOkY9xs12O6RfMT0ei4i+bw2Ove/GTDwNqj49U+WFvu8BSb5SaKq9GC8Tvo9VFT7pdiC+CmPPOm4dTz15rTg+iKnevWmU3D2kUiu+6VQIPrRMED0LCyY9kPECPju7Lj6p37A8M6YBvoriKD6c7ka+BpDjvflw673lmF8+FhUSPgPwdr5fWmK+ZybvPYufKz7Mif09O/wdPcXd+71BmFm+GlYlvdIuA77Ya1K+oKdpvkNLB76CBIA9k95RPfvmbL4mgY09xdwaPpWk97sEwaa9LdMxvREMWb4NIlw9hlicPbK3tLx1RwW9y28LPeFQ/T3pDiq+byfzvYXWKr5Xs8m95IFfvow0Zz1bur29mnrxPW1P1r1E9VU88VR5vEDWqL3xwcM9XpK2PFTv97wNRQy8jODTvbZxwz3/Vg4+HNydvTA9+z1DjHC+TJnpPc2TSb2vH768dc+IPJYTuT3sM9a8NlwTvuebhb7RURu+P1eOPVEinD1lzTu+ZQvHPUflBL6XtrS+pFRqPnhUy70kF0U+RaPIvTvUeD1WCCw+dfo7vprXIL5cgQI+3CxFvkNqnL4uMGE9N8FPvjMw6z263dO9buwKPixBYD5oNgE+HJfMvbCHYzzwbCY+5CQcPurQ2LyYusu9/14+PdY4I70KlmG92cs1Pdqxxr3ktkQ+0JK9veKn1j2GuBy+CCYSPnaPhr2DRls+zWq/PDwjA76BYbu8EsS3vS6+OLw+MMa86YPhPbRjAr5KpAe+P8oxvtHXKj21vA4+mlmVPEI2bD3uwMY9sMFMPQ8gEr37IF69/epMvvV9Aj6FrMe9r9EtPlE3Pzz6HXw+4rWKvf/rRD6wNx++R1ruPGh6d7yVlyE+t/bGPfTtWz2JJ7O80orcPd9rCj0K4pG+Pw+jvbbp4j2wwlM+J0CCPg/7kryW0M+8xJXbPbWDPD3ax907JpL7PBjnJ70o/Na9syVTPiuhvb1bYQq+kdi5vJPt3r3OcOC9rBJbvnWMDr3wP0S+lwsbPmvzcz28nyK+N3SJPEBgJz4P1cM93U+3PIGR0r3onao9VIDQvfq0s75AA4g+RGkwvseOvbw+VJ07e7VJvpMxMz1+thy+Btvmu0rEL74ClUC9Ll6dPN9zzD1MmbI+JTG1vJcevL38L8c+eJ5dPs0uZz4pBdC772m0vhTmPbv+AoO9fqxCPHWwUj3fVvK9MInQvL6t0T17L8m9mNzRvcFgWD1kbdE9xDB2vs92Kj7WLMO89OkMvrG1pT3hCCe+xGPnvTmcyTwAypa8lTRiPlxuxD3tiAU9oK+cPHHOl70floo99krgPDzD8TwbnXE+rF8PPlhlNL5c7My9aiGJvOdOFT49jGA6YSVyPYxvTL0BKiU+EOAIvstFNr5EnP48bW2EPi4yd74ajN+6GiZovQoTAj+WNAi+OMivvjLOzD2x92C+Q6r4PM6MX763DYk936KXPtairTwFVwk+stv4PdCsqz6v7zu9n0devUliYrw57IO+z8pEPktczL2xo5e98zCUPskSJj54ftm9C/FLPTHwPj3WXqA+1qyMvXvwLb7AjRo/5Jd/Ph/2+T39HTk9Ovt1PpYKbD45S9q9Khe/PdUBgD6mtIC+uTSFvmtbar19FTM+dd1cPpzk5T2wVo09mqVEPQ9XXT7H1Vy8pVBUvvdimz3QEKG9F+7KvQsEQDvEdLI9cRgfPqJbGL720Ns9PV5mvf/UGL5KKcA7EglnO5uIpTz0XqC8cmNAPlaSmb4GxeC9mTbLOvBqqr1Dcy4+wPCAPlMTXr0HlAk+X7ycPbkCIjxCdqg872l4vlgAwj0J0CY+XHZyu2R4GT7iCrC9S/0ROtuusjunu4i9vaENPuosZT0jcq49xbSrvl9wfT7IwCw8t3J6vKTHIj+wM6q8AsBAPVu9F72rB+S9KLbtva2Thb0p96Y9TUX3PjUDu77SZLy9AyFxvd7kvT2wZFq+YkpoPEEiCT2J/3q+De4Lvn8BIz44TGa+ae0uPum9tju7D869t8cuvYMpLz1xzM2+QRHiPVFa7b3fA4S8R5UYvaXTHr4MHr+9kEsiPm4Tu75cOgC7vXKQvY6Yor4+pPm++CW8vfPXl70Kkxq+8fJGvvHW77t7DrA9PH8NvrLk/LziZ0a+9sEOvXQDE72jyBI9uwiSvmg2zD2AhPQ9Y4ALvrjECT0qFqa+p+lPvkvsTL3zeoO+QTXjPc5O0r1lOa89ox/avGCK+D33TzQ+0jRAvXvFlT62lYi+zB89viRCu71AAe28KKKkvVzpNTw7dqs8I9SkvnvmHz4TsLM8vv/Nvc7Yxb5eBAm+GCf7PffvXb1nbJO+Z5m0PSzeWL0QmAM83OJ/vVrSmr089RK+IvNhvMsNl76rSug94w9tPuHW6z23Cdo8r4z/vZzlhz1x02U9mLFFvT41Jz5M6H+983vaveccb74h3Wk+mPkqPoIyeL7J3Ds+cvIcPoxyFD5kDGS9nwCNPldLZL7VWVm8BDwovhDHXj79f3k96ImHPWJpQb1TTbe9c5lLvvX4xj4LJhK+epjqPW2m8z1dR4g+WCwGvT4zAz625b49whcPPiLcpT3/FJU9JBqwuUt0bDzwMmA+aGxXPYaWv7ui0JC893CWPVvVIzp+CiS+9aIlPU01Fj6fLPM92PsGPfZ6Rzwa228+jj2bvSRfA7zIFMA+axSpPqfEp73+2Q2621eEvSFd0z3xDSs+VjnYPY8l8D14VUS+3Kr1PZxXDLwsIfo9ssClPiOQyLuofmE9B5yKPXiyhD4kSlY96tOEvXyZ8jsS/8O9jD8NvXfqaT3M1qY95kaPPq173zztrY+9ch3Sve3V8L4bYZq+eRs9PiCCOD6YJjY+HmY9vQCnHD3CcEA9plvrvPTCBL01Wsi9ggNxPrPBszxIzgC+P3BSPMVIsD3gGNW8eb9ruypWe74WOsW9qk/6PUG+Xb53hkw+Rq1ZPmIUab0tU+q9sfIHPrvA+bxlvAu+jJgbPqQiPL4Pgtw8if9mPbWJML4ckqq9NccOPeCUNz2BKwm9GplVuwslRT5dr5S9917Svhjey7zRu188Pa/UvPuLTLxR63Y8XGs6PuO4iz0g4I+88qpFPBvz6T1Y9Du9GWtzvowHZz2TlEk+7ztfPfB+0735QeC9g7bavfbWZj2YEpk9RU0qO0rV1TyVXu89WhIRPpp0wrxZY589KvAivkGxYjwp/5y9MiNoPHVbET2r5bS99JyfvHT29TvYbC8+amuHvGaN/b3a6EM+6Pz1vHSeKb5GBRq++6m9PWc5tLyRJhq+kDB+PV+P8zyrskw9u39APg/WrD3Pr1q9y2aCvZ+xrr2TF669jhTkvU93NT6zQ988S5NZPCmcSz0M7hW9XECuPQAdKL4dkHA+sLyvvTpaRb1wkyA7iNaMvOgCOb52Pek9lbJYvRA2/z3ZW2m9pPOmPYXNPL6jMSw9U6HUva5uhzwHtFE9bSvdPDjcR72Rdg493o5wvj8/Mz1IRFy7KvuKve08tbxoPLa9H8REPhMN3L27jRQ9+qUJvgI9ajz2bqq86QWFvB/KhL0A3Aw8k2wOPwCWy7w9nWi+ZMH7vO5OLT/BAlE8+jxNvtDs272830g+I8NfPorMhr4NnwW+BQI8Pognvjt+syu91rX2vRigVb5oO4W+izh2vAsDwz1dY0Y+EfgePkDLjD2geoI80jAfPqs4L76lRsq9e1KavRpZHr7ZBSs+2SasvH1zPj6deRM9Za1mPlm5Jz427ge+uhDFPBWwbj5ewr+8ccEBPtCEjz6IjIc+qkcsPtPQLj3taD8+qR9dvbvyxT0R0xi+lCaFPhJhzb2IU5q+IjJIvTxJlT52mRQ+2HuHO0IYRDtUxj29ZEmwPQn9ZT2rcCy969W7voDGFD4lDPw7lJcvPuviPb7Guco8ptbOvZNtqL4Bmg29v5vSvebR1L0VWtA8RVJoPTiR7T3XMLa9piBavv8JVLxnTju8XQ3yPY3xDr6Ntdw9T4rAvd9dEr7GBbU9YmkpPqHAvD2Tngm+HLWGPgNOPz41ZTe9elvIvcuWYz1l8hC+lfF/Pc3uAL1AUtC9Fx+YPnElEr50bOA9afr6vT5Qnz4O6KY9+iITPohuTL7EykG+Rn1UvEdsyD0cE2y91WcHu/QpWT61LOG+yn+1PrpVF75YTc6936fGPQDSwj2Vuw29qe6XvCIv570A2Jk9kfnYPaYegDxKhoG+8ofqPHWZaD1W2wu9CBOrvfISfD6i22o9i9kmvQ+DVj2UH1e9p/gfvnXirjwvXA490VdFPsfcVr0ptiU96TpSvAXNjz7skgc+FyG8u+G0yrwc/JS+Z3cBvefDCT5+AOG9dqpEPNWvGr3fpC09LPbhveHa+z2mgkW9mQVRu0sECr7ueeE9icoLPli7hbwX6He8dJirO82ZJD7ECKO9p5wvPb4ckb1nirG9kuJCPSG7CL3fOw8+eNWDPJyVtjsnLwa+NpGCvUrFij17DpC8HCfkPQjiNb4tf/E62xKUvepfLj5gcQW+9tZoPQejn70CUs09Dv9ovXxb973FtDA+g2BAvVov9b0erhS+MvvbvEOsvj3Ypa27pyiuvO9W5ztMlte8cAZ5vApKDzlf9dY9MBJvvnpJC70Btxo926MTvk5XtL3Kca09vUfhPNvOdL3lP4M8X/xOvh5tdz3m/mu+aRzZPS6K4zx93IA9xfeYPj82FT4DxAA+PWi3PQSjnz7sybU8db7MvYM3Yj7MiHy99+Kivhcj5T2fBn8+QDajvdcBgr5ktIe9nQooPswETr1P89I8ebyAPBEuC765Tzc+Gfg2u6wGOj5ey4+9RIoZvZ3HS74LQOU8Ux/nvWObwLwYowA+gUEAvaKSb76okCO9OZq0vXrKBL6JYri9OlNcvCWIgb7kE2M+FVGbPRY3Hb64Lh++etuivSBjqTxMyOg9gk8zvl7O273QRnu9n4M8u2Fv671ugca9ZFI6vWDhDz7Sv72+M/eIvF5yMb1VTZK9cicxvuVHfL6FAy2+sMH6O31SkLvis0g9StoLPiwBdD34L1S+uoRVvU5zZz4tQVg9VJQCPeu55jl1pyw+GaeMvaRVrb0zA4w9oxQcPq6uO77kXXM9dgyfPbonJbw/REW9mi2evY/6kT1/+SA+e2m9vTiqOr4VRBa98EssPYJzzj3UZJM+R6VHPQt6Sr0B8hc+t9uBvh85dz4a+UK9Nt/YvVvJIb4W5lU+no6Mu0CiQT6eIko8y9zVPFzAjbyiog+9vveIvXUqFD2iVqc94bFlu6pNyjy09788YU6APSV9Aj0Xx1M+IiFhPVF/1j3l2DU+8DWFvv3G6L25vTA+vMBhPl7iID4TM/+9E92evCFfrL06HHo+nmMKPqyC773S83k90PmOPHT0db3Pz8G80zXjPIjm9bw4Ksc6GAtVPdPioD0e1iG9eWOwPeFPOb4CknI9m/tVvbCPpT36waM9siFKvlqLQ768cPa9EPEvPiwcGL7IjBG9I1jGPWm0KT1LJ9E7pdB7vUDfp7xGV0A9OkYRvS3PFL55PJ89KMPIO+MGSD4WSCS+vn45vrltDD4IRDg93dK8vKNaXr1PmVI+n9DgPb+ZJ74tDwQ+jJWJPJnqCb0xK74+353hPetdPD7ydju+RJlqvcum6r12jKk9hKuYu2i+kz1dzk2+LIcEvRGkijx8/YU8CxhTPXrH+T2zLQM+mEBPvrVSHj6RpYY+99GEvtpkxjymr/k94FtmvrclCj4Sbam8vkyEProerb3aYoa9XPabPKGiVL4f+0K88SsSPlBnOD4lcke9m18Bvc1ItDyX6Rc+GrK0vR0GWD5tF849pCOzvZpVk74xxaI9l7YavQkYOD6rkA49haMfPg0+V77YXLK7BMPkve6JYjtImOq9H5CMPhMQYjwArYy9r0/uOa7vEjxNtSc+mYM6PZgh5Dw4nA4+hl5qvBZZzz0+D1K9+5ldva/gn739UZo8LbKkPFDDBT45IJM9jSBIPsMS0j05zJI+2U0fvs3+nDwh03a+AaFqveYn3j3PCxU+oSdVvcDEwj3TJoC9hQUPPMChdL1hiS4+iBrkvYnPQD56hCw+iJyBPtwSQzzXfYk+gbv3PBPGLb5cvfI8UZXnPd3ncj6Mopg+f3FbPQVRMD69Yzm9agEMPtwUIT1h3aa9cekBPlEjI73QsQq+QCgzvbWzyz1Gqqu9QEd0ve+bnz09Prm+ZpQwvgieEb5w2s68tTc8Pd4jrD3AITm+QfE7PoXlkL0ei5e7cFl4vuQXlDzdifu8Cl7zPfBdT75YZVC8mgEtPsBE272oBhw91eKxPemODL6KuXK+VnfBu4tcED640cO7blfSvB0hMD0Zo4Q8vZ1OPZUhLb4L/iy+bAmYPWGgQjxxNxK+54QAvknIFD7yP2W+lNpXvfj9gb4RIWI+Cla1PTJGhL3z6h++CbDhPVutQL1uNVe+np+NvqfrEL12x4g8kcVqvj4z4LzxT/G7+cm0vTKxd70NXH2+ATFSPZl74Dwse548J7b/PB+SzD15q0u8+tIQPctbHj4cfAg+zzatvcFjtL1wcki+zYfQPb/Jkr0VNkS9OhI3PS0AV71E/W08s4cCvtMHhD3iBRC9+ZODvCExxL1sXUW+qu6JvQBcvb0JxOS88ezLvZwiQ72nUDO9+skMPD7qu71xsmG+vHIyPa5xXL2pZ4a96T51PfrcCr43DqS9MPzoPJML5DwiR+i8LeTrvVhIR74s0hW+S1ynvVpwkL5xIlO+TuMTPt4HeT5Ypo0+fGXrPb8NOr5X6G08/yygvu1rFT5exMw9EEMMvYFJR71XuMC7jMIfvGb9BbzU8yS+zLEDPb+vLD3YEyI+IUmfvQG8V727feS8sbCZvRcFzjugP+q6D5kLPvSYnT2tPSs6+UKfPZ+Wvjqgfh2+PjISvn8YHD0uN7u8ZjU0vgx23bt+RPE7h9wXPQB3jr7sc6u9YJtlPWrPh71DGby8XIInvrh6nz33Fw+9Xfoyvp4wer6zN8U9zHkuPhjnvb2mfz++267qPbEucL204jM8FyYFvtPGw70T2FM+1v+tvWMKaT73nvg9mHD/PZkX2r2f0tu9Aq0IPYyKl7xh+B+9OwuBvbtWlT4eCIK9zeYtvsVUfL6Wkx8+0y2zPVvoH76+2YS9fr6hPXDcaT1Yxgy+V2KAvo5k6TzQixQ+UC9VPMa9YL7sJWY85qBnPjWHeL4n7nC918sqPnru3b2pFCM+GDKMPT5HGD7DwcG8rMEEPQBv5D3nboO+32evPRQAsj37rqu8BOuCveZ6QT438FI+ChblvNmphb1djpo+QhkQPkdHVjydeA++N3p+Pu+foD2QBNc8WacZviUZUr7LtzA+KQgYvm7+tLt4Ene+duJzPjHa/b1BspI9B+4yPuXqHb0otNO9NS6eveCzQL6ARF+8GPUpPcvsUDwqCGg9wu1XPUm+570SLbg9PCEbPrjjNr0ntx2+8MKlPJfnHL2DK0M+pWB8vuy9jL2ath08RY+XPjnIGT03Fx29KCkjvnkYGD3oV1G+goMzvjBTVr7+cEw+vNvpPLVYsj3v4l484EFaPnOcGL6o+CK+RH7OvcOYnD4WKHI8Mr18PIb0Cb43kfC96nCRvRP2Dj5/hmQ8rcoHvdo5STxSOIa9DxdEvRWcIzukqY2+ZZd8PYg+bbzRCE2+jrhlvt57D75UXzk9/y1HPhodPr5VZWG+VcmyO0LsaDuQDcS9H+eMPizSSb1YfhK+H/SfvjmDGbx2KXi9SNYQPpD8C759BDg++/sPvtA+Rz5udDy8iVdpvpCUNDtnyC+7u/cIPbh9FL/cSPa9TVppPiyRhb7mKaA+rNMmu3BclL1BcIi8s+oPvl07Ij4P5ss9d6pxvrkeIL70m749S4JSvZqOxjwOQUO+oU6bvZKpDb4v08c9g6p0vprzA777ZDC9LSuivl8CMb5UPVe7A81SvqEwBj3JW769UAYNvdljGL6Sgh89mckMvPoqtD1zczO9ZC2lvgQBI70nw4e+/HAQPmvQ/7wxgZU8dsnGvRx7Gj5R3/+8JNwCPd5xaL4KUEM+w1invN5NYr5iQwi+StExPSfA770b0Sq+Pb8Lvprffj6AXIi9qzjNvMxijL2GZ8c97UMivm1lIb5kmaE9eaNava6rnr1D+vA8GyU6vuY3RD6NDu89/2JMPGEXgL46zSO+4IEyPipIv70XXfU9SzMlvZfJX735gg69/FMPvokxMr7sK+o8yBpoPR7FkTw9kGs9FrrSuzrowr1cRcG+eVykPSWB+L3L44c9MGHzvUtZdz2aybE9ySy7PLdpGb7Da8E9mfFfvhNIw7tMdU6+LsuevpMIuT4+4Fy9RM9gPEWQlb5mdRO9zK0wPtWsQb51NIU91gEkvuHbbTnkG6a9I4MtvMsEMjzEt9y9fwCiPi7QG761KTM+SRY1PUmVUj52RBy9oSzrO1tXXz0IcLI9Aa+qPcEhAz7GdAQ+8kH0vKNTsrzwNAU+Z9WfOwaPObxaGPC9eQ3gPGxShT7r8G4+Z3x/Pkcg9rtAfMu9t2kwPpxWUL4gVRS+GvuEvpAnRDveJ4y86ooOPrEad71DPzk8uP/8O+s4kD3YEIC8OZYlPe2FRz3i0Uu8FveTPelzL72yUqi9MlzlPQN2lD2I5Si759MYPoV0Sz2kH4W9HaOBPgqT8D3ZGq+9iMarPXc/lD1LAXS+x8oKPooLdruHaii+1ZMWvKgVWL1R6fM9Pi4YPfxWZL4F4q48dAUwPtbgbD0CT/a9+MoBvnnQt7zbNx2+7Uv7vQLIi70/u1k9iHlPvfMRwb1eYwe+GTnPvaKxXT0vSlO9/DnovWOOJL7Nzqi9tfeJvXdoXT3WYjE9NpTtvZALB76qktK8NHr8PTS89T33IGg9wpA9PY8T2LxKray8Z9+tvCdAO73nkjS8TSwUPg5wE72BDjo81SxrvdTdBb53Vw098fnrvVAWJb6eC7q9V98xvXqIDb50PTe87JmmPTgo4j0VbsO8K21FPAJA0L1coWs9sqUjvcR+KL4SVHu9YMwMvZc5Ob2RsG48hnIXvLpiBD6luN+8huwMvlCAhz1oTg293Tk4vd8xVr0HjdK9HgsGvQO0iz1AR3o9dmzWvKQxgL3BvBo+P4LUPehvib3O1as9JbZEPjNbez4hVfq92MrsPcjJqD6XZY09VAplPecyfD5Z1Lk+jZ+oPQdjrD1EwxY92u+DvHDOtj02oJ49eqgaPXHzGb1mbBy82tEqvgBp4DzVVyk8uaWtvbNJgz29p6M9oENwPoVDNL0PVL07qBb/vPP9yD34FQC9bVRgPoGrIb37lIa+xK+YvJHG0DyXC8a91By3Pq+Lfz2Dw4Y9IbuuPTOCm71fLP48ajA+PdAyiLyjcA0/9vj5OlA1tj1e5Ce+C3qrvMfg0jyRG+Y9kHkEPuMnrT45dYa+sa4SPd0uWj3Eaik+dgilPZ1Lcr2YkUm+Y4Y8vq4XNryIHpI9xbTPvjwI8b1ROgk+fAGQvkJujb6FwtU9pM8Cvr3e7z0qqbU9Mv9VPhp+V77PScg9m+5QPQzFoz0V3I2+9TiXvpAXlj0Qhwk+MFeKvb33OT7Oh748HXN9vXnA3D0Nh7g9fQpPva8Blbzr0P29yqngPK2Vjz6Laxa8HCPUPYaRYL5WYks+Eq/lPceXMD2zynK+gEYKPpizBL5SZ7W9UA+ePP8hHb61HSi+N8/rurN6lzuoMss9Jmy0vQ5jqL3Z+Yu+3vpsPkFpq7z0Oy893e8ivsBEUj7edfS8SiXZPF6PIb6Isao+py0JPknhdD1EwcM8zbunPoktRL2zFxS+EAP6PZ9y5j2svus7dnWKvZmQfb7T7e0+d1AEvcQ/kT0QWQY9iWeCPENaC72RsB6+w2TdPePYdT37aBC+oFvFvJc6dr3whUm8qONGvmXipbv30RA9uif9PKf/77yatfG8jYTdul2sTb7tHc6+ZiJvvdtoFzz/xoy9lTcAPm7K1byJtVA+mrSzveMItL58064+NMmmvXu0Pr3+lHg9Et3ovXSoVD7QUQg+Ob1tPBbmCb6DbCc9+jyDvQeqKL5/bW09S+onPfGODr0gUd69uUupPXLctT1e6JC8aWl7vs7Zz77+ayg+a77uvXQrnL5YLza87kq9vKaxcL6lGTa+QxrSvVl9Bz5HNnG+bHAuvuNDPT40psQ9/p2QvcRrgr25RT89x3tXPdQNhrswjNY93iWXPqFB4jy8JmQ9BeBwPWXvnb3E/388/FXZPaXqOD4KOx2/aWWUPa2hHD5kCRQ9UjgEPq9n+jxGZbM++xrDveExoD2Xu0M+jCy0PqrpL75dJs69szyZvUsH/b3SXkS8HH7hvX/PO75xlQo+q7vWvRvqabzrXoo+uIj/PWQrXLz7ooi7yFtnvr6mET7hCpS9N78DPs21g772q6K7j/y2PUiDBb3hrSK+n0QSvvRt5b20vlU9zU9Gvr/V0j08mO89DRGvOxgrDT5sEAk9Si0RPZGas7wgXVW+KIUaPg2m9TxGBq06ZKgXvvAUrr1NcN89QLuEvecanr2xgok+qhwAvlocrD1nERi+7bWVvd++Dz2tDac9IFZyPTXzZT43f809g6wIvuLW9j2C1YW9q/SaPQy5pT2YzAs+LhGIPfkalD6P75++l8KiPB4+Wr7XFWA8WUp5vooW671jrge8eYSzvRjTsr1vn169BiW0vRGmlbydAxq+KOSgPpPI1byrbwG9e8UOvVCuNLwIHEi+eUM3PonbgL5nK48+kg9nu5nowb00N8A912ksvpQV370QXc67bj6ivEvbgj5YDLg9RBVFvR0tJr7qTww9YqyxPZqO3b1adES+AdoSPIGFAb7MXZA+Jjojvo81hT51I7I9zXsCvnakbb1DNRy8UYjlPaU+W7wM/4u9ir1fvjsyu7zmUtA9fUYAvsq+cjyRLwS9Hi2ZvSDCab6Td7A+jPhxvWclhL5tTia99M1lPiDQ1j3/D+k86kY7vJ72qTw6iy+7VUMpPrjwr74OXLQ8dE5mPUmz4j2eTGK+BMoSvjwMrr1f8r+9STExPxnjQb3Aaek9fk6ovrcSPT0i3a48g6mjPQBtc72qhlU8Tq5fvdAhkrpyKfy82/fXuZ2hXb3V2tE8G7/wPU9UFTwcCnE9VsHFPZJHJD3Dsa28EunOPSr9WTwKHwM9Jb0XPqoew71LBp+90EeFPKNbyT0ebY29Adghvd2gWr7NPEG9N45aPEzADrtso/29ZG1GPULntb1Tl6s9OiL9vbudxr1ObvA9v7O7Pb+Q3D3kpP28RaSFvYmgEj3Ol5q8m6h/PWx5gDxhn049ym8FPm53jb10ljY+Fm42Pp7bszsaH7M9oXctvkIsML7NOOY80pU9Pe6S0z2YjRi/XIetvUsTfjwv0vM9GB21PhuBart4qrA9tbOsvBdKvj7z4jM+aakFPivsaj77Vca9jDFhPcHnVD5YuS+9XL8Hvo4liruDvyA+Qt7WPSgosj1rGCu+gHCquw0dkL1FGrK5ceygvZJSID2GANM9TFx2PjKrtL3GfNC9YmXRvHqfAj1FU449CBiiveVkPzsYm3M8XBcdPLirPLw08SE+Ci2sPSOnoD3PwA+9iGRkvbGz6jwOoqI9sMfCPRIyaL2xUEa9KxbJvbnFpj39ZYO9xgqzvVgKVj2NEYi9mbmcPZz5Aj2IepW9VA/FvRKoFD5XCy0+gRDlvTBHSr50a4E8ShEeuyRkLT3h4r07ElccPNJQOz7uQP89GCAqvsULLT0WRlY9gKb2PjyRFD0uww4+PbOJvSkxkz765cG9T55GvnCcOb6SN9g+feKTvWN5Xz6bKRq+8pyNOlYDCb2Nh7y9Bue3vbCr+D3owvy9TSjDPUr2uD1iF5w+oUU0PtXCOz79FXm+3zCfPmuMf778IL+9VY1LvfhACz0GlpS8gp49vuJSQD595bs96mdmvT3Yij2Khfg9cxAbvvT+qbzNf0s9t24+vv7R7r23kw49/7H3PkrzU75LyY09kmm0uxC9BL5z6Vk9T+ZzvGoYHz7znvI99H3dvd8GvT5tE6y+mw1XPskYPr0jf3K+01Luuxscb7zBXMa9XWuWvqdkKD3GZ/E8JEPaPXBVkz0XqMq9EVRyu8bfkb1zd7W93xbbvScfzb1/tbi7Fk8dPqCWur2y0pY84mD1vZdAAj62X7087ZknPvK9uDyNi+I9C8zTPJI4qL2QltC9iyYSvpFH672OMHE9Y9E6O5FbX73PLHS9pbXdvOBLKr1IA5M+dIFSvm+yx7w3O4I9YJJWPeAnCb56mgO+48sAPiSd873DYmG77v3tvXEmAL2kCPQ9fp77vfVIPr1jJ349sNJGO2tQI74tRxu9y+lnvr+qnD7UWBu+UgDdPB3Qqj20yIM9y2auvaVXqj2ej8m8h5fcPVfKJT06J5I9KOsovvF1YT5x/dG9Mp0bvmRdzz2WB9C9nd0fPHsdxrzqEhe9MnVVPCsdBT70MwK+cLsbvrYch70Xq4e9N4QaPTbMCzyPUN89d79QvuMAGz0MuLi9BdvuPeXejz3bI3E87+8pvdv5Bj7ZAQO+pyt7vbh9Rz6TQ8I9x2L9u8oyO77EbFQ9lUAePYFzIT3Kg3Y9bzf+vVn/LL2cUdy95DXqvRu3Jr75/3m9CX0OPhkBtjzZcVC9cpjxvcsXZz7DLL09171ovnWV0L2Fi0K+GAlKvQ0YNb7OnZe932VNPLwjfj3hjTo+ijJdPFkPib1hBBQ+B45ZvrPFk72Pt2q9hI0xvQdeAD73TeS9rPNPvuIwsj3y4Cw97RGSPRt20r3+8J09IAhBPnWIwr1Yec+8ShGWPB9IOL6bQvi9Qo7IvdlbBb6c3x8+HMNhuwNf5L09i3y+h0i/vH2k1DwwNji+E3MAvkjVDb6fOI09aWKdvb70ar7uhqM+w4m7PtYIVL6vh388Co/MvODU0jnGJPQ9iJ0fvQBswr0dH+A9q7Eovja/VT4HtVc9ULdSvsQjND5hIQu+7HaCPWMeGT76ueu9q1mcvjSuv7x0pJQ+T9a5PvXuHj6eMNo94HeYPoY5Rz728188QxBRvRBSFD47t3M+Dh9xPbl3lL2U+1S+vYkxvbl3Gb7HQJi8caoqPWbFBj3+Z0q9n6k1O0iP2L0Djle+N4GrPVzQazs20CQ9nl97PV2bFL32Tg681JQ0u5rd0j0zIy6+RAjJvU/AUTt25Xs+pY3+vE4IUzpS60S+C709Pq0Qrr4iq5e+XQS+PBYB7L3cNY870+cavbyEKD3jvVe+CgUNvkD22j3d8U49JO5kvRpB4j3WffI9KFMkvcVHez1w/549qwkiPp0vKD0d2gA97uFvvPB1pjxCvFc+3VOdvQCtcb3ghtI9IWgmvl1tcD0nrGm8t5MnPYYPXz5cznm8c+IJvV86Zb4jEuA84g0ovviCjrwwU4A90f30PQs+l712DzQ9Orl5PernCD576yC8dZzBvv/cb7y+Xl28LPKZPeV0IL2o8by7tNElvA0Dgb1OXI+9ziPNvfIUlT7eCS4+Mzz+vcM6oDydoGs+67J3vg2gBj12RZU9mXosvsEVwjxIhbI6M7jKvAw4hDn4Pwo+zpmgPELcQbziDJE5oa2hu1OH3b1OTjq+OyvHvgNxZD1syR08j6vjugELrr5o0QQ+dtXQvdGdaT0jA+O9NZotPB7hlL0v1dy9TM0bvnGktD43abC+0tjlvYtxnbybs0A+zq5HvkFljbx3n8w9xVADPT8j4T0ksaw8TSfbvotIST7Gpfy9CeIFPtTJyrylXXk+nac4PHAEurwoI509kQJOPVibaL2DEyC92lGRPtOC2T7npu88M3hyvTYUlr0y2KM8W6AZPVlaE73R9M++8IigPoLiXr0uEiU9Xjk9vuJN8j0PNWk9ukHLvbQNQb7p4oM9+JOaPBKAtT2KR/M+laaWPdx9vj2Uf0y9Nf08P1fyIr3YXHM+TOXgPZ8qn75Ck6G9Z5KUvl5f5j3uQc2+Q8RLvoQ9rr2rQUe+G6TZveBljr0I9Iw+xsvdvJnMYr2YdRC9zJ2KPkvSm72HSqm9/jqOvheTt748sdQ9ekk2vRFLY76fSHC+nQHxPRpV8L2izVU+n3BSPpJCLb1LTYo9ueeWPVaBNL5baN+9Ji0sPiYooTylJZA+XKdWvZsMKb5SShY+4MIzPmJLir2Tz6i8suRvvkLMKL6GeMW9F0axvRLwo70QleG8HjP5PUVxJT2VxvS97n4NPkR6cj2avkq8Dn6RvurXR75bWD+97CrqvCma4r3NGEK+G5OdvSE5cT0Znh2+db5pvR9tlz18sL69r+wOvqvlNr29SSo9fmvztwS4qDrLxMy99Vq9PeC0fb15jpE9UPYsvQ7oUb2AceG9naANvpVrZb5ZYak6Lgq6u657rL3Nzde9DCWJvRmEN72uobM76QNnviTfm70CV3e9vr2pPfscC75HGBO+SkI/vkybTj7Og+W9HjSBPRVP8bza+ie6cSk4vuMPmz287cO9Hkf0PHQgkb325CS9y9NkPm9bgb6vTc296Zvnu7Cyqz2gc/E9OpJyu1Xnbb4Aes29L6urPL7vlrzwV9k8vLpTvWmK7D0S7wC+dvXFvQsxDL7sHPs8E0KNvRcuGb4V0p++maHdPTAqPLwUrD0+M1Cavi75uDztPkM97U6DvZiwIL7FjfY9QBzVvcbKd71cNM+8ikYovjjkbr79Jg49n6izvYzEIbwCoiC9iBMHPnxr+70YJma+Ad70Paq70j0R7sY8aeGAPpEjpr14UKc+qWWYvZSqdj6nxMe9hMwtPIuNnrwJXAe+mQ7BvBId0zy48KI9RYqPPQG8NL4Vh+I9aGxPvu3pMr1juLQ9zCdcPMVq6D0nSG2+q2ybPXRsTz1wHW48JzWnPnhBsTxH0xw+mCeRvZsAlb0AE+k7/ktFPTaP9j3uybw9KJ3rPC+Qazw6UHu9ovRBvijdiz3AON49vFNFvaibRb25MlY9mpYAPtU+27xxoaq81IJNvcRAcrvGC/G9V4lGvb1JuT0A8uA6h/XBPDE/GL3IThU98fcCPk7lGj1vnxw95iQjvYwtx72HBkk+k3V6PfTrjL3pzQe+9KcfPYBTfr2eRYk93zQnvjZGSr3d3gI8NQXsvO+cxro4TdS+Il0pPdFg471SP4o9F5qTvs+Tkz2qLS6+YhigvqL4pjxzGWu+jnb4Pe2So72FK1q8k1aBvrby8L1K9J49+6QVviL/dz4VjK89tIlqPUP4B765t2O+B7ZsPq9pZT0YayM+xAvxvIpNqD3EdzA8NDQDPjOchz6q2pI765ACvS0/Cj6cqzC+QBabvGMjSbwEraW+3xWuvnPBiL067jk8beCtvcYGSL7Ssdq9OQ1/vkZzgr5vcFy+eKohPu4Itj3mCNi+uO4mvkrh6z1B3y6+aKTcvZ44N74ZGE++ktsXvlYHj75eYeY99ucrPbFQGTwoQSQ+pPoBPiheK74MEKe9rWKavba3Eb6LtoU8KXyXPDiq9Lra63i+jg++Oxu3Yj5zqcG80d+CPAls4T08qaA+XGMKvTLMQru7tTY+Kg7WvbqYDL1/Zp09LSBQPqr+IjwvgCq9Um26vTZp1Dv3gks+K08LvYDYjz0tPtU9BLBnvBUiLD7xV2G+BCHuu5xSZz7IVQy9uNi5vA+9270POzu+61BCPcCf47y1g4s+QKGgPqgqhjzOUKS9xWQQvYR2aL6pnIC9YywYPAmvuT62QGo+kIX/PfwPrD1LBDU91YhNPJxpJT5SADQ+sVv7PXiGwz4ISyO9BJOgvY8jHD5Q6e89cOcxvu4oYz2v+Eo+OBIDPxezdD3VRQc8jCG7vWzfJLxZ0jS+Xi1UPe+UkT0nZKG8sLS1vYhOqj3eVHm9bEFGvu6SHT4+6Y69sU+lvfKUtz71u6I+m2TYPVOC7b0FmMQ91737PfczgzyLHSu7ynfDPHIexT3i31s9kxwHPu1fz72qVuu8f3b2u4+ksL0QmZ29TftLPvWVPL74Xg6+Eh+oveLE6j1jfBq+OFOiPUOhq7pNDSM+suRfPjBiBz7U5gW95X+EPoZrQj4mho49OZ8PPPTGFz3Yqya9hbqGvrkA2jxaHSc+t1/TvaehwrxN+ro8RX5fPPDSpj1ydJw8/8gfPpNl1T2POpo+ufVXPenlkbz44Uc+jz2vvdwjJL7tPs882XSCveUDKj1JFSa+qokePSOzdb45cMM93/0svpHnrD2Hsm++LyRkPWt+uj0tGB68qTUqPiCAdD3iDAK9gC0Aus+1W709FXc+D0JUPgSvlryiBOk9Hp09vlcHGrxF52a9zJz5PdXemz0C8eW92hQWvCbAQT0YW5U9nfRqPvGhdr41QN093aTKPeorBL7eoIk95FpUvSxON76Ur6k8C/XavNHGCL2STjy9/IHWPba6jL3/Rcc9JbZ1vIsc4r1/pNu9suWLvRHy6704Shw++cuCvhg9rD1pGRA+UkMOPiM0Yb4nDce8xfioPJmOlTyU2iS+uI6XPvM+dr0p0Lg9E8EUvnCMlT5uldm9kyBcPAc00b36iY69AeUEvalbmLpUp8u9tttXPQSFdT1P9uw8/M7aPchVIruytOg87a+RvSnPcr5TiSK+el4HvmaDFz7qYkK9WcKYvem3uL1HwkA+qp4TPi8ZRb3tBhG+kL85vYAd5busE0y9LphgvflySjwp7/K9Hf4kPrdyPjz9ycG9asusPKiQeL07YbY9MNTRvbXISr1fBzS9CiGMvcDiLD6S9EI9kjtdPqPNhj5OXUA9SlzLPdhNlj0y3BE+vDKAPVbQC74Qm4u9RmJMPoLs57ywoKe9NlcbPb2YBD4UeSQ9ucpUPPUJOj40K3y8U+spPsHt9b1jeAU+PCEbvbSnIz1mB9m7LCycPDT/6j1TTOC8xAUMvrfoUT4IHb49CkKovT9iYj0jIUk+dUj2PV16mz09bpY9CSHvPT6uezz+qBa+4/rBPe1jFb4Njle+1o/WPLtWG716O347/ORhvQg0Fr6gT4284+Y9POsr5b2Uy0y+FPbGu5LnHb1L0KS9betsPk4idb7RtPE94hqdvQckQDwPY/C9bIKivR99CT5aQtY9tobbPW1jfr0BcBU9Tm4xPjUaRL3C4LI9WgA1Pv5LQbwl0AA+wPRnvUx5CT5pXws+TCdlPhEBU7wpFl++vAkKPqJjHb4yBgk+1fbDPRlW2DyBOyi+g9PcPaA9mb0OJvk9GnAqvm2IJj5s8Ie9q3sePuWrqL6Z3kE+aKs0vQmNqb3YyNa8gwEbPi5pib6FUKI8rdPnPMvGRj1oD649/KPUPfuvBT5LFyY+zfyoPdyqF77fSES9FnsNPkRfXj2eyA29SewLPVgFpT3QuCS92MgVvrUxJb3AdR2+46uMPeDuB77zOB2+WYtVvbdVBz7p5Za8YOkgPOHsTL4m8XU9YsP6vTKuSL7YVoU9N7+cve/Vuz1oKGE9VW5CvANCiL48CDC+ZRsoPLlahb2lQUU+ZTaQvbiTnbopyjU+E4P6veHgJrzbDLY9iR9OPowb+j3r5yU+i742viT6tb1a7I49sOp0vOp0FD4ovGu+yfWbPu1iJ70YSJy9+J1Xvvqr0r3C5XK97xiyOyPxXr5WUYy7rODuO0k4CT5J29a9O3xkO/ncOb70xKu9hcvQvYqwrz4ZEY29xlyEPilLLr6Erqw8CrEKvi4pM746Ias8iUCDO7dtFT6uDNi8eJgyvfJ4iT3G/zS9D6I/vDtMtbqYaeq8tc16vbTKbD1s2Ak8r+8RPYhW9L3Q6ts8L+HoOjplWr5Yhdc9Gm4YvmSDy73q7xS+UJEKvnwRDDy5z/68fD1WOjeWND07ldg6lj3zvcBQwD0ejDe9DpWXPbueLb1RbMQ8VTSHPZFRtD3JyG+8gpmgvT402D0wPmG9fWPFvaWEBr5m50e9Q0n2PJFf9LwWwMI8Iw7wPZmFEL0xIGK93MKavRR+xj2GLhK+wRm1O5COCb5uv5O9mqPRvY12XT2zBBa8mgyKPbyEvr39VAc9YvsDvWvKIzz0m/493pZ6va+3GbzsAXu9tKWLPCjeXL0mNAS+phsWPhyZDL1lPeu9Q93cvJwkeryFpk++ppEmPosQCr46SLw950glvTYVoj0amde9RdeGPXTl0b2e9so9qGOGPTHT9TyBnCS+MR6DPUzwg76JfYS91p0CvsJ5ej13SuK9Bl2+vXlsQz3Y54Q7BG2yvV92Tr3CQio+5CQlPTshcbtbY7W9zbxePZBH1LxWCBQ+2fgVvtpRIj0ez089jAaYvUIq9LyHFLu94ApxPjrGZ74RbxK+qVOoPbmP5T2lfvS9x+nJvbiPqLwLIbg+KNhXvFG6GT1a6Yi9EhI7PhXOVL7J73+9foAFPbfoKj7lnqa+9Y/uPAzV+7w/NVw+2OMwPj4AWL0e9TO9LFsGu6r8uD0mBB++eAMxvYIhHL1Xf5Q8gxBWvdSCHT18pTo9rkClvfzUeL7juLK9UEKEPV/3xb0ZcLQ9Z4jnvC8b/L0oWIK9+Pe7PRI4vbw8low8quFjvkK+4b6fp8O89chGva40F74kMAm+HkrOPXh1EDo/Q5w9Qs+AvQ8ljzxU1aw7+LjZO35mnb0NYAG8nAIivcp5Hz2O6Es+dz1Uvn6C2L3Ug4g94O+fPSVPITzK/RQ9M+knvea9O77rEig9Fs2QPagEmzux25m+GW0hPlnFvDsfmxi+596cvT6lHr0Pdx++dXcrvl/Aur4tLdY9XD4jvbzYOr2+TKy+szRiPRAgqTzYwPe9cQquvReTcz3teDG9GaeDuFvUFr47JFy9Vv1DvY2WHj7aQYu9TK/SPT/vIz1JR8O9YFcAPkKPOzvO1I2+IyIpvv9jmL48ZUM6985svsTJl73I0jm+VLcYvodlLb2dsq88hBoovtR9H75Brxa+y81xPC392T0P9ma9ASKZvsHVDD4xCoK8RsKevcDdi70fUIe++fpAvjo9h729VwW+iYUcvjlxgb5Dc4k9rDwfvhvY+j3OZ9w9hE0WPUtWbrwIw7G8Vl3nPWpdgr0jJhu+YzdMvd1B2r1JKG4+NYVDvkhS6T0+u2k+kC8ROKlwTb7zqgG+tI6Wvedp4TyWsM69D9vRvWCKzTz7iUi9AQuJvlxxi7796vC9fkmjumVtV72uYPA92UwuPtn+O72ewVs+XNVbvT1x7jyNFn+7582YvYCWTr27oNs9Bz8dvnm2m721FVW+MyVZvSgWx7yy1D484o5gvsnEm75W7++9nHTEPR4fbD2rsYC+zTFkvhkI6L3oQgs97kgxPjj46j0MsgS8W9wDPKhlwz07OoG6DbCaPN8SeT2Va329nAGQPRQa7D2MTRE+a3eavaAIir7USbA949CMPrMKdL2Jyby+7wH1PTqxxz3Aahk+V2K0PsaovTldSrw9dfh0PtltgT5kIE48HuSRvbHO3r4Oc5a9o58qPeOW+L3uuXe93O/zvd/zLz5iJFa+U7+evdNHAj6fjYM9bLpUPZY5NLw8HH6+4eDXPDHMoryq4kG+inEBPrrauzz2sTg+48vEPGeOQj1tnTa+xUqyvfFSGD7QHki+6QKoPQr2cr4YCdc9Ep2tOwGZrD7wOO++C+5GPAkhGr5utD8+ZHTNvolicj1+gZi+ZQsEvrFiMr64KH6+70pivTSwAj5TAEe+iK5qPRP2CL3XNKu9gih/vXNiBb37kx0874KwPnDwnL7lt00+dvthvQgVsL3/jeS8MfWFuxj+r7ucxpW+hBIMPkouxz2OxKk9iB5VvBxVl7zvCz89wlPyvJqxVr6qo9E9SP8hPtlm2D3uFsO986jsvYDeKD2us3697hY4u7w1s7xVZo09+mVcvW7oeD10hhC+SrXBvbprAb5zSBo+exk/voAgUr1hd5k9CcOxvlbWMz4evio9+SNmPDDNU77LjsI+b1RAPugYmT1sj229YHZoOnZefL08Aow9nhc9vgyKnL1/0Eq9/MzsPlZxp70E9Za95QCePQhCCT4XpLq8Vs21vKXrhj0t36M8/IMZvjk84T21mmU+DkyJPhgIpD3Bn768Tf7JPbB3kLxSMv89z5KZvRwEv76UyJc9RffCvLvd+LwQrhy8YWz3Pd/y0b2myv+96DdnPeX1tr5rLBi9IHHmPa/nAz7ETCO+6xi1vASFJr1Z5bE9HkpXvitdNT4uMIe9BzzIPXaOZj58bEC+rGgIvll7kT7Mun0+xc4SvgRoHL7nAV4+wyT9PgaFRTwarAQ+gY9nvSFvyj4gGUG9dCBLPT8Guj1WEY2+d+3lPbeIt71z9oK9PLCHvVGztT10Yak9yb0evihM0D23YbW+dwgRve1xNz2FTLY86IAovkOCR72dGgq8EIuOPq53VLuKGCo+ZVkHPZpN/j1rhto8X+XCPae89T1/1Aa+/+pAvnHjj77hPDG9XgmTvf8xS76WzLa9eqKIPfcJlL2EDp69Ckz0vdWUz71p/xK+1IzzvNLWhD6Mlq89ioRTPbHnfDx9fSC+ljPVvA0J+j0Yoxy+HveFvpBdfb6lDQc+XzPsveSeHL4UXOg9gAAvuztxwDxSuQO9Wd5Fu5NMVr21oT0+AxiGvd1o4T1ASQ696MBnPVADGL5RWrw9h34HPkqBgj4967A9h202PczxjL3xC2s89GbnvKUvND4hOLW9L6m3PT35yT0Sm14+hs/TvgI3CD5Plnk8Wu1BPZJwK74SlUs90UgHPrOY873hdpQ9NeSGvkBF2T39apk9pIxLPv+Bob6ZQQQ+45n2PYGcfT2R41q+/4YkPeDu+j2DBVE+WyOXvd8EJL6M5lk+UtAIPX7+jb1cjwm8XLcpvmCesj1f7688ICsuPWImLD6EE/m9kwMevt0A4T0IAmY+tH2MvXDiYD03/DO+R6l4ve9w3j1MGiE+v97bvWGPIrxpxuQ9+g8hvnfekD2qY7C985YYvU8bfb6+Jjs9igeaPsGRIj1tVAE7SRc7vsLQLz5QpnW8pcAnPec6bD1MdyQ+LBVLPo+II77bTFO8gg+3PHQ+MT2uzpc9I99WPY1nqr1kn8s+vf1tParTsL5g2Xq+dBGJPTxDrLwCa4e9XkmVvO0qIL7qdt+9MTfGPRTP0jxCgBW+AFQLvjDLYz0DbiK9p1o9vo1kWj2KsgE9KJnXvR0tTr1uQZK+atlfPA8A3TyhTaq9Cp6fvR2PK72m+o85SXxzvWU1fL6w4Ac+fcvNPXZCgLyeGHe+LkL0O13eMz5Vbe+8hIHXPCg0Q73qWIM+ue17vU0xjL76Jcw8MhCZPT/eAr42/hi+qhAfPlXynD1Vizu+RjwVvm/dTT7qHWe8GZpxvVN8Qr7McQI9SZC+PBpvOzwa0YC+nYb5u4/AWD1Lqxi+3uyzvQXOaj19k6E9KgsmvktQf73ppPU8Lhs7vUQdpT0bW4++SdhRPmVC0j36MJg9HfUPPiN4F73mkPK8zRATPpbbnjxk+zY9wM6xPTzgCr6Xt9s8IPOovPrBGr7H0K888j7ZvagfLT3Bc7A88xLcPXgpwj1EKEa+k4tuPnumh77GWdm9jMFFvlK1TT0sGhq+BKFfvo5NKr5wqSg8Ioktux3rHj6Bdf89Y0gLPPyzC74KJVO+fbikPAyu/j2VT+k9ljZjvF764z3bOxi+u2JLPv1zDr6GSmS+RQ5XPm3mebv5J0G8EIIyPU0OB77OZ4s9IhyCvdhSSb4dI8U+iOmlvbIxPr0hZyu+2ZoQPn1hQ747oiG+FGWwvCtwrz1Q0MS98SIUPcdnTb5e2Eo+x46tPUwq0L2A9hi+HfUvPo/Qzz2bkxy9TTtOPQd7lj31u8a9bHLRu09DAD5tE5o9/ce+vEVqI75Con89LL6aPURZ7D33lMK9A/X7vIFyl7wy6Se+oWmTvK4LUT3qvlY+GWh8O/oRMj4i57c9mfY1PttEnz2DL3y8RGDCvBsjLT6qS6G9JIkvvWIkNz4Lx6I82jsQPNtX2T1CGz2+HR7HPij+jzwFeU8+2Kr9PXPEaj4204E9RawPvoLzWj40gYE8TLYVvpoe4z5X2yA+Jy9IPlj5s731Qrq+2KH4vT0eEb4makG+FoLrPmFqmr0zkXA+Yu3gvDE0sDzjPka+gvbQPI8Wdj1O6r+939jMPdB3jj43LUq99kyfPp/c8z3o3wu+fOWEPYGcfj5ZxZk+JOtdPunOnzs1q7S8CIv6PSSKgTy72H49MAcEPWKFur6Q2+o8bKa4PB0Oaj5obgS+PM8bPSa4bb71Mdk91K3xvlT5/T3ATB++8j9sPgF6lzz+nx+++1k8vqCwXT2pUZc9srK4vQ21tTv+NHe++R5mPXla6b1QKyM+9fVWve0oXzs/MTA+oEgvPEUnLj7Qm1U95XnYPYkJ9T185gw8xkWlPeyFA76FNH4+Fi4mvUrXBb4JszI+iMaXPJO7nzwiLpG9iLUKPogSkzzgpus9Rf2ZPcCJSD7+enG9H5iDvTWAxz0sgK093RfAvdSg771vobi8IOv+PL+gYL5pxpg9DEn6u0diRT6RM1K+wt8/PuIq6zxFAvi9E7owvr5uOD5D8yc81H0evtNGcL4/Zcm9Hx/qvQTuMTxxu0S+MNWQvtZ0lr2PyR2+ax1XvjSIzb6qVxi9+SkfveUcuT2cOV++xS3RPSoSeb37VI29WeOdvuWqlr3tlyE+NmRYvAfUlb5N1rC8nZODPuxwrLt9/2M+/8T0vUnl2L375009bd//vRtfpL3m67C9Phb0PZLhar6Tfbc+6AdePaZAjz1hp50+7kG0vUU8yb0bmGm9J+TQvVmGBLsKrHs+WylOPgAK7L4Ucq6+P41GPTQbjL0SJ8a+QrFUvryworzrjc08JV2JvlYOK76276W9+jruPdg+976knH2+crMtvuen8ryZ1Ci+lMocPK4Hyz2yWBg8bGHZPubJPD0VUUE+v8LGu4l2grwXVKG9KzhBvOAkib2zJFK8pwpYPuPm2rvuXqE9JAcBvszGFr+SQzs+uV4puzQybT4oPTw+K7h/PeD+xLyv+2K+it6VvVGJbDzYz+29xJSRPTEjOL1FuwA+LrIQvjT4/70qSgG9iosdOwH2Kz5zyYU9UJKNvYz8CD5Y7RO9OUQcvJOdcz6TKNg9jRKxPVRdzL0n4Bo+zfvnPPIOID5BWHG9psAHPezjGj6dTDk+YvxevhSYnz0WDKe7/n25PeJIGb4HNI08WgpqPvqa1j1SZSy9GKVSPCFxHj4MesI94fY5vBqvNrx+XEg+EB6ePI+01L2hCME9h7PPPbQM0bz4zLy8oW0cPcDCwr1xd629AlyFPc6Beb2lhaU9nHYEPi9eN71opts9Gl57PL2w+rwu7VY9QS3ovX6njzrrNPQ83qf0PanPej3LMOO9tk0Kvgoh8T0+D3Y+oNlSvXo5KL6ApwY+2w7BPd7JVT0cVlY97CQsvZRJur0DDBM9XAuEPRj00TiJrGc+oObqO9ByKL11Q9S8dCCwvcvXYj56knI+o7yyvT3OFr06uS6+qFY+PVo3mT23VJU9H/7Qu8Np6L3jP/A7TMycvWJr6Tzt0Cu+io8GvqH9RL6AZ/W98y0vvmumPz7a0u29/X4Bvgha1j20V/O9Q987vQbIKT4vtlE94tCevcZNO7x8Lsq9iwdavppI/j2aZKS5Ydp4viGgortldq09j2AYPWF8/728wgU+/KG+vQ1FOz7KKN+9Dt86vRqIO70SE8E8Q0kevoVPfT0SHok+R+twvZZ3Nr5/ArQ9oauvPnKTjL2fPvq9SVizPuMS4LwNK7M83gXJvNUrCz2BfxQ+QXqYvUR9Aj7vYKM8GFAWvfs2Hz6130e9sENcPv/EMD7eJ3s+c9aNPTiyHz6IeoQ+FAGwuRDlgD6ydzu+UmQHPvrRzDy3nxk+BuLbPdUSJD14uJ69+B9dPoiPLD7UI+Q8U7JtPoweAb7ogA++sUsIPmDz1D2VlQw9IvPuPYVD+jv6rSU9I8gZPj+bbbyYaLA8dn02PnpIjr0QXuY9j4MgPkKL9r0aw+u9mi23vFVIyr0QKte96rSkvvOoEL1qgRY9Kv1pvhqQST5nEBc+Z480vpUmxr0gfQG+cGN9vj5mBD1eSTG+76CIPU3T0Dy9lfu8TQ1OvoK3W73va9S9Lrl0vgj8773mt2y9CUgTveYQTT4mFJA9lD0JvhKaPL01ViQ+ZT21PMP3X7wmQrY9MCCGPmL6Kb7RRQs9GrVRPeIXdbzbpq68zVc+vmUrDz7caeG94c4Zu9jwor5tExc9zCUPvgwm6L66dgk9sKRJvgDWy77rDSS+EVEVvv/agDyVr1G87IQyPUSpAr5mwem9Zoc1PSEelL2FbRi+6jm5vNrvGj77CA68q/ObPHCHAL4f57k+rT7vu5JQvz1xUi+90yi7vuxt8b1CM1y+QOYdvDTjPD5kH7a+JrZKvWPCAL5wSqW+fkPSPYb0Zb6Qw6G9KEU9vqE7zb1c33+9DOoAvp4yIz6Kl1C+xa0bviQvCb5bf3s+YO0QPpVdBr4wJEi+cMaDvDknuDxNSZw+U1ASPi7OGL5h3AK+zMxwPv8TAr6o1x69aFrKvS1piTwLwYg9yfBOPuETNb5L1b68lUU7vEHcUj5FKX297Ivku11Iq75duK69JZwTvYtfyD0q59U9pRyFPqT40D2S3ka82XCVPWaEFr4Q3La8ZOOrPlVAnj2niFI95bHNva9Ebj4TH008UfTtPQimp707sQU+JM5KvkGrC76QpP29hpfUvGi9Ir11ylQ+lYGGvZ2F8j00JeM9auEIPPTp57w6nnY+yYe3PZDhqb2pwzc8xx1HPUTUdL2E1Vy+gUYLvv29qL0XjQG+DgNAPSyd4z1829u9Emu9vGmE5j34bZ29UJBfPeMvzj3cSyY8WOwpPBIfWD2fSoW9HXtWvuVPT749vM69Crv0vaqsG74le0W+zROnPRmE2z3F4cq9L0KtPbanlT1kaoM9IEk4Pn8zGj0bjRa+fo2YPK7iUL3Q+5u9Uo0TPCywabx9ILy8aGr2vQ6Evb1qZCe+VsAZvojcQr4TCo07M8/LvL7x77vHqAq7AYrKPV/egL3QAj2+bfomvRIutL0oarq9jHJPPQb9STyPtSK9oLPEPfMmFL4xbdQ8fFvOPeI0I7sc6hO+7MxCvg7/iLz47Ai+i3BKPEOwLj0v8iW9bs27PN9u8j3fIpc9A05tvebN0L0fkno9dhJOvpBw6L3TcWO90ZgcPbc+hjxByQy+GT1HvTODAj776k6+/4WLvXLBCr5r9Ro8NOAAvphaDb1UlIk+zEI1PeFS8r2JTsm9EUv/PVznKD0jqVe9s/OOvn9+szxoJbE7Rhk+PnT4tb29TUc9tuSjPrhnIr7K8Wo+WNxrPLmJpL1Yh2w9620PPQxCBj6BVPa9vtXYvW8wjj3wcKA+Fp4Kvgp9Lb55L/6+z0uBPoQg9L2hhIy9SenyvfBikj4RPm+9OmcWPWGwmb4jrYY++l42PEqXMD5fjZC+ulLIPcPlXz7X/pa+UxC2vDCswz483yG+pzjDvW3bJr7TxiM+6dGivZADhz0hxa09Vr99vB7oJj0UGbE8LiUiPmiG6r4/HNq9WWCmPF9YV70FJnW+esYEvijG5jsuRwU+kbJNPVf2AD5jTV29+QssPdMD2b3qCsW9yzWnPplTlr0Gc6+8aeftvbqX/T1pxtk95rsLvNigx71xc8I9Bpe0PZgk0joIBic9uWucPfAslz2BoJs8rxKSvUz8C714IGs8PjREPWKDmb4PIss9wKABvi5Be77QJfq9I/NPPkIMR77Exwi+D1QqvluyfT58LCg9MXwzvg7ZVz6GbIE+JL2QvVVfkL3gccq9aolJPkDyrjxckgy+P+96vabolD6xof89YVMOvmEyC76uero+w0YAvpU84zw7MB094AhOPsLiKzrDPJ85SMEGPi/rC72JpnG9UTkdvdhxNDyjUQO+PMeJvXNxrr0F3kU9ZB1ovJZiAL1IT8w85zyXPZsF0r34o968nUm3PbPmzzviTvK9MjgEvtx9mb2fWpe8rIInveTtrr3mBTk9zXulPaJBOL7YRtu8zTujPbLr07xQq8G9vXKnvbSupD02bkk9NBHAPS3qt713O4A8n8FNvVaJhDybBBS+C5dKPYIqlb3OW5Q9Bi8zvgx9sD1kkxA+YOxPvtQmBT2vi2O9wLslvgdqKruSEvC80r4Gvm9Tzr0yr7E9IwBuPY5uVLy8pkc9vTyovRU1771eaRC+k58ePgdXCr16qiS9nm+fve2Ua72PpSY9eHUavaQ+I76AuT+97X0wPLbz0b2jtEc8g+0nPXyvtr0K0zo9bNrfvbX57bx/tGS9k3rfPKf+L73c8FO9LmRzvRtxQL0sEO05vERGPE+nlb1lqs28n5AYvmtK1712MBq9aoLzPGOMpb0qAUS8YmuYvYB9/DyLZlc8Zcagvfcjzjwa4ki8oMtPPBrAtbw1t109Ka2AvP9V7LpK5E89804VPTOfxL0/zRM+y4eevDfupr3TgJI8e6VXvabW570Jicu9du7qPfKktr2P3Qm8rwcqvqirULwPnNy9OtERvlNQYzzmIX09XHDVPa/nuz18W+894mrQPZGjNb4VsRO+8BmOvUDTdL3o1249siZlPVep4r08Rv099mpcvV91ODy9ggS+kdLVPRdNpb1Q09s9ReU1PsiXwL1ONJ69bIcJPpyb073hE4C9INexvWbSPr3w8YY+B/lfPSKBRz02OV49yNQWvqsgED6IH1Q8fpdVvdQssj3JssI9JTmEvb9UDj0SDH69ggTwvV9GDT7/ATW+3hNlPta/ez5yQdE9bwlIPgVrkr01NlQ+6NSHPv421bx+vR2+uRNqu0+mrD2dfnQ+inCEPZJYCD5AUZ09tpbyvZpjXrw0NoE9AwuJPD0Gvj1Jn7M79ulvvkdDAD6+dR688xDpvevUBz1AJwq9ZNwtPbe18jxeZeG97rZaO2KLZr3xTiA+TvyrPQJLmb3JxGq8TQrVvfwVEr7NAdq9C+2VPbRawb0UDo294y5KPa/axz1CEpO888iJvUVZA71qm8E9R5eePa8Hhb3UTIg72+1DPWPlML5v4jK81rqyvL9xWr2DFa+9pOAMvm+cFj5GhGY+Lmd4Pg6gGLw/NYs+sZ/NvWYffbz8gx29gkYUvEuu9b3U6as9b/KZPWtvVb3NtVG+LzL0PbtxOjzUNJA9JyGFPdktJT5//9w9kARXvSDqID5WIqW9FULSPBWQqDu1h649dGKtvVP/DL3DIko+uOxRPWWNeD3j1uw9CR+0vdQ3ZrxKkNA5ZPHDPfXo8L2bSKo9FhxiPeDtJj7DTT+98hK8vZptar3LLIu9tTJXPTuIUb0ToP+8ZtEXviYrUzyYWca9hOaDvBBQiT0DmJI9kttPvWgE2j1uM4Y950qpvSbDx72GZbO9YmtCvhSfBTxfPBk8Nf/7vIES2juYYe097E9EvderlD2e/Tu9mJd8PuEw/T3IlFA+fFzoPenZBz2U76g9cqprOvkFGD7pbKK9nw1WPuJiSD5UYhk+89YcvWD2sr0+PS+++E2YvkZghT7ummi+yKPCvdzUiL0Z5Ti8yRZ+vSqC/b3dnEG+r0kcPf+6DD7tUWu9JAkGPqyMaL5zn/k9NNaavWMHTr5jjKI9KZIuvUeHFjzRQYc9BrGgPd8T7T0Rdao9aN2LPjyKgT1ZkfG9gm6VPe4FXT6HRy++10pHvSQ9GT7UyRM+wBXEu9s0ID5baJ29Hpx/vcCdkL2U4hC+d1Iuvl5rFr7ingg+q7vzPVJlyTt4yd+83iViPNMxSL7mn229dqdYPE9+8LxV3NS9nAwIPpa5aD30E509rvA/PgIJAjy7SOG8b+DcPKt2vz07rKa97J8UPUIPRL1hB1M8da8EvjFGJz69DL89/Uzrvb35d70pXXk91KIsvdZdWD6tpTA+HIsUvt02vT1ViZ08vCHKvbsYs72dU7g9KxSYve68nz3vO7G8kHD+vcdCfb2852u8IaQFPEfFADx0tS684XaAPQZnG73Amvu6WmRXPQ3kf70plhc9Ys4yvJm/9zyz2Lc84vcjvVNmLLvksag8gEb4OwXTL726uBg9jQdYPnDCfz0ZykM8utrXPQHIgr4o6Tw+uaQAvXhQzj3ynfe7tmEOPsiDgz123fi7WjW+PSfAYb0rZyG+8WeCvecKqj1y2Hs9EYXfPLZ/iD0rbkS9kFjwvb6Vtr0o9Zw+EQBrPXTcLr0v+4s8CP/HPQ0sb74hAKy9OYmOuyC38D2mcX+9AStJPCR3Fb3z+009hwoBvdBkRDwndWe9O+5KvpfDXL49o4y98g/3PUICCb4h6J28I+2Fu+zrGz1I3G06RiQJPt3a2Dz1swS96zE7PVehET7lYts869eHPiB6gbzSGgQ+8p2EPS0+2T1cRSQ9ozuAPXtMyzztaTw9pgdaPX251DwfFGw+xlqQvoparTxTz4G9yUxwPc/tAr4U0Vm9/oGmvWxoEz1rE5y8Sd9ZvVPP/L1HGcA9wF1KvSiVEz2JKvu7awvXvWfMJr5A8Qs+gGWqvHI4Lb5PAbe99R5FvaL47706aaC8aQrBvXlz/L2L7FE+Jr+xvVXebb6KCgI+R1qXvUBLnzvhAFq9CqZ7vV6mfT2CbNe9gzc8PYNIhr15i2e+QIjHu4lQ1L3MJIc9/x0BPte9rLs5WkI9T/F4PNMzCb7CqAi9NE8ovc8m8T31RFA+sEcLPhxQmj1GOSg+k6LivNnsBT4WpO88FZNZPojL3bxH9YW9LkTJvRP3TLtC9og9Ij1TPRRxKD0Ag7O9AY9evrtzez6bqZM+Zw5VvbyGTz6AQmk+rlogPUgnOLvd/D48TN8bvpvdIL3E100+nQ7mPSIWBz1ORLQ9caoCPkQs1z3q/YM9Lg6oPCrZej1YYnW9C32OOS+2Ej7PmUS+OxQKvh0Omz0ab7W8cq4kvZTZujy5zri88XunPVICer1nrW+9tYpcPvRYwz1zjMi8eGMMvkwoRz1a1ao5bG8Dvp5QBT5UNxW+LWNBvdC9qj3rMlI9WqrIPL8Tyj2a4Bq+r5PavGDsQj3hW/m9f9uUvOwT1b3tqx0+kSDCvQKY/712RbC9L0jwPbzIpz0/PhY8aaCZPWwI1rtGSYq9PBs2PVLH9bsDx/K8nV6JPQw/1bzLEpU9OjWAPXIqXr0/GBY9LJsGvhdfEb5Zn0G+sWV4vkJ+M7zgKUG9d2MCvhorzrzoOSw+D8HovLsi4jsn5Ew992SFvQUxOD5FoUa9oEqjPQF4HD49Lyg+GIWlPeo73LvESXo87ltFPGYtgr0LgmG91hERverDDD14Ato9vQ6ovUw53DyBEx49Zu+EPRgf8TqjKMi9v7iPPW1VAT2nspC9UQHzvGFftr3Y92m+YA1yvjC0AT3Sk287YWQHPsywFj1InLG9zj3GvX1HTrzN9Xq+/WpJvi9eyT0Fk486UdpsPZYUmj3/5I49W/kyPVmWLr3Wj6u9q3LxvBceHj6nSJO9o6EXPg0Vzj3Ap2U8yHk1PdSQjzs88G09RljUO/crAj4UU7Y9pPmavVgY6L3puuU9ZG3OvdQ+0L2cYAI+o1iSPkOTxD1X5OY9oiCOPf8ulL2sc9g7HLStPUjoj71l20A+fr5VvfJAqD3X2au9/jQ2vhqlzry64UW+79QYvp915D2cOAy+VSUnPve7XD1ZOCc+YCbAPQynCr6Ae8i9cX23vSZu0b2W7BO+B6U9PkyoW775PTw+POQgPo2yNj5ArZW9qiSuPYx1Rr2xvji+8DeGPlMAHT6YY0c+5BLovYuHYb5w6cu9gg22vW0fJz443ym9plPlPKu6db7B6ZE9jO8pvQ+V6j2ofMo9CNFxPfM1Hju+K569GAUFPSH8DTzrx4G8PAqPPdJwMb10yNg9R7knvvPgsb2TRsc9UXZLvfp1RT4WcoS+in0ZPfX9Aj3Vjp09PoVbPWxTWj15BSG9MtwHPccc0T1dN528oalku1k1Uz4dSlc96SvPvEjTqr3STVW+nAQivRJm3jxzdzQ9iGSJvksf+zxkgnY+JoAPPjv+Gj487BC+htVWvQqtEr6GkAw9XLoevt9G5Tz3HRg+V4vdvQ21gb2/kag8BJwAPsQl7b26jXm9+ljBPW+MvD1tDk09PjeCPjK+6zy5JwU9yVMeO8/FYb5a/A29o+vJPRxjEL02mCA+j/vUPaa4rbwIIR4+gTfavCOAKL7LLnO+KxZhPGPjnT1aA8G8dF/FvRwelb3gjzQ+FVAGPlOFBT40tig88jtWvjM/rb3giCW+lQscPad4iD4JlIS+rY5WvdD/2T0Xr9o8zfcWvb0gdzwimaa+Vw4PPl22v72rsDs+lIKbO5Jnyr3twCm+Q9qGvbRaZT17ZjM9oDd+PRcYYT3+PWA9IDa2vWgemDuOw268QmloPVD2lj2GI2K+JnUgPlAsKrvoe+M9TDsxPeSOiLyXPJ88M6FIPoRGsD3HwAE9VQD0PL5BBLzqrSO+fY2LPU/iqj1f+2I80umUO+MRuD0RUOm8JgthPmd6fD0pJ9k9nzhQPvvhMruniYY89TtGO0Llqjzdy1g9dXUnPmHjVzxYUXQ6GYL5u3rCizwgmQM9dm4mvjPj9LxdzjI9uPHnPL/Y4Duj3NM8fHitOq2HJT5v7A0+XduPuXYWUr77k7w95gi+vED9BD0ChRS+w6/4PUxKKj39tmg+4BCvvT+DQD7CeSc+1rrtPchBB73wxlw9c2UhvPIlGz4jDBg+AqiGvjfXoT7OzOw7kBZevlDITL1zgBc9SkLJPDRhAz5K05E7y0FrvV60H76f81e7TT0WPdppfD0U64k8p0FbPtioHL63yAI+SZaCvcyeJj00LNa8u1e6vdW5nL1UkIa9nheLPOJzHT2ayo89tYMCPjk8oL3t48k9RCEHvh6g073X0jc9EouCPM/mtbszcrM9uXtdvuYfPzxag6M6JRAQvkLtGr58EJS9/flcvUI/Lj4lc9Q9a1q/vONY7z2UMCw9KhqAPokDRr4e+Tq+JnqLPZE0Qj4sEDA+Y+/QPJVtHj6jqHA+imVIPaC5ED6YbQa+0YyJuw+Iorx/ikC+A2LLPXToQT1x5QE9mT0qPrJmK77+6B8983uuPbVwSz3Dc4E9kl/EuwDmWT0FMZO9PT2DOw8XWbvPYi68QYsBvrsMG70M+Sy+2coLvbZIZj3gGSO8eeEbvsf2PT6DwMw9LNQ0vdDeBL7dlmE9/nGxvZv6fL3EV028amGjPDSdor0pG4m9RLLbPVNv1L0QRHQ+8+dMPqvfMb3pUKQ8OzVuPtb8Ab5nlIg+NkKuPb+YYD5QcDk9KYjSvAWAhD1Bfns+bZlSPWalsL3RYRy+4bOmvc5FID5xpWc7qxQ9vtppE75Di/e9CJ7Ju6vHv7zTVCI9eBFnvsyDHT0HiiQ+5HPvPELZsbzvHJG9nZZ0ve/w+ryGQp49Cd3KPDd/az5lIb29QG+XveP1urxF2B++86aHPidlqjuzJyC9bSIbPfYKI7tfsKY9UWbAPUBTpL0fszq+pKe5vVg4Yb3gEDQ+GBStPXG7hz6FGOO9JNCpvWqFl73bVBA9m50YPogFSjy1TzK8/i/xPDGKir6v2cs8ceELPrbEDLz5wSW7HoUyPYdXYb3D0Wa8Eoz0PV5iwTxh5kM8zyEdvUZCN7qJvSo+vrjAvdgirL0aLLm9ijmzvZNiZzxIjR8+Lf5uPn+lKD1zj509dnnEPcXecD3I6CI941UcPXJW6z1d5Ve9N/TLvcqDQb1zHhs+UlHaPYbKhLyJh5C9LScRPjJmNTy2Z7w8EdK0PYzU97x8x3E9V49NvTA2+D1qH8o9VCioPfXrGD67lTG9pp7Uu9WnT7w2dMI9/HeyPeGqR7xg0h8+pkcLvmhYzLxrhle9tTjOPT6/fL3ZnFu9I8ZVvpGT8TxUOM09WXLHvAnmk7wTn1K+jxI4u6sRB7ygfeC9EJ4UPiOjDj0hLoQ+sqncvLU3lb6gcJE+CxMhPmqBsT2HyD0+YXEHPXqK/z3Wuf899v4hPuyFAb4eksI9TUbXvfttMj68bxa+K6+IPa2Blr0Fr7898SsZPoIOXz1gXis9afgIPVu+xj3y1YC7E08bu+YQZr646uI7u6dkPaoxRDy2mAE+pLLKPZPgLT6hrEm9MahqvomBpz4QYPY9R3qmveRrpj0NVyE+ebr2vfLkBT72isS9otqrvKM5VbzVx8S94fhGPna+DD6CuS89ldACPo4pQb42WWI+uYBrPXCxAr496kA+Yyt6vUPIyz0w0Wc9mPICvqVP5L2thB89OVCCPmWC9L32fOM9WHOVPUy8DT7MamW8Ps/OPWDutb2tnkc9tuQwPX4T3b0a6yU80e0ePcxPYj3DmMy9W+/ovaMMq7xfYrg7HYJ8PeXPYL2wHCQ+OnCQu3CG8j3p/x8+YzA6vlrDkb5huwe9ogU7PneVQT5jLU6+bPXpvTJuAL3uR2E93BdAPgNVML6Ax6Q9JUwGvsIuY7xUD6q9XN1EPmeulzv80oG9SJZrvT3zlz3HGSA92kkWvqVPiz2B4TU+Ujk2vsmq+b15TAq+L205vFFRiTwi2lQ81kqIPDOB270UM7i92s/8PPHMmLzWHtm935PdvVINVDySgIm84xT+vWk/ST3P2rU9sygLPgav97xLRBA+XIBJvRVa0b0GV1C90xfoPZY5xL17HNW8FYO4Pa+I+D28SzG+BVlfvv1joD1rF1S9xUI0Pet9yD0H2nc+FoAWvtZ5vzyE1Bo9J6a3vXs8ubw7UZ28wLy5vDZAqb0XNKG8mLoPPttPVL1OZ0e+fOSgvVsTsL14jZK9ESdsPG3uk727WQA+b29hPWR2a72YTfW7EG8QvGi6Nz1Cv3A+VeKVO8mvGj3kPIc996ZaPHGnAr5PxCe86LlEPuRhLD2mo8U9KkF6PrAl6T0TmRe+NaUvPPJKFj24ucc9FFSZvUUGlD14+bO7Q9+ivRAZcbtpe6c9RSJWPUplrrzXh349VUGBvESzUT71VlO+7lRNPczSOb3rNLQ7C/ufPZ3UNz1xYGA9eDAcPVL7Fb1RR5o91r0jvbf5w70hkto9ooq7PkJjLb3FciA9urUvvYswxDvDq4i8PsRXPfaJ9ry494e9I/kjPk2eFT0MOoo8Xr4QPcedW73hmVA8eN5pPgbAWb71mOS9nbocvYx5sL0gPGQ7d/tauxSSIzxwFjg8ExLLPaGJAj7CRI69c0VSPuwnrT0+UY69Ko9BPAVENT33Wy0+NvUxPmBghD4o3Fa9FjmIvRGOBz0wkxG8vJYSPlY3UD1iCL89PfsUvq6a1T28XuI9OoOgvahS2bxJ78M8hi2zvJg6Vz0GuaG9EHn2PQzezT2WrAM+rKr8PeK1d7x1XJ49/1z2Pagvdb6JIXG9O/czPmhsAb5eqTo9daWTPVXSiz369ei86YqwPXcJBz70cBG9b7i8vTh1hr10Fx0+gsuWPRcTdbxRF5i9Cf1Hvf5ABL0X91Y9CsSTPSL5xryVGwS9yNwxPQBSX77UFt89ERyKPe/88z04ftQ9lwTLPVa9gb1pYnE9ie4EPoqJnzyweQq85JthvuDslr3speM8J0U7vJ1sKj0hp4Y9WBxGPt5jbb3P25M9u/8HPZXGXj0zl8S8wxEgvQwCvjyJw0+9jnCdPOTMu7vcX2i9PK0QO1ijmryDWGe9D4mZvTZzhryIr889Mfjlu08Ly7yFw3q+1gkkuzH96r1Bmws+BhxOvej2mj3oRxW+FD/xPefCAr73rS8+yzU/PuImAb4SLTM8jcwbPpa2Mj59OfE94pcAPk7Y9rygF388sA6gPbkaHD2nK8C9UzXxPWETVr0ByQs8qT+su/7R/j2r6w88O+LUPXyQ0r2TuiC84CbBvE7LRD1wqzk+lJMbPRsTur2v64o+kudYPNRhQz5zImm7sNu7vcy+LL13l1A+ijtNPtyBR72pqtE9upg8PuLoCL0pWWK8sEJQPtFAV7xg8aA9w2K5PFy5HL42YTY+4lc5PuO/OL1hpME96uP5OqQasLzDXa48+Gy3PPMxib1dHIk8XVvVvMp4Sj6Jg5s9uNhLPvnVpL0noQo+YU0Muz/L0b02Xtg9MKl8vUPAJr7XjlY7o52PPaBzxz0L5d49DZQRvARXn75O7iu+ULHxvZlCWruCiMA9Est4PWP5Bb7T0MK9nP8Jvsyzmb1ifkU+Ok+GPVrDgb1ruhY+QNMePmxpBr5anfe9lOggPB8hZTvwLyS+IK6NPeIzgr5+HGs9VI21PVvsXb5p3629kQoMvaBw0zxj0kM9WK4uvsqaSj7M9FE9sBXgvcM1Kj63mLw935kCPlkfqT3aL/q9eXm4uo6Wir3ens49N6N/PJb3TD5JeaE+wqCYvHCnmL7SzAk+6b+IPFt/zD0uwTC99hKOPVSZE73bysc9Kjk6vmwcO70BX2w9acsZvMasnT4rQxw9VAvJvCL7OT1wtR++qWLxvTb3ST0w67C8dLWWPHH5qDrk5/i9t1izvZglarz9j0q+jDIdPbZJDz4oBmI9Jk5QvNnN0j3pcrk9A8GivWpuhT2TmBI9/cdCvgrv0L01Eqk9zPyjvaFndr1a8jg+5xSEOen4SD3V1Ty+hmmXO3+djL3XYGQ8003xvd4huL3EtiS80w/NPZ9pGzw8wAO9mHEAPbWQfL3tKQg+zgI/PbIdkj0dGIc9EbNfuQhgZD1I+A4+j8qNOnvFij0hDQy+muxWvaCio7000Tk98DYWvTWrgb3uIBs+45qyvjvuVL35N5E9/0t4PnkeRL4UC0C+c0C5vSIrhz0DuRq7wgXrPvMIsr1a6pY9fAhbPNzG2jwlrLg9XJKIvm5E3T0SiQE+n14KvlWLIj62XL+9J6GLPcyvAzxLuou9f1J3PRkQEL0WfMk8pJyEvCUA8rz93G49cIPMPdTwKr71BEY9ad4ZPkwiFL6XXYU9Kx/EPdhjFL3gkam8xrcovr0CaLweYbk7ZerFPLJHk73lci699/cXPVxCTr6F2TK8lb4pPplPIr77ENw9L5IhvBcZeD2PAB289yaVvH/AaTy4YJq7qNlrvFdDgj3feR09naaUvQkxDj4mYxc+8+LwvCZ70D1cKCq+aPxDPT2Mwz4Yi5I9n9UtPrk9Pz66ezQ99TYQvpnjID4z1zg+OfwiPtObEL34oRw9gE2QvbxI3j3uiZA9ZrThvPzAarsOYB49mf0dOzcjOz5fZvc6iLrmPZeNPjysdZ68uHVtPSCFID0Lm0u+RIV/vVx+nryuJ+Q8E32pPQPDorz/fqw9KOWAPVNkB74afUW9935RvUEtnr2k4hE8MGxGviVb4TwjidQ8hQGfvcvzTD7a19C8dn4Ju1iD5L2EvZ+8xZBDPfJl3b0qpDc+HfkqvhfMwz2v7y8+57m9Pfs9hb2qDmY9mYQUvN4jxb0zC9y9i+KHvUoF4TuX+RI+yjopvQ49GL0mHAK9fZvnvVVt8b0bj3c9GMs7vCSxrr1PSoC9nmX7Pftovz3TnxM+LqbAu+mrdL0abCM+n0RGviMhYL5oH/A8VaykPYXz+LxiWuQ9hwAAPGHD5T2CelY9IwH3vCj+LL1FSDK9pIKzu0M1mLukQw4+ifuUvSUHpjvdcy0+raydPYFU5T0d3kq8hn2uPIJNnT02ItW9lfrKPNvPK76nPZY8qru+PIE4gTxZgB89vpayPWRzzz0InRQ8256lPbfmQLuDnxo+9B/XvXjQejxBj5U976kJPl5hdL1i9hc9miAzPRZu4zy1zh66zuPXPbvnAj5UtKG9j++UvY5hn7yUXPa9Fbv3Pe8pYz3wvMY9Ct/DPaWbdzvixCI9JuXgPC1Ve70Bids9GbwMPb3vrz0Ry809KzR0vi0aMj47ku48GcbCvU94gDwV/4y9ETRhPUFelj2tN5s7+rgYPSmwsjtG2CG+dzbdvSSsWz1yFk8+J+GhPd1nR712bgS6wF6BPR01fLwc2KA9POasvc1HG73AxKK9LRSWvU5gNr25HMo9SAlSPTNL1D2dT8s8/bkivjZp07tIcBC+Mv+OPc73vLs/tTe+ubT3vGyjzb3EEj0+qC+yPZA8h70byrK9vyiUvvXKur0cz2S9orhcO3xBhT3RYlK86i5LPocCf71TcXA9Udv/vTkIcD6TJg2+m+gWPqJSJLzNO6E9elaYPejDtj7a2+G9fzkBvkzfKzzc6ni9GdHGPQRiFT2Bifu9JsPRPT65Qr1M7Co9cSWBvgHf671Cx4E9lur+vTNEcb6JRoY8cTLJveYUJr1vHbS9cK1aPfZQJDtqkz+8G6WTPRA2i70kDnm9+PDEvabG9LwXZ/U8AYRwPHqdKjyxc4o+61kwPpdxHb6gYCq+/zXHvRbjwr2pM949q0L3PHjCYL1vGN49vJdWPoC1uT3rtKu9JQU6vlEJwLzu3UO++VSEPVhvpj18Wiq9KynBO7qgpDzBMEg98jd9vbh8YjxOAgo+t/8du0ZOiLwQb00+gOSAPczmEj5/ssE9zEgtPg61Az05K1c9L4YuvWqbtDxZ2KW8Qks1Pfzc3D25Gv09PUMQvjDHLr7+0hi+18tzPbIIQjxZ2au9MR2VOzuprj04kwC+WqF4PhRDNjtIHR68wf+HPUsflDwnlzS9/2WfPeZEaz49iLi9bamXvemaOz4+fLS8G1hfPiuMlz3AHB4+QFhQvv3dnTy2XcU9gVF3PWyfAj57nWK8CvsUvgX+9Dy7zRA804oKPcB64L1Z3p09Zx3NO5buC77e8oC+uVAMva+p3r3F0W89/tKrvezoVr3J7Vw8qQ2buptx+TwJ6B++wZxTveyKeT1OpxC+N+aePkG5g74TqjY+lWyZvSa6Wb4ZZ0s+HQnPPXeDHr68TDM+IEfzvWXD7jyjIIg9nxYNvYK6XDzUXo6+AcGFvWEwyr16FEK+QstmvZIPnLzVQrC9YXZAvkfklD1ps+c6Gv75PH5GcTvny+I9YRBGvTgiGz3Kxw4+9Qk0vtzZub0Igkg9PqetPWIvJrwP+qi8+kJGPNCMTrwBWFS9KRPUvVdR8j0VKZm9++bxPIE/4b2io/Y9WzFNPhKPpz1EPIq+UI1OvZ6rgbznZrs9+7uTvecesj1Kjjo+aj/APqy0UL3ywQO+0589PgE+Jb7DeSw9vaM/Pd0ATr5fXYy9ZdFsvZYinD08r6w9OZnkPXTxYL7y3dg9jLvvvVy5672VRZs9UoKPPR+Nob1wMBy+FPnNvFjnST0CkUA+Buj6PWx+drtHkZ29c46QvXLq6LyrmLG8LOIBPu+Qar1RVCo9PqVHvdUGJrxw3Vi86SHsOwgK5D0gZai9+M4+vVafeT16tYC8WqfiPe6It71roDM9Zdybvf7rJ7yVq+U9A+xlPSkXQLzlEQu9eLWLvXSBfj0sEjs+CqNivgCbSD4Me7o8T3FJvkGgd77xq5s+sO4aPqoWYT7SF8M9n3mCvVeFNr7NPc091TDFvQPYw71XyDU+hiLQOjybC76iFA4+2pJ0u+JPIr49PGk7t11DPepf3T3jABs+FGo6PpXMQjzYytG9"};  // one rule for six skins (train.py)
+const weights = new Float32Array(Uint8Array.from(atob(RULE.weights), c => c.charCodeAt(0)).buffer);
+const el = id => document.getElementById(id), W = 160, H = 72, K = RULE.shape.skins, NAMES = { eyes: "rings" };
+let canvas = el("skin"), org, gpu = false, skin = 4, seen = true;
+class OnProcessor extends Organism {  // for phones whose graphics chip cannot do it
+  constructor(canvas) { super(weights, RULE.shape, W, H); this.ctx = canvas.getContext("2d"); this.image = this.ctx.createImageData(W, H); this.image.data.fill(255); this.shown = new Float32Array(W * H * 3); }
+  draw(amount) {
+    for (let i = 0; i < W * H; i++) for (let c = 0; c < 3; c++) { const j = i * 3 + c; this.shown[j] += (Math.min(1, Math.max(0, this.s[i * this.ch + c])) - this.shown[j]) * amount; this.image.data[i * 4 + c] = 255 * this.shown[j]; }
+    this.ctx.putImageData(this.image, 0, 0);
+  }
+}
+function rub(e) {
+  if (!e.buttons) return;
+  const b = canvas.getBoundingClientRect();
+  org.wound((e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H, 5);
+}
+function start() {
+  const fresh = () => { const c = canvas.cloneNode(); c.width = W; c.height = H; canvas.replaceWith(c); canvas = c; };
+  org = null;
+  if (!new URLSearchParams(location.search).get("cpu")) for (const mode of ["buffer", "texture"]) {
+    try { fresh(); org = new GpuOrganism(canvas, weights, RULE.shape, W, H, mode); break; } catch (e) { console.warn(e.message); }
+  }
+  gpu = !!org;
+  if (gpu) { const mine = org; canvas.addEventListener("webglcontextlost", () => { if (org === mine) start(); }); } else { fresh(); org = new OnProcessor(canvas); }
+  canvas.addEventListener("pointerdown", rub); canvas.addEventListener("pointermove", rub);
+  new IntersectionObserver(l => { seen = l[l.length - 1].isIntersecting; }).observe(canvas);  // rests when nobody can see it
+  for (let y = 0; y < H; y++) for (let k = 0; k < K; k++) org.genome[y * K + k] = +(k === skin);
+  org.clear();
+  for (const x of [20, 60, 100, 140]) { org.seed(x, H / 2); org.step(0); }
+}
+const buttons = RULE.names.map((n, i) => {
+  const b = document.createElement("button");
+  b.textContent = (NAMES[n] || n).replace(/^./, c => c.toUpperCase());
+  b.onclick = () => { skin = i; mark(); };
+  el("skins").append(b); return b;
+});
+const mark = () => buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === skin));
+function advance() {
+  for (let i = 0; i < org.genome.length; i++) org.genome[i] += (+(i % K === skin) - org.genome[i]) * 0.06;  // another skin comes in slowly
+  org.step();
+}
+let last = performance.now(), due = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(.1, Math.max(0, (now - last) / 1000)); last = now;
+  if (!seen) return;
+  for (due = Math.min(2, due + dt * 20); due >= 1; due--) advance();
+  org.draw(1 - Math.exp(-dt * 6), [1, 0, 0, 0, 1, 0, 0, 0, 1]);
+}
+start(); mark(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>

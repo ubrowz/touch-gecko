@@ -51,6 +51,9 @@
   td { padding: 6px 12px; vertical-align: top; } td:last-child { text-align: right; white-space: nowrap; } td small { color: var(--dim); font-size: 14px; display: block; }
   th { padding: 8px 6px 2px; font-size: 14px; font-weight: 400; color: var(--dim); text-align: right; }
   #compare td { text-align: right; padding: 5px 6px; } #compare td:first-child { text-align: left; padding-left: 12px; } #compare :is(td, th):last-child { padding-right: 12px; }
+  .chain { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; background: #17100b; border-radius: 12px; padding: 12px 14px; margin: 0 0 6px; font-size: 18px; }
+  .chain span { flex: 1; text-align: center; font-size: 14px; color: var(--sand); white-space: nowrap; }
+  .chain span::after { content: "→"; display: block; font-size: 20px; line-height: 1.2; color: var(--dim); }
   tr.line td { border-top: 1px solid #6b4a34; font-weight: 700; }
   .matrix { display: grid; grid-template-columns: minmax(0, 1fr) 26px; gap: 4px; }
   .matrix .corner { grid-column: 1; }
@@ -152,7 +155,19 @@
     <div class="row"><button id="nudge" class="main">One lesson</button><button id="far">Put it somewhere wrong</button></div>
     <p class="sum" id="lesson" aria-live="polite"></p>
     <p>The trick is the slope. If the curve goes down to the right, make the number a little bigger. If it goes down to the left, make it a little smaller. Do that again and again, with smaller steps near the bottom, and you end up in the valley.</p>
-    <p>The real training does this for all 12,416 numbers at once. It does not need to draw the curves: it calculates all the slopes in one go, by working backwards from the error through every step of the growth. This gecko's rule had thousands of such lessons, each with a few geckos and their own examples. In those lessons, mistakes in the fine markings counted extra.</p>
+    <p>The real training does this for all 12,416 numbers at once. Drawing a curve for each of them would take far too long: thousands of geckos for every single lesson. There is a cleverer way: start with the error at the end and work backwards. At every step, ask: who caused this, and how much?</p>
+    <p><b>A small example.</b> Say a number w makes a, a makes b, and b makes the error:</p>
+    <div class="chain" role="img" aria-label="w makes a, with effect 0.5. a makes b, with effect 2. b makes the error, with effect 3."><b>w</b><span>× 0.5</span><b>a</b><span>× 2</span><b>b</b><span>× 3</span><b>error</b></div>
+    <p class="cap">Above each arrow: how much the next one goes up if this one goes up by 1.</p>
+    <p>What does w do to the error? Go from right to left, and multiply:</p>
+    <table class="back">
+      <tr><td>effect of b on the error</td><td>3</td></tr>
+      <tr><td>effect of a: 2 × 3</td><td>6</td></tr>
+      <tr class="line"><td>effect of w: 0.5 × 6</td><td>3</td></tr>
+    </table>
+    <p>That 3 is the slope of w. In the gecko the chain is much longer: from the error back through every step of the growth, to the first cell. The numbers in A, s and B are used in every cell and at every step, so each of them gets a little part of the blame every time. All those parts added up are its slope.</p>
+    <p>This is called <b>backpropagation</b>. One trip back gives all 12,416 slopes, for about the work of growing a few geckos. The large language models behind chatbots are trained with it too.</p>
+    <p>This gecko's rule had thousands of such lessons, each with a few geckos and their own examples. In those lessons, mistakes in the fine markings counted extra.</p>
   </section>
   <nav><a href="https://ubrowz.github.io/touch-gecko/discover/">More to discover</a><a href="https://ubrowz.github.io/touch-gecko/">Main page</a></nav>
 </div>
