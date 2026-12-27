@@ -10,6 +10,10 @@ them all; eleven random numbers per gecko set its build, tail, colours, bands an
 and it grows back in a new pose: the page then draws a new number for that leg. Now and then a gecko
 moves a leg: the page slowly changes that number, and the cells follow. This rule was trained on computer-made variations.
 
+Gecko in the labyrinth: https://ubrowz.github.io/touch-gecko/labyrinth/ has two games in the dark. In one, a floor without a map
+shows you the way: every tile only listens to its neighbours. In the other, you switch on the light for a few seconds and learn
+the way by heart. Some treasures are liars. The rule of the floor is written by hand, nothing is trained.
+
 How it works, from easy to deep: https://ubrowz.github.io/touch-gecko/discover/
 
 1. [Nobody draws the gecko](https://ubrowz.github.io/touch-gecko/how/): an animation of 100 seconds, without technical words.
