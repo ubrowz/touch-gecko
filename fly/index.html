@@ -39,7 +39,7 @@
 <footer>
   <p id="hint" aria-live="polite"></p><p id="facts"></p>
   <div class="row"><button id="messages" aria-pressed="false">Show the messages</button><button id="fresh">New gecko</button></div>
-  <nav><a href="https://ubrowz.github.io/touch-gecko/move/">Move it yourself</a><a href="https://ubrowz.github.io/touch-gecko/">Main page</a></nav>
+  <nav><a href="https://ubrowz.github.io/touch-gecko/scent/">Let it search by scent</a><a href="https://ubrowz.github.io/touch-gecko/move/">Move it yourself</a><a href="https://ubrowz.github.io/touch-gecko/">Main page</a></nav>
 </footer>
 <script>
 // The organism itself: runs the trained rule on the CPU. Used by the page and by test_sim.mjs.
@@ -505,8 +505,13 @@ class Hunter extends MovingOrganism {
     slide(this.age, 1); slide(this.owner, 1); slide(this.when, 1, -99); slide(this.told, 1); slide(this.heard, 1, -9999); slide(this.beat, 1); slide(this.fly, 2);
     this.left += dx; this.top += dy; this.next.fill(0); this.box = this.last = null;
   }
+  // What a cell in the head, at x, y in the window, knows about the fly: here simply where it is. (scent.js: only what it smells.)
+  sense(i, x, y) {
+    const { goal, fly } = this; if (!goal) return false;
+    fly[i * 2] = goal.x - this.left - x; fly[i * 2 + 1] = goal.y - this.top - y; return true;
+  }
   whisper() {
-    const { known, heard, fly, where, goal } = this, then = heard.slice(), was = fly.slice(), { beat, s, ch } = this, pulse = beat.slice(), heart = this.middle(); this.look();
+    const { known, heard, fly, where } = this, then = heard.slice(), was = fly.slice(), { beat, s, ch } = this, pulse = beat.slice(), heart = this.middle(); this.look();
     const [x0, y0, x1, y1] = this.inner();
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
       const i = y * SPAN + x;
@@ -514,7 +519,7 @@ class Hunter extends MovingOrganism {
       if (i === heart) beat[i] = this.time;
       else for (const [a, b] of AROUND) { const j = i + b * SPAN + a; if (known[j] && pulse[j] > beat[i]) beat[i] = pulse[j]; }
       if (beat[i] && this.time - beat[i] > SILENCE) { known[i] = 0; s.fill(0, i * ch, (i + 1) * ch); heard[i] = -9999; continue; }
-      if (goal && where[i * 2 + 1] * 32 < EYES) { heard[i] = this.time; fly[i * 2] = goal.x - this.left - x; fly[i * 2 + 1] = goal.y - this.top - y; continue; }
+      if (where[i * 2 + 1] * 32 < EYES && this.sense(i, x, y)) { heard[i] = this.time; continue; }
       for (const [a, b] of AROUND) { const j = i + b * SPAN + a; if (known[j] && then[j] > heard[i]) { heard[i] = then[j]; fly[i * 2] = was[j * 2] + a; fly[i * 2 + 1] = was[j * 2 + 1] + b; } }
     }
   }
@@ -538,8 +543,9 @@ class Hunter extends MovingOrganism {
     this.pose ??= Array.from(this.genome.subarray(7, 11)); this.pace = (this.pace || 0) + go * 2 * Math.PI / 144;
     [1, -1, -1, 1].forEach((side, k) => { this.genome[7 + k] = side * 0.8 * Math.sin(this.pace); });
   }
+  turnToDecide() { return this.time % STRIDE === 0; }
   step() {
-    for (let k = 0; k < this.sight; k++) this.whisper(); if (this.time % STRIDE === 0) { this.follow(); this.decide(); }
+    for (let k = 0; k < this.sight; k++) this.whisper(); if (this.turnToDecide()) { this.follow(); this.decide(); }
     return super.step();
   }
   mouth() { const i = this.middle(), q = this.deg[i]; return { x: this.at.x + MOUTH * SIN[q], y: this.at.y - MOUTH * COS[q] }; }

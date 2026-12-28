@@ -18,6 +18,10 @@ The gecko and the fly: https://ubrowz.github.io/touch-gecko/fly/ shows a gecko t
 in its head see the fly; the news runs from neighbour to neighbour to one cell in the middle, which decides to turn or go on.
 The rule of this gecko had extra lessons in staying whole while it moves; seeing, passing on and deciding are written by hand.
 
+The gecko follows its nose: https://ubrowz.github.io/touch-gecko/scent/ is the same gecko, but nobody tells it where the fly is. The fly
+gives off a scent that spreads from tile to tile and fades. The cells in the head smell only their own surroundings, and the gecko
+wanders until it smells something. Sliders set the speed of the gecko, the speed of the fly and the reach of the scent.
+
 How it works, from easy to deep: https://ubrowz.github.io/touch-gecko/discover/
 
 1. [Nobody draws the gecko](https://ubrowz.github.io/touch-gecko/how/): an animation of 100 seconds, without technical words.
