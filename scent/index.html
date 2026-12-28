@@ -41,7 +41,7 @@
   <p id="hint" aria-live="polite"></p><p id="facts"></p>
   <div class="row knobs"><label>Gecko speed<output id="paces"></output><input id="pace" type="range" min="15" max="180" step="5" value="90"></label><label>Fly speed<output id="speeds"></output><input id="speed" type="range" min="0" max="180" step="5" value="115"></label><label>Scent reach<output id="reaches"></output><input id="reach" type="range" min="30" max="195" step="5" value="195"></label></div>
   <div class="row"><button id="haze" aria-pressed="true">Show the scent</button><button id="messages" aria-pressed="false">Show the messages</button><button id="fresh">New gecko</button></div>
-  <nav><a href="https://ubrowz.github.io/touch-gecko/fly/">The one that knows where the fly is</a><a href="https://ubrowz.github.io/touch-gecko/">Main page</a></nav>
+  <nav><a href="https://ubrowz.github.io/touch-gecko/fly/">The one that knows where the fly is</a><a href="https://ubrowz.github.io/touch-gecko/moving/">How does it move?</a><a href="https://ubrowz.github.io/touch-gecko/">Main page</a></nav>
 </footer>
 <script>
 // The organism itself: runs the trained rule on the CPU. Used by the page and by test_sim.mjs.
@@ -520,7 +520,7 @@ class Hunter extends MovingOrganism {
       if (!known[i]) { heard[i] = -9999; if (this.time > 200) beat[i] = 0; continue; }
       if (i === heart) beat[i] = this.time;
       else for (const [a, b] of AROUND) { const j = i + b * SPAN + a; if (known[j] && pulse[j] > beat[i]) beat[i] = pulse[j]; }
-      if (beat[i] && this.time - beat[i] > SILENCE) { known[i] = 0; s.fill(0, i * ch, (i + 1) * ch); heard[i] = -9999; continue; }
+      if (beat[i] && this.time - beat[i] > SILENCE) { known[i] = 0; s.fill(0, i * ch, (i + 1) * ch); this.next.fill(0, i * ch, (i + 1) * ch); heard[i] = -9999; continue; }  // in both copies: the box may shrink before the next step
       if (where[i * 2 + 1] * 32 < EYES && this.sense(i, x, y)) { heard[i] = this.time; continue; }
       for (const [a, b] of AROUND) { const j = i + b * SPAN + a; if (known[j] && then[j] > heard[i]) { heard[i] = then[j]; fly[i * 2] = was[j * 2] + a; fly[i * 2 + 1] = was[j * 2 + 1] + b; } }
     }

@@ -25,11 +25,13 @@ wanders until it smells something. Sliders set the speed of the gecko, the speed
 How it works, from easy to deep: https://ubrowz.github.io/touch-gecko/discover/
 
 1. [Nobody draws the gecko](https://ubrowz.github.io/touch-gecko/how/): an animation of 100 seconds, without technical words.
-2. [Play with the rule](https://ubrowz.github.io/touch-gecko/play/): change the genome of a living gecko, damage the trained rule and
+2. [How does it move?](https://ubrowz.github.io/touch-gecko/moving/): how a gecko of tiles that stay in place walks, turns and finds a fly, in six short steps
+   with living geckos to try.
+3. [Play with the rule](https://ubrowz.github.io/touch-gecko/play/): change the genome of a living gecko, damage the trained rule and
    repair it again, and look at the sixteen numbers inside each cell.
-3. [Watching it learn](https://ubrowz.github.io/touch-gecko/learn/): grow the gecko with the rule as it was after 0, 10, 100 or 4,000 lessons.
-4. [The maths of a gecko](https://ubrowz.github.io/touch-gecko/maths/): the whole rule in six steps, with the numbers of a real cell.
-5. [What is it good for?](https://ubrowz.github.io/touch-gecko/uses/): applications of neural cellular automata, with sources and how far
+4. [Watching it learn](https://ubrowz.github.io/touch-gecko/learn/): grow the gecko with the rule as it was after 0, 10, 100 or 4,000 lessons.
+5. [The maths of a gecko](https://ubrowz.github.io/touch-gecko/maths/): the whole rule in six steps, with the numbers of a real cell.
+6. [What is it good for?](https://ubrowz.github.io/touch-gecko/uses/): applications of neural cellular automata, with sources and how far
    each one is, and a living piece of skin to touch.
 
 Every cell follows the same small trained rule (a neural cellular automaton). It only sees its neighbours, and it
