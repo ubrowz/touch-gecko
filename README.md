@@ -11,7 +11,12 @@ and it grows back in a new pose: the page then draws a new number for that leg. 
 moves a leg: the page slowly changes that number, and the cells follow. This rule was trained on computer-made variations.
 
 Move the gecko: https://ubrowz.github.io/touch-gecko/move/ lets you pull a living gecko across the screen, or carry a few of its
-cells elsewhere: the whole gecko grows there again, and the rest lets go. Growing is learned; the moving itself is written by hand.
+cells elsewhere: the whole gecko grows there again, and the rest lets go. It can also turn: the
+news of a turn runs from cell to cell. Growing is learned; the moving itself is written by hand.
+
+The gecko and the fly: https://ubrowz.github.io/touch-gecko/fly/ shows a gecko that goes after a fly by itself. Only the cells
+in its head see the fly; the news runs from neighbour to neighbour to one cell in the middle, which decides to turn or go on.
+The rule of this gecko had extra lessons in staying whole while it moves; seeing, passing on and deciding are written by hand.
 
 How it works, from easy to deep: https://ubrowz.github.io/touch-gecko/discover/
 
