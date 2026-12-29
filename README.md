@@ -35,6 +35,10 @@ One gecko becomes two: https://ubrowz.github.io/touch-gecko/split/ lets you cut 
 body, so the trained rule grows whatever is missing. The heartbeat is written by hand: a piece that no longer hears the heart chooses one of its own and goes its own
 way. The page slows down while they grow back, so that you can see it happen.
 
+Flip head and tail: https://ubrowz.github.io/touch-gecko/flip/ is the gecko that finds a fly by its scent, but if the fly is behind it, it does not turn. One message
+goes from cell to cell: "your place in the body is now the other way round", and the trained rule rebuilds the head into a tail and the tail into a head. Halfway it
+has a head at both ends. The message and the decision to flip are written by hand; nothing was trained for this.
+
 How it works, from easy to deep: https://ubrowz.github.io/touch-gecko/discover/
 
 1. [Nobody draws the gecko](https://ubrowz.github.io/touch-gecko/how/): an animation of 100 seconds, without technical words.
