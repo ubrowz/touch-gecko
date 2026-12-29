@@ -27,6 +27,10 @@ passes nothing on. The gecko lives on around it, feels a broken line in time, an
 fails, one cell goes through and a new gecko grows from it. These rules are written by hand; the trained rule is the same. Behind a hole the
 page shows the cells that grow back a little later than they really do, so that you can see what came through.
 
+Two geckos become one: https://ubrowz.github.io/touch-gecko/merge/ lets two geckos walk around until one bumps into the other. The one that bumps goes in where
+they touch, and the other takes over its colour, bands or tail; the new recipe travels through it from cell to cell. Nothing was trained for this: walking,
+going in and passing on the recipe are written by hand; the trained rule is the same.
+
 How it works, from easy to deep: https://ubrowz.github.io/touch-gecko/discover/
 
 1. [Nobody draws the gecko](https://ubrowz.github.io/touch-gecko/how/): an animation of 100 seconds, without technical words.
