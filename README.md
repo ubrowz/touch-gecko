@@ -31,6 +31,10 @@ Two geckos become one: https://ubrowz.github.io/touch-gecko/merge/ lets two geck
 they touch, and the other takes over its colour, bands or tail; the new recipe travels through it from cell to cell. Nothing was trained for this: walking,
 going in and passing on the recipe are written by hand; the trained rule is the same.
 
+One gecko becomes two: https://ubrowz.github.io/touch-gecko/split/ lets you cut a gecko, and both pieces grow into a whole one. Every cell knows its place in the
+body, so the trained rule grows whatever is missing. The heartbeat is written by hand: a piece that no longer hears the heart chooses one of its own and goes its own
+way. The page slows down while they grow back, so that you can see it happen.
+
 How it works, from easy to deep: https://ubrowz.github.io/touch-gecko/discover/
 
 1. [Nobody draws the gecko](https://ubrowz.github.io/touch-gecko/how/): an animation of 100 seconds, without technical words.
