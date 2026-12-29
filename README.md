@@ -27,9 +27,10 @@ passes nothing on. The gecko lives on around it, feels a broken line in time, an
 fails, one cell goes through and a new gecko grows from it. These rules are written by hand; the trained rule is the same. Behind a hole the
 page shows the cells that grow back a little later than they really do, so that you can see what came through.
 
-Two geckos become one: https://ubrowz.github.io/touch-gecko/merge/ lets two geckos walk around until one bumps into the other. The one that bumps goes in where
-they touch, and the other takes over its colour, bands or tail; the new recipe travels through it from cell to cell. Nothing was trained for this: walking,
-going in and passing on the recipe are written by hand; the trained rule is the same.
+A family of geckos: https://ubrowz.github.io/touch-gecko/merge/ lets two geckos walk around until one bumps into the other. The one that bumps goes in where they
+touch, and the other takes over its colour, bands or tail; the new recipe travels through it from cell to cell. Then a child is born: a second head grows at the tail,
+the two halves part, and each grows the tail it misses. The child gets the traits that were not taken over. Nothing was trained for this: walking, going in, passing on
+the recipe and being born are written by hand; the trained rule is the same.
 
 One gecko becomes two: https://ubrowz.github.io/touch-gecko/split/ lets you cut a gecko, and both pieces grow into a whole one. Every cell knows its place in the
 body, so the trained rule grows whatever is missing. The heartbeat is written by hand: a piece that no longer hears the heart chooses one of its own and goes its own
